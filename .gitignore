@@ -1,0 +1,25 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Experiments: models, binaries, datasets, logs (large, reproducible)
+experiments/.cache/
+
+# Node / site
+node_modules/
+site/.svelte-kit/
+site/build/
+site/test-results/
+site/playwright-report/
+
+# Local env
+.env
+.env.*
