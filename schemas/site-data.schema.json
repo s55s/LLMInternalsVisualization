@@ -1,0 +1,1933 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://llmvis.local/schemas/site-data.schema.json",
+  "title": "SiteData",
+  "description": "Compact data files consumed by the site (Specification §6.2). One property per file in site/src/lib/data/.",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "internals": {
+      "$ref": "#/$defs/InternalsFile"
+    },
+    "tokenizers": {
+      "$ref": "#/$defs/TokenizersFile"
+    },
+    "context_length": {
+      "$ref": "#/$defs/ContextLengthFile"
+    },
+    "kv_cache": {
+      "$ref": "#/$defs/KvCacheFile"
+    },
+    "quantization": {
+      "$ref": "#/$defs/QuantizationFile"
+    },
+    "speculative": {
+      "$ref": "#/$defs/SpeculativeFile"
+    },
+    "batching": {
+      "$ref": "#/$defs/BatchingFile"
+    }
+  },
+  "$defs": {
+    "Stat": {
+      "description": "Median with interquartile range of repeated measurements, or a failure status.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "m",
+            "lo",
+            "hi",
+            "n"
+          ],
+          "properties": {
+            "m": {
+              "type": "number"
+            },
+            "lo": {
+              "type": "number"
+            },
+            "hi": {
+              "type": "number"
+            },
+            "n": {
+              "type": "integer"
+            },
+            "p95": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "oom",
+                "timeout",
+                "error",
+                "skipped",
+                "missing"
+              ]
+            },
+            "msg": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "NumOrNull": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "RunRef": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "experiment",
+        "part",
+        "backend",
+        "date",
+        "smoke",
+        "hardware"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "experiment": {
+          "type": "string"
+        },
+        "part": {
+          "type": "string"
+        },
+        "backend": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "smoke": {
+          "type": "boolean"
+        },
+        "hardware": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "FileBase": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "runs"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RunRef"
+          }
+        }
+      }
+    },
+    "Meta": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "smoke",
+        "hardware",
+        "software",
+        "models",
+        "gguf",
+        "runs"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "smoke": {
+          "type": "boolean"
+        },
+        "hardware": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "cpu": {
+              "type": "string"
+            },
+            "cores": {
+              "type": "integer"
+            },
+            "threads": {
+              "type": "integer"
+            },
+            "ram_gib": {
+              "type": "number"
+            },
+            "os": {
+              "type": "string"
+            },
+            "gpu": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "backend": {
+                  "type": "string"
+                },
+                "vram_mib": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "software": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "llama_cpp": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "python": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "torch": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "transformers": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "models": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "repo",
+              "revision",
+              "role"
+            ],
+            "properties": {
+              "repo": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "gguf": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "number"
+              },
+              "llama_cpp": {
+                "type": "string"
+              },
+              "source_revision": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "runs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/RunRef"
+            }
+          }
+        }
+      }
+    },
+    "Token": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "raw",
+        "span"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "raw": {
+          "type": "string"
+        },
+        "span": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "TopToken": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "p"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "p": {
+          "type": "number"
+        }
+      }
+    },
+    "Matrix": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "Architecture": {
+      "type": "object",
+      "required": [
+        "model",
+        "repo",
+        "layers",
+        "hidden",
+        "heads",
+        "kv_heads",
+        "head_dim",
+        "vocab",
+        "full_attention_layers"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "layers": {
+          "type": "integer"
+        },
+        "hidden": {
+          "type": "integer"
+        },
+        "heads": {
+          "type": "integer"
+        },
+        "kv_heads": {
+          "type": "integer"
+        },
+        "head_dim": {
+          "type": "integer"
+        },
+        "vocab": {
+          "type": "integer"
+        },
+        "intermediate": {
+          "type": "integer"
+        },
+        "max_position_embeddings": {
+          "type": "integer"
+        },
+        "tie_word_embeddings": {
+          "type": "boolean"
+        },
+        "full_attention_layers": {
+          "type": "integer"
+        },
+        "layer_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "InternalsFile": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/FileBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "internals",
+        "architectures"
+      ],
+      "properties": {
+        "internals": {
+          "type": "object",
+          "required": [
+            "model",
+            "layer",
+            "heads",
+            "sentence",
+            "tokens",
+            "embedding",
+            "embedding_map",
+            "qkv",
+            "qkv_dims",
+            "next_tokens",
+            "presets",
+            "presets_text"
+          ],
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "layer": {
+              "type": "integer"
+            },
+            "heads": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "sentence": {
+              "type": "string"
+            },
+            "tokens": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Token"
+              }
+            },
+            "embedding": {
+              "type": "object",
+              "required": [
+                "dims",
+                "values",
+                "norms",
+                "absmax"
+              ],
+              "properties": {
+                "dims": {
+                  "type": "integer"
+                },
+                "values": {
+                  "$ref": "#/$defs/Matrix"
+                },
+                "norms": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "absmax": {
+                  "type": "number"
+                }
+              }
+            },
+            "embedding_map": {
+              "type": "object",
+              "required": [
+                "basis_tokens",
+                "sentence_xy",
+                "reference",
+                "explained_variance"
+              ],
+              "properties": {
+                "basis_tokens": {
+                  "type": "integer"
+                },
+                "sentence_xy": {
+                  "$ref": "#/$defs/Matrix"
+                },
+                "explained_variance": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "reference": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "word",
+                      "id",
+                      "xy"
+                    ],
+                    "properties": {
+                      "word": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "xy": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "qkv": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "kv_head",
+                  "q",
+                  "k",
+                  "v",
+                  "q_norm",
+                  "k_norm",
+                  "v_norm",
+                  "attention"
+                ],
+                "properties": {
+                  "kv_head": {
+                    "type": "integer"
+                  },
+                  "q": {
+                    "$ref": "#/$defs/Matrix"
+                  },
+                  "k": {
+                    "$ref": "#/$defs/Matrix"
+                  },
+                  "v": {
+                    "$ref": "#/$defs/Matrix"
+                  },
+                  "q_norm": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "k_norm": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "v_norm": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "attention": {
+                    "$ref": "#/$defs/Matrix"
+                  }
+                }
+              }
+            },
+            "qkv_dims": {
+              "type": "integer"
+            },
+            "next_tokens": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/TopToken"
+                }
+              }
+            },
+            "presets": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Token"
+                }
+              }
+            },
+            "presets_text": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "architectures": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/Architecture"
+          }
+        }
+      }
+    },
+    "TokenizersFile": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/FileBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "texts",
+        "tokenizers"
+      ],
+      "properties": {
+        "texts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "const": "computed"
+        },
+        "tokenizers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "repo",
+              "method",
+              "vocab_size",
+              "texts"
+            ],
+            "properties": {
+              "repo": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              },
+              "vocab_size": {
+                "type": "integer"
+              },
+              "texts": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "required": [
+                    "ids",
+                    "pieces",
+                    "count"
+                  ],
+                  "properties": {
+                    "ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "pieces": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "count": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ContextPoint": {
+      "type": "object",
+      "required": [
+        "n_ctx",
+        "prefill_ms",
+        "prefill_tps",
+        "decode_ms",
+        "decode_tps",
+        "kv_bytes",
+        "rs_bytes",
+        "weights_bytes",
+        "compute_bytes",
+        "peak_rss_bytes"
+      ],
+      "properties": {
+        "n_ctx": {
+          "type": "integer"
+        },
+        "prefill_ms": {
+          "$ref": "#/$defs/Stat"
+        },
+        "prefill_tps": {
+          "$ref": "#/$defs/Stat"
+        },
+        "decode_ms": {
+          "$ref": "#/$defs/Stat"
+        },
+        "decode_tps": {
+          "$ref": "#/$defs/Stat"
+        },
+        "kv_bytes": {
+          "$ref": "#/$defs/NumOrNull"
+        },
+        "rs_bytes": {
+          "$ref": "#/$defs/NumOrNull"
+        },
+        "weights_bytes": {
+          "$ref": "#/$defs/NumOrNull"
+        },
+        "compute_bytes": {
+          "$ref": "#/$defs/NumOrNull"
+        },
+        "peak_rss_bytes": {
+          "$ref": "#/$defs/NumOrNull"
+        }
+      }
+    },
+    "ContextLengthFile": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/FileBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "backends"
+      ],
+      "properties": {
+        "backends": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "series",
+              "kv_quant",
+              "decode_tokens"
+            ],
+            "properties": {
+              "decode_tokens": {
+                "type": "integer"
+              },
+              "series": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "model",
+                    "variant",
+                    "contrast",
+                    "points"
+                  ],
+                  "properties": {
+                    "model": {
+                      "type": "string"
+                    },
+                    "variant": {
+                      "type": "string"
+                    },
+                    "contrast": {
+                      "type": "boolean"
+                    },
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/ContextPoint"
+                      }
+                    }
+                  }
+                }
+              },
+              "kv_quant": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "n_ctx",
+                    "cache_type",
+                    "decode_tps",
+                    "decode_ms",
+                    "kv_bytes"
+                  ],
+                  "properties": {
+                    "n_ctx": {
+                      "type": "integer"
+                    },
+                    "cache_type": {
+                      "type": "string"
+                    },
+                    "decode_tps": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "decode_ms": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "kv_bytes": {
+                      "$ref": "#/$defs/NumOrNull"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "KvCacheFile": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/FileBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "devices"
+      ],
+      "properties": {
+        "devices": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "dtype",
+              "weights_bytes",
+              "points",
+              "gen_tokens"
+            ],
+            "properties": {
+              "dtype": {
+                "type": "string"
+              },
+              "weights_bytes": {
+                "$ref": "#/$defs/NumOrNull"
+              },
+              "gen_tokens": {
+                "type": "integer"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "prompt_len",
+                    "use_cache",
+                    "status",
+                    "per_token_ms",
+                    "per_token_ms_stat",
+                    "ttft_ms",
+                    "total_s",
+                    "peak_bytes",
+                    "cache_bytes"
+                  ],
+                  "properties": {
+                    "prompt_len": {
+                      "type": "integer"
+                    },
+                    "use_cache": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "per_token_ms": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "per_token_ms_stat": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "ttft_ms": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "total_s": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "peak_bytes": {
+                      "$ref": "#/$defs/NumOrNull"
+                    },
+                    "cache_bytes": {
+                      "$ref": "#/$defs/NumOrNull"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "QuantBlockQ": {
+      "type": "object",
+      "required": [
+        "q",
+        "scale",
+        "dequant"
+      ],
+      "properties": {
+        "q": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "scale": {
+          "type": "number"
+        },
+        "dequant": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "QuantBlock": {
+      "type": "object",
+      "required": [
+        "row",
+        "block",
+        "values",
+        "int8",
+        "int4",
+        "per_tensor_int8",
+        "per_tensor_int4"
+      ],
+      "properties": {
+        "row": {
+          "type": "integer"
+        },
+        "block": {
+          "type": "integer"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "int8": {
+          "$ref": "#/$defs/QuantBlockQ"
+        },
+        "int4": {
+          "$ref": "#/$defs/QuantBlockQ"
+        },
+        "per_tensor_int8": {
+          "$ref": "#/$defs/QuantBlockQ"
+        },
+        "per_tensor_int4": {
+          "$ref": "#/$defs/QuantBlockQ"
+        },
+        "stored": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "importance": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "weighted_error": {
+          "type": "object",
+          "properties": {
+            "rtn": {
+              "type": "number"
+            },
+            "calibrated": {
+              "type": "number"
+            },
+            "rtn_raw": {
+              "type": "number"
+            },
+            "calibrated_raw": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "Histogram": {
+      "type": "object",
+      "required": [
+        "edges",
+        "counts"
+      ],
+      "properties": {
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "QuantizationFile": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/FileBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "backends",
+        "quality",
+        "interval"
+      ],
+      "properties": {
+        "backends": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "variants",
+              "memory_ctx",
+              "prefill_tokens"
+            ],
+            "properties": {
+              "memory_ctx": {
+                "type": "integer"
+              },
+              "prefill_tokens": {
+                "type": "integer"
+              },
+              "variants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "variant",
+                    "file_bytes",
+                    "weights_bytes",
+                    "kv_bytes",
+                    "compute_bytes",
+                    "peak_rss_bytes",
+                    "prefill_tps",
+                    "decode"
+                  ],
+                  "properties": {
+                    "variant": {
+                      "type": "string"
+                    },
+                    "file_bytes": {
+                      "$ref": "#/$defs/NumOrNull"
+                    },
+                    "weights_bytes": {
+                      "$ref": "#/$defs/NumOrNull"
+                    },
+                    "kv_bytes": {
+                      "$ref": "#/$defs/NumOrNull"
+                    },
+                    "compute_bytes": {
+                      "$ref": "#/$defs/NumOrNull"
+                    },
+                    "peak_rss_bytes": {
+                      "$ref": "#/$defs/NumOrNull"
+                    },
+                    "prefill_tps": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "decode": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "depth",
+                          "tps",
+                          "ms"
+                        ],
+                        "properties": {
+                          "depth": {
+                            "type": "integer"
+                          },
+                          "tps": {
+                            "$ref": "#/$defs/Stat"
+                          },
+                          "ms": {
+                            "$ref": "#/$defs/Stat"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "quality": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "backend",
+            "ctx",
+            "chunks",
+            "variants"
+          ],
+          "properties": {
+            "backend": {
+              "type": "string"
+            },
+            "ctx": {
+              "type": "integer"
+            },
+            "chunks": {
+              "type": "integer"
+            },
+            "variants": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "variant",
+                  "ppl",
+                  "ppl_err",
+                  "kld",
+                  "kld_err",
+                  "same_top_pct",
+                  "status"
+                ],
+                "properties": {
+                  "variant": {
+                    "type": "string"
+                  },
+                  "ppl": {
+                    "$ref": "#/$defs/NumOrNull"
+                  },
+                  "ppl_err": {
+                    "$ref": "#/$defs/NumOrNull"
+                  },
+                  "kld": {
+                    "$ref": "#/$defs/NumOrNull"
+                  },
+                  "kld_err": {
+                    "$ref": "#/$defs/NumOrNull"
+                  },
+                  "same_top_pct": {
+                    "$ref": "#/$defs/NumOrNull"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "interval": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "model",
+            "tensor",
+            "shape",
+            "source_type",
+            "stored_types",
+            "tensor_absmax",
+            "blocks",
+            "histograms",
+            "tensor_error"
+          ],
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "tensor": {
+              "type": "string"
+            },
+            "shape": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "source_type": {
+              "type": "string"
+            },
+            "stored_types": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "tensor_absmax": {
+              "type": "number"
+            },
+            "provenance": {
+              "const": "computed"
+            },
+            "blocks": {
+              "type": "object",
+              "required": [
+                "typical",
+                "outlier"
+              ],
+              "properties": {
+                "typical": {
+                  "$ref": "#/$defs/QuantBlock"
+                },
+                "outlier": {
+                  "$ref": "#/$defs/QuantBlock"
+                },
+                "calibration": {
+                  "$ref": "#/$defs/QuantBlock"
+                }
+              }
+            },
+            "histograms": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/Histogram"
+              }
+            },
+            "tensor_error": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "rmse": {
+                    "type": "number"
+                  },
+                  "importance_weighted_mse": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "TraceDecision": {
+      "type": "object",
+      "required": [
+        "token",
+        "id",
+        "accepted",
+        "p_target",
+        "q_draft",
+        "r",
+        "target_top",
+        "draft_top"
+      ],
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "p_target": {
+          "type": "number"
+        },
+        "q_draft": {
+          "type": "number"
+        },
+        "r": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "target_top": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TraceTop"
+          }
+        },
+        "draft_top": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TraceTop"
+          }
+        }
+      }
+    },
+    "TraceTop": {
+      "type": "object",
+      "required": [
+        "token",
+        "id",
+        "p"
+      ],
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "p": {
+          "type": "number"
+        }
+      }
+    },
+    "TraceStep": {
+      "type": "object",
+      "required": [
+        "context_tail",
+        "drafts",
+        "n_drafted",
+        "n_accepted",
+        "new_token"
+      ],
+      "properties": {
+        "context_tail": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "drafts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TraceDecision"
+          }
+        },
+        "n_drafted": {
+          "type": "integer"
+        },
+        "n_accepted": {
+          "type": "integer"
+        },
+        "new_token": {
+          "type": "object",
+          "required": [
+            "token",
+            "id",
+            "kind"
+          ],
+          "properties": {
+            "token": {
+              "type": "string"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "kind": {
+              "enum": [
+                "bonus",
+                "correction"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "SpeculativeFile": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/FileBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "backends",
+        "traces"
+      ],
+      "properties": {
+        "backends": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "rows",
+              "memory",
+              "pairs",
+              "failures",
+              "n_predict"
+            ],
+            "properties": {
+              "n_predict": {
+                "type": "integer"
+              },
+              "pairs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "draft": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "target",
+                    "variant",
+                    "mode",
+                    "k",
+                    "category",
+                    "decode_tps",
+                    "acceptance",
+                    "accepted_per_step",
+                    "tokens_per_step"
+                  ],
+                  "properties": {
+                    "target": {
+                      "type": "string"
+                    },
+                    "variant": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "k": {
+                      "type": "integer"
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "decode_tps": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "acceptance": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/Stat"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "accepted_per_step": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/Stat"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "tokens_per_step": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/Stat"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "memory": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "model",
+                    "role",
+                    "variant",
+                    "target",
+                    "metric",
+                    "bytes"
+                  ],
+                  "properties": {
+                    "model": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string"
+                    },
+                    "variant": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "metric": {
+                      "type": "string"
+                    },
+                    "bytes": {
+                      "$ref": "#/$defs/NumOrNull"
+                    }
+                  }
+                }
+              },
+              "failures": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        "traces": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "draft",
+            "target",
+            "k",
+            "traces",
+            "scenarios",
+            "missing_scenarios",
+            "validation"
+          ],
+          "properties": {
+            "draft": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "k": {
+              "type": "integer"
+            },
+            "provenance": {
+              "const": "measured"
+            },
+            "traces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "mode",
+                  "temperature",
+                  "category",
+                  "prompt_index",
+                  "prompt",
+                  "k",
+                  "steps"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "greedy",
+                      "sampling"
+                    ]
+                  },
+                  "temperature": {
+                    "type": "number"
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "prompt_index": {
+                    "type": "integer"
+                  },
+                  "prompt": {
+                    "type": "string"
+                  },
+                  "k": {
+                    "type": "integer"
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/TraceStep"
+                    }
+                  }
+                }
+              }
+            },
+            "scenarios": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "trace",
+                  "step"
+                ],
+                "properties": {
+                  "trace": {
+                    "type": "integer"
+                  },
+                  "step": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "missing_scenarios": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "validation": {
+              "type": "array"
+            }
+          }
+        }
+      }
+    },
+    "TimelineRequest": {
+      "type": "object",
+      "required": [
+        "i",
+        "arrival",
+        "dispatch",
+        "first_token",
+        "own_done",
+        "delivered",
+        "batch",
+        "prompt",
+        "out",
+        "sent_prompt",
+        "sent_out"
+      ],
+      "properties": {
+        "i": {
+          "type": "integer"
+        },
+        "arrival": {
+          "type": "number"
+        },
+        "dispatch": {
+          "$ref": "#/$defs/NumOrNull"
+        },
+        "first_token": {
+          "$ref": "#/$defs/NumOrNull"
+        },
+        "own_done": {
+          "$ref": "#/$defs/NumOrNull"
+        },
+        "delivered": {
+          "$ref": "#/$defs/NumOrNull"
+        },
+        "batch": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "prompt": {
+          "type": "integer"
+        },
+        "out": {
+          "type": "integer"
+        },
+        "sent_prompt": {
+          "type": "integer"
+        },
+        "sent_out": {
+          "type": "integer"
+        }
+      }
+    },
+    "BatchingFile": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/FileBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "backends",
+        "kv_bytes_per_token"
+      ],
+      "properties": {
+        "kv_bytes_per_token": {
+          "$ref": "#/$defs/NumOrNull"
+        },
+        "backends": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "surface",
+              "replay",
+              "timelines"
+            ],
+            "properties": {
+              "service_rate_rps": {
+                "$ref": "#/$defs/NumOrNull"
+              },
+              "calibration": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "surface": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "variant",
+                    "prompt",
+                    "batch",
+                    "gen",
+                    "decode_tps_total",
+                    "decode_tps_per_seq",
+                    "prefill_tps_total",
+                    "step_ms"
+                  ],
+                  "properties": {
+                    "variant": {
+                      "type": "string"
+                    },
+                    "prompt": {
+                      "type": "integer"
+                    },
+                    "batch": {
+                      "type": "integer"
+                    },
+                    "gen": {
+                      "type": "integer"
+                    },
+                    "decode_tps_total": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "decode_tps_per_seq": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "prefill_tps_total": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "step_ms": {
+                      "$ref": "#/$defs/Stat"
+                    }
+                  }
+                }
+              },
+              "replay": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "technique",
+                    "batch",
+                    "load_factor",
+                    "timeout_ms",
+                    "rate_rps",
+                    "ttft_s",
+                    "e2e_s",
+                    "queue_s",
+                    "throughput_tps",
+                    "waste_fraction",
+                    "makespan_s",
+                    "kv_peak_used_tokens",
+                    "kv_peak_reserved_tokens"
+                  ],
+                  "properties": {
+                    "technique": {
+                      "enum": [
+                        "static",
+                        "dynamic",
+                        "ragged",
+                        "continuous"
+                      ]
+                    },
+                    "batch": {
+                      "type": "integer"
+                    },
+                    "load_factor": {
+                      "type": "number"
+                    },
+                    "timeout_ms": {
+                      "type": "number"
+                    },
+                    "rate_rps": {
+                      "type": "number"
+                    },
+                    "ttft_s": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "e2e_s": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "queue_s": {
+                      "$ref": "#/$defs/Stat"
+                    },
+                    "throughput_tps": {
+                      "$ref": "#/$defs/NumOrNull"
+                    },
+                    "waste_fraction": {
+                      "$ref": "#/$defs/NumOrNull"
+                    },
+                    "makespan_s": {
+                      "$ref": "#/$defs/NumOrNull"
+                    },
+                    "kv_peak_used_tokens": {
+                      "$ref": "#/$defs/NumOrNull"
+                    },
+                    "kv_peak_reserved_tokens": {
+                      "$ref": "#/$defs/NumOrNull"
+                    }
+                  }
+                }
+              },
+              "timelines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "key",
+                    "makespan",
+                    "occupancy",
+                    "requests"
+                  ],
+                  "properties": {
+                    "key": {
+                      "type": "object",
+                      "required": [
+                        "technique",
+                        "batch",
+                        "load_factor",
+                        "timeout_ms"
+                      ],
+                      "properties": {
+                        "technique": {
+                          "enum": [
+                            "static",
+                            "dynamic",
+                            "ragged",
+                            "continuous"
+                          ]
+                        },
+                        "batch": {
+                          "type": "integer"
+                        },
+                        "load_factor": {
+                          "type": "number"
+                        },
+                        "timeout_ms": {
+                          "type": "number"
+                        },
+                        "rate_rps": {
+                          "type": "number"
+                        },
+                        "model": {
+                          "type": "string"
+                        },
+                        "variant": {
+                          "type": "string"
+                        },
+                        "backend": {
+                          "type": "string"
+                        },
+                        "part": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "makespan": {
+                      "type": "number"
+                    },
+                    "occupancy": {
+                      "type": "object",
+                      "required": [
+                        "t",
+                        "used",
+                        "reserved"
+                      ],
+                      "properties": {
+                        "t": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "used": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "reserved": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "requests": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/TimelineRequest"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

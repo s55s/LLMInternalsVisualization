@@ -1,0 +1,19 @@
+# Specification §5.4 — model internals for the visualizations (Transformers, CPU, FP32).
+model: qwen3-1.7b
+sample_sentence: "Researchers didn't expect the quantized transformer to answer 1,234 questions so unbelievably fast!"
+presets:
+  code: "for i in range(10): print(i ** 2)"
+  german: "Die Donaudampfschifffahrtsgesellschaft war ein Schifffahrtsunternehmen."
+  hungarian: "Megszentségteleníthetetlenségeskedéseitekért nem kell aggódni."
+  emoji: "Inference is fast 🚀 but memory is tight 🧠."
+  number: "Pi is approximately 3.14159265358979323846."
+layer: 14
+heads: [0, 5]
+qkv_dims: 32
+embedding_dims: 64
+top_k: 10
+pca_vocab_tokens: 2000
+pca_neighbors: 24
+
+smoke:
+  pca_vocab_tokens: 300

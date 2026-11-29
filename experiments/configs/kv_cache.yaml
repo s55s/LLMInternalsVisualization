@@ -1,0 +1,16 @@
+# Specification §5.5 — per-token latency with and without KV cache (Transformers).
+protocol: { warmup: 1, reps: 3 }
+
+model: qwen3-1.7b
+prompt_lengths: [32, 128, 512, 2048]
+gen_tokens: 128
+dtype_cpu: bfloat16
+dtype_gpu: float16
+# Without a cache every step re-processes the whole sequence; on CPU this gets very slow.
+nocache_max_prompt_cpu: 512
+nocache_reps: 2
+
+smoke:
+  prompt_lengths: [32, 128]
+  gen_tokens: 8
+  nocache_reps: 1

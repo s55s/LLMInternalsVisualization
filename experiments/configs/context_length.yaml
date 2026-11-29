@@ -1,0 +1,28 @@
+# Specification §5.6 — prefill time, decode speed and memory vs. context length.
+flash_attn: "on"
+timeout_s: 3600
+protocol: { warmup: 2, reps: 5 }
+
+models:
+  - { model: qwen3-1.7b, variant: f16 }
+  - { model: qwen3-1.7b, variant: q4_0 }
+  - { model: qwen3.5-2b, variant: f16, contrast: true }
+
+contexts: [256, 512, 1024, 2048, 4096, 8192, 16384, 32768]
+max_context_cpu: 16384      # CPU runs stop here to keep runtime reasonable
+decode_tokens: 128
+
+kv_quant:
+  model: qwen3-1.7b
+  variant: f16
+  contexts: [4096, 16384, 32768]
+  cache_types: [f16, q8_0, q4_0]
+
+smoke:
+  models:
+    - { model: qwen3-1.7b, variant: f16 }
+    - { model: qwen3.5-2b, variant: f16, contrast: true }
+  contexts: [256, 1024]
+  max_context_cpu: 1024
+  decode_tokens: 16
+  kv_quant: { contexts: [1024], cache_types: [f16, q8_0] }

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://llmvis.local/schemas/result.schema.json",
+  "title": "ExperimentResult",
+  "description": "One raw experiment run (Specification §6.1).",
+  "type": "object",
+  "required": ["schema_version", "experiment", "run_id", "environment", "parameters", "records"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "experiment": {
+      "enum": ["internals", "kv_cache", "context_length", "quantization", "speculative", "batching", "tokenizers"]
+    },
+    "run_id": { "type": "string", "pattern": "^[0-9T:\\-Z]+_[a-z0-9\\-]+_[0-9a-f]{6}$" },
+    "backend": { "type": "string" },
+    "smoke": { "type": "boolean" },
+    "environment": { "type": "object", "required": ["timestamp", "os", "cpu"] },
+    "parameters": { "type": "object" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } },
+    "artifacts": { "type": "object" }
+  },
+  "$defs": {
+    "summary": {
+      "type": ["object", "null"],
+      "required": ["median", "p25", "p75", "min", "max", "n"],
+      "properties": {
+        "median": { "type": "number" },
+        "p25": { "type": "number" },
+        "p75": { "type": "number" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "n": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["config", "metric", "unit", "status", "samples", "summary"],
+      "properties": {
+        "config": { "type": "object" },
+        "metric": { "type": "string" },
+        "unit": { "type": "string" },
+        "status": { "enum": ["ok", "oom", "timeout", "error", "skipped"] },
+        "samples": { "type": "array", "items": { "type": "number" } },
+        "summary": { "$ref": "#/$defs/summary" },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}

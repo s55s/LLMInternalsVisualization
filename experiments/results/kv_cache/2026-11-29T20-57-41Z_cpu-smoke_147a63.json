@@ -1,0 +1,671 @@
+{
+ "schema_version": 1,
+ "experiment": "kv_cache",
+ "run_id": "2026-11-29T20-57-41Z_cpu-smoke_147a63",
+ "backend": "cpu",
+ "smoke": true,
+ "environment": {
+  "timestamp": "2026-11-29T20:57:38+00:00",
+  "os": {
+   "system": "Windows",
+   "release": "11",
+   "version": "10.0.26300",
+   "machine": "AMD64"
+  },
+  "cpu": {
+   "name": "AMD Ryzen 5 9600X 6-Core Processor",
+   "physical_cores": 6,
+   "logical_cores": 12
+  },
+  "ram_bytes": 33946959872,
+  "power_profile": "balanced",
+  "python": "3.12.11",
+  "torch": {
+   "version": "2.15.0+cpu",
+   "devices": [
+    "cpu"
+   ],
+   "transformers": "5.24.1"
+  },
+  "llama_cpp": {
+   "tag": "b12619",
+   "backends": {
+    "cpu": {
+     "version": "b12619",
+     "devices": []
+    },
+    "vulkan": {
+     "version": "b12619",
+     "devices": [
+      {
+       "id": "Vulkan0",
+       "name": "AMD Radeon RX 9070 XT",
+       "total_mib": 16304,
+       "free_mib": 15419
+      }
+     ]
+    }
+   }
+  },
+  "models": {
+   "qwen3-1.7b": {
+    "repo": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-0.6b": {
+    "repo": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+   },
+   "qwen3-4b": {
+    "repo": "Qwen/Qwen3-4B-Base",
+    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+   },
+   "qwen3.5-2b": {
+    "repo": "Qwen/Qwen3.5-2B-Base",
+    "revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c"
+   }
+  },
+  "gguf": {
+   "qwen3-0.6b/f16": {
+    "bytes": 1198182112,
+    "llama_cpp": "b12619",
+    "sha256": "422ce70a56d3c843a0e8fb80e3faa72a5c969ce7ed99471a3ef989c53a963918",
+    "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+   },
+   "qwen3-0.6b/q8_0": {
+    "bytes": 639446752,
+    "llama_cpp": "b12619",
+    "sha256": "ee7c4dc6e8beeeac412d8c2a2e3b428d3daa37956e0b810fe3f852f21d27c823",
+    "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+   },
+   "qwen3-1.7b/f16": {
+    "bytes": 3447348960,
+    "llama_cpp": "b12619",
+    "sha256": "3803353175dd317a626c50eac8317477eb5f7022035eccea4636a3678e7a9f0c",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q4_0": {
+    "bytes": 1054422752,
+    "llama_cpp": "b12619",
+    "sha256": "c4c805331bc9534446f665efd4df6b37862db7ff95c0a43b4f3fe4f8bd079f1b",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q4_0-imat": {
+    "bytes": 1056782272,
+    "llama_cpp": "b12619",
+    "sha256": "0d0c60db631c788f3508219efee1f1c62f33972a5b79e94df950b45b3b54ba05",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q4_k_m": {
+    "bytes": 1107408608,
+    "llama_cpp": "b12619",
+    "sha256": "fa8dd062605cf41a97a1c790e1f4343dcb2ef5462b34997dd4810a7d9f9b207e",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q8_0": {
+    "bytes": 1834426080,
+    "llama_cpp": "b12619",
+    "sha256": "4a60296a3c3ebad2fc1d0822f548f03fc991ebea0df125163504e23e774dd4fb",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-4b/f16": {
+    "bytes": 8051284800,
+    "llama_cpp": "b12619",
+    "sha256": "fc87812444525bd1c829ce76f449387a7bed2ae53f180bdf905b2791d066eb1f",
+    "source_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+   },
+   "qwen3-4b/q8_0": {
+    "bytes": 4280404800,
+    "llama_cpp": "b12619",
+    "sha256": "31a12ff8d8ff3f691b33fa7c5df5ea28104fc8d671803e78c19c7922af034204",
+    "source_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+   },
+   "qwen3.5-2b/f16": {
+    "bytes": 3897385536,
+    "llama_cpp": "b12619",
+    "sha256": "41c808d1f2085bff14d36f9f3b9874000dc352762856bf0908121bfab9c9ffdd",
+    "source_revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c"
+   }
+  }
+ },
+ "parameters": {
+  "protocol": {
+   "warmup": 1,
+   "reps": 1
+  },
+  "model": "qwen3-1.7b",
+  "prompt_lengths": [
+   32,
+   128
+  ],
+  "gen_tokens": 8,
+  "dtype_cpu": "bfloat16",
+  "dtype_gpu": "float16",
+  "nocache_max_prompt_cpu": 512,
+  "nocache_reps": 1,
+  "smoke": true,
+  "part": "main"
+ },
+ "records": [
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16"
+   },
+   "metric": "weights_bytes",
+   "unit": "bytes",
+   "status": "ok",
+   "samples": [
+    3441149952.0
+   ],
+   "summary": {
+    "median": 3441149952.0,
+    "p25": 3441149952.0,
+    "p75": 3441149952.0,
+    "min": 3441149952.0,
+    "max": 3441149952.0,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 32,
+    "use_cache": true,
+    "gen_tokens": 8
+   },
+   "metric": "per_token_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    0.1162611001636833,
+    0.12529689981602132,
+    0.15542849991470575,
+    0.1230973000638187,
+    0.11766740004532039,
+    0.10880209994502366,
+    0.12119830003939569
+   ],
+   "summary": {
+    "median": 0.12119830003939569,
+    "p25": 0.11696425010450184,
+    "p75": 0.12419709993992001,
+    "min": 0.10880209994502366,
+    "max": 0.15542849991470575,
+    "n": 7
+   },
+   "per_position_median": [
+    0.116261,
+    0.125297,
+    0.155428,
+    0.123097,
+    0.117667,
+    0.108802,
+    0.121198
+   ]
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 32,
+    "use_cache": true,
+    "gen_tokens": 8
+   },
+   "metric": "ttft_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    0.1582516001071781
+   ],
+   "summary": {
+    "median": 0.1582516001071781,
+    "p25": 0.1582516001071781,
+    "p75": 0.1582516001071781,
+    "min": 0.1582516001071781,
+    "max": 0.1582516001071781,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 32,
+    "use_cache": true,
+    "gen_tokens": 8
+   },
+   "metric": "total_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    1.026003200095147
+   ],
+   "summary": {
+    "median": 1.026003200095147,
+    "p25": 1.026003200095147,
+    "p75": 1.026003200095147,
+    "min": 1.026003200095147,
+    "max": 1.026003200095147,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 32,
+    "use_cache": true,
+    "gen_tokens": 8
+   },
+   "metric": "peak_bytes",
+   "unit": "bytes",
+   "status": "ok",
+   "samples": [
+    3937366016.0
+   ],
+   "summary": {
+    "median": 3937366016.0,
+    "p25": 3937366016.0,
+    "p75": 3937366016.0,
+    "min": 3937366016.0,
+    "max": 3937366016.0,
+    "n": 1
+   },
+   "memory_kind": "process_rss"
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 32,
+    "use_cache": true,
+    "gen_tokens": 8
+   },
+   "metric": "cache_bytes",
+   "unit": "bytes",
+   "status": "ok",
+   "samples": [
+    4472832.0
+   ],
+   "summary": {
+    "median": 4472832.0,
+    "p25": 4472832.0,
+    "p75": 4472832.0,
+    "min": 4472832.0,
+    "max": 4472832.0,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 32,
+    "use_cache": false,
+    "gen_tokens": 8
+   },
+   "metric": "per_token_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    0.16673279996030033,
+    0.1528475999366492,
+    0.14578220015391707,
+    0.1599776998627931,
+    0.1689022001810372,
+    0.1569893998093903,
+    0.16611750004813075
+   ],
+   "summary": {
+    "median": 0.1599776998627931,
+    "p25": 0.15491849987301975,
+    "p75": 0.16642515000421554,
+    "min": 0.14578220015391707,
+    "max": 0.1689022001810372,
+    "n": 7
+   },
+   "per_position_median": [
+    0.166733,
+    0.152848,
+    0.145782,
+    0.159978,
+    0.168902,
+    0.156989,
+    0.166118
+   ]
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 32,
+    "use_cache": false,
+    "gen_tokens": 8
+   },
+   "metric": "ttft_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    0.19845869997516274
+   ],
+   "summary": {
+    "median": 0.19845869997516274,
+    "p25": 0.19845869997516274,
+    "p75": 0.19845869997516274,
+    "min": 0.19845869997516274,
+    "max": 0.19845869997516274,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 32,
+    "use_cache": false,
+    "gen_tokens": 8
+   },
+   "metric": "total_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    1.3158080999273807
+   ],
+   "summary": {
+    "median": 1.3158080999273807,
+    "p25": 1.3158080999273807,
+    "p75": 1.3158080999273807,
+    "min": 1.3158080999273807,
+    "max": 1.3158080999273807,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 32,
+    "use_cache": false,
+    "gen_tokens": 8
+   },
+   "metric": "peak_bytes",
+   "unit": "bytes",
+   "status": "ok",
+   "samples": [
+    3976880128.0
+   ],
+   "summary": {
+    "median": 3976880128.0,
+    "p25": 3976880128.0,
+    "p75": 3976880128.0,
+    "min": 3976880128.0,
+    "max": 3976880128.0,
+    "n": 1
+   },
+   "memory_kind": "process_rss"
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 128,
+    "use_cache": true,
+    "gen_tokens": 8
+   },
+   "metric": "per_token_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    0.10796250007115304,
+    0.09929030016064644,
+    0.09741989988833666,
+    0.09554179990664124,
+    0.09908109996467829,
+    0.09862509998492897,
+    0.09429299994371831
+   ],
+   "summary": {
+    "median": 0.09862509998492897,
+    "p25": 0.09648084989748895,
+    "p75": 0.09918570006266236,
+    "min": 0.09429299994371831,
+    "max": 0.10796250007115304,
+    "n": 7
+   },
+   "per_position_median": [
+    0.107963,
+    0.09929,
+    0.09742,
+    0.095542,
+    0.099081,
+    0.098625,
+    0.094293
+   ]
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 128,
+    "use_cache": true,
+    "gen_tokens": 8
+   },
+   "metric": "ttft_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    0.37323389993980527
+   ],
+   "summary": {
+    "median": 0.37323389993980527,
+    "p25": 0.37323389993980527,
+    "p75": 0.37323389993980527,
+    "min": 0.37323389993980527,
+    "max": 0.37323389993980527,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 128,
+    "use_cache": true,
+    "gen_tokens": 8
+   },
+   "metric": "total_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    1.0654475998599082
+   ],
+   "summary": {
+    "median": 1.0654475998599082,
+    "p25": 1.0654475998599082,
+    "p75": 1.0654475998599082,
+    "min": 1.0654475998599082,
+    "max": 1.0654475998599082,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 128,
+    "use_cache": true,
+    "gen_tokens": 8
+   },
+   "metric": "peak_bytes",
+   "unit": "bytes",
+   "status": "ok",
+   "samples": [
+    3974619136.0
+   ],
+   "summary": {
+    "median": 3974619136.0,
+    "p25": 3974619136.0,
+    "p75": 3974619136.0,
+    "min": 3974619136.0,
+    "max": 3974619136.0,
+    "n": 1
+   },
+   "memory_kind": "process_rss"
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 128,
+    "use_cache": true,
+    "gen_tokens": 8
+   },
+   "metric": "cache_bytes",
+   "unit": "bytes",
+   "status": "ok",
+   "samples": [
+    15482880.0
+   ],
+   "summary": {
+    "median": 15482880.0,
+    "p25": 15482880.0,
+    "p75": 15482880.0,
+    "min": 15482880.0,
+    "max": 15482880.0,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 128,
+    "use_cache": false,
+    "gen_tokens": 8
+   },
+   "metric": "per_token_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    0.37886960012838244,
+    0.37589089991524816,
+    0.4001937999855727,
+    0.392152399988845,
+    0.40791469998657703,
+    0.4117734001483768,
+    0.376844699960202
+   ],
+   "summary": {
+    "median": 0.392152399988845,
+    "p25": 0.3778571500442922,
+    "p75": 0.40405424998607486,
+    "min": 0.37589089991524816,
+    "max": 0.4117734001483768,
+    "n": 7
+   },
+   "per_position_median": [
+    0.37887,
+    0.375891,
+    0.400194,
+    0.392152,
+    0.407915,
+    0.411773,
+    0.376845
+   ]
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 128,
+    "use_cache": false,
+    "gen_tokens": 8
+   },
+   "metric": "ttft_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    0.35977800004184246
+   ],
+   "summary": {
+    "median": 0.35977800004184246,
+    "p25": 0.35977800004184246,
+    "p75": 0.35977800004184246,
+    "min": 0.35977800004184246,
+    "max": 0.35977800004184246,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 128,
+    "use_cache": false,
+    "gen_tokens": 8
+   },
+   "metric": "total_s",
+   "unit": "s",
+   "status": "ok",
+   "samples": [
+    3.1034175001550466
+   ],
+   "summary": {
+    "median": 3.1034175001550466,
+    "p25": 3.1034175001550466,
+    "p75": 3.1034175001550466,
+    "min": 3.1034175001550466,
+    "max": 3.1034175001550466,
+    "n": 1
+   }
+  },
+  {
+   "config": {
+    "model": "qwen3-1.7b",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "prompt_len": 128,
+    "use_cache": false,
+    "gen_tokens": 8
+   },
+   "metric": "peak_bytes",
+   "unit": "bytes",
+   "status": "ok",
+   "samples": [
+    4023177216.0
+   ],
+   "summary": {
+    "median": 4023177216.0,
+    "p25": 4023177216.0,
+    "p75": 4023177216.0,
+    "min": 4023177216.0,
+    "max": 4023177216.0,
+    "n": 1
+   },
+   "memory_kind": "process_rss"
+  }
+ ],
+ "artifacts": {
+  "duration_s": 15.3
+ }
+}

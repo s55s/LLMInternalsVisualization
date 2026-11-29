@@ -1,0 +1,5328 @@
+{
+ "schema_version": 1,
+ "experiment": "speculative",
+ "run_id": "2026-11-29T20-55-59Z_cpu-smoke_4f20fb",
+ "backend": "cpu",
+ "smoke": true,
+ "environment": {
+  "timestamp": "2026-11-29T20:55:38+00:00",
+  "os": {
+   "system": "Windows",
+   "release": "11",
+   "version": "10.0.26300",
+   "machine": "AMD64"
+  },
+  "cpu": {
+   "name": "AMD Ryzen 5 9600X 6-Core Processor",
+   "physical_cores": 6,
+   "logical_cores": 12
+  },
+  "ram_bytes": 33946959872,
+  "power_profile": "balanced",
+  "python": "3.12.11",
+  "torch": {
+   "version": "2.15.0+cpu",
+   "devices": [
+    "cpu"
+   ],
+   "transformers": "5.24.1"
+  },
+  "llama_cpp": {
+   "tag": "b12619",
+   "backends": {
+    "cpu": {
+     "version": "b12619",
+     "devices": []
+    },
+    "vulkan": {
+     "version": "b12619",
+     "devices": [
+      {
+       "id": "Vulkan0",
+       "name": "AMD Radeon RX 9070 XT",
+       "total_mib": 16304,
+       "free_mib": 15419
+      }
+     ]
+    }
+   }
+  },
+  "models": {
+   "qwen3-1.7b": {
+    "repo": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-0.6b": {
+    "repo": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+   },
+   "qwen3-4b": {
+    "repo": "Qwen/Qwen3-4B-Base",
+    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+   },
+   "qwen3.5-2b": {
+    "repo": "Qwen/Qwen3.5-2B-Base",
+    "revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c"
+   }
+  },
+  "gguf": {
+   "qwen3-0.6b/f16": {
+    "bytes": 1198182112,
+    "llama_cpp": "b12619",
+    "sha256": "422ce70a56d3c843a0e8fb80e3faa72a5c969ce7ed99471a3ef989c53a963918",
+    "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+   },
+   "qwen3-0.6b/q8_0": {
+    "bytes": 639446752,
+    "llama_cpp": "b12619",
+    "sha256": "ee7c4dc6e8beeeac412d8c2a2e3b428d3daa37956e0b810fe3f852f21d27c823",
+    "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+   },
+   "qwen3-1.7b/f16": {
+    "bytes": 3447348960,
+    "llama_cpp": "b12619",
+    "sha256": "3803353175dd317a626c50eac8317477eb5f7022035eccea4636a3678e7a9f0c",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q4_0": {
+    "bytes": 1054422752,
+    "llama_cpp": "b12619",
+    "sha256": "c4c805331bc9534446f665efd4df6b37862db7ff95c0a43b4f3fe4f8bd079f1b",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q4_0-imat": {
+    "bytes": 1056782272,
+    "llama_cpp": "b12619",
+    "sha256": "0d0c60db631c788f3508219efee1f1c62f33972a5b79e94df950b45b3b54ba05",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q4_k_m": {
+    "bytes": 1107408608,
+    "llama_cpp": "b12619",
+    "sha256": "fa8dd062605cf41a97a1c790e1f4343dcb2ef5462b34997dd4810a7d9f9b207e",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q8_0": {
+    "bytes": 1834426080,
+    "llama_cpp": "b12619",
+    "sha256": "4a60296a3c3ebad2fc1d0822f548f03fc991ebea0df125163504e23e774dd4fb",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-4b/f16": {
+    "bytes": 8051284800,
+    "llama_cpp": "b12619",
+    "sha256": "fc87812444525bd1c829ce76f449387a7bed2ae53f180bdf905b2791d066eb1f",
+    "source_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+   },
+   "qwen3-4b/q8_0": {
+    "bytes": 4280404800,
+    "llama_cpp": "b12619",
+    "sha256": "31a12ff8d8ff3f691b33fa7c5df5ea28104fc8d671803e78c19c7922af034204",
+    "source_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+   },
+   "qwen3.5-2b/f16": {
+    "bytes": 3897385536,
+    "llama_cpp": "b12619",
+    "sha256": "41c808d1f2085bff14d36f9f3b9874000dc352762856bf0908121bfab9c9ffdd",
+    "source_revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c"
+   }
+  }
+ },
+ "parameters": {
+  "flash_attn": "on",
+  "timeout_s": 1800,
+  "protocol": {
+   "warmup": 1,
+   "reps": 1
+  },
+  "pairs": [
+   {
+    "draft": "qwen3-0.6b",
+    "target": "qwen3-1.7b"
+   }
+  ],
+  "variants_gpu": [
+   "q8_0"
+  ],
+  "variants_cpu": [
+   "q8_0"
+  ],
+  "draft_lengths": [
+   2,
+   4
+  ],
+  "n_predict": 32,
+  "ctx": 4096,
+  "modes": [
+   {
+    "name": "greedy",
+    "temperature": 0.0
+   }
+  ],
+  "prompts": {
+   "predictable": [
+    "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Monday, Tuesday, Wednesday,"
+   ],
+   "medium": [
+    "The Danube is the second-longest river in Europe. It flows through",
+    "Photosynthesis is the process by which green plants convert light energy into",
+    "The Great Wall of China is a series of fortifications that were built"
+   ],
+   "unpredictable": [
+    "The old lighthouse keeper opened the door and saw something that made him"
+   ]
+  },
+  "traces": {
+   "draft": "qwen3-0.6b",
+   "target": "qwen3-1.7b",
+   "k": 4,
+   "max_steps": 4,
+   "temperature_sampling": 0.8,
+   "seed": 7
+  },
+  "smoke": true,
+  "part": "traces"
+ },
+ "records": [
+  {
+   "config": {
+    "draft": "qwen3-0.6b",
+    "target": "qwen3-1.7b",
+    "k": 4
+   },
+   "metric": "traces_recorded",
+   "unit": "count",
+   "status": "ok",
+   "samples": [
+    6.0
+   ],
+   "summary": {
+    "median": 6.0,
+    "p25": 6.0,
+    "p75": 6.0,
+    "min": 6.0,
+    "max": 6.0,
+    "n": 1
+   }
+  }
+ ],
+ "artifacts": {
+  "traces": {
+   "draft": "qwen3-0.6b",
+   "target": "qwen3-1.7b",
+   "k": 4,
+   "traces": [
+    {
+     "mode": "greedy",
+     "temperature": 0.0,
+     "category": "predictable",
+     "prompt_index": 0,
+     "prompt": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Monday, Tuesday, Wednesday,",
+     "k": 4,
+     "steps": [
+      {
+       "context_tail": [
+        " Friday",
+        ",",
+        " Saturday",
+        ",",
+        " Sunday",
+        ",",
+        " Monday",
+        ",",
+        " Tuesday",
+        ",",
+        " Wednesday",
+        ","
+       ],
+       "drafts": [
+        {
+         "token": " Thursday",
+         "id": 7794,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Thursday",
+           "id": 7794,
+           "p": 0.91691
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.0095
+          },
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.00756
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00502
+          },
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.00475
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Thursday",
+           "id": 7794,
+           "p": 0.94256
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.01859
+          },
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.01328
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00173
+          },
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.00172
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.95282
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00737
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00529
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00364
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00194
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.95663
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00766
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.0044
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00408
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00348
+          }
+         ]
+        },
+        {
+         "token": " Friday",
+         "id": 6602,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.95287
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00634
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00362
+          },
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.0034
+          },
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.00321
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.96481
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.01063
+          },
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.00253
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.0023
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.002
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.92668
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.01442
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00875
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00783
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.0035
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.94544
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.01084
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00542
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00532
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00444
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " Saturday",
+        "id": 7728,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        ",",
+        " Monday",
+        ",",
+        " Tuesday",
+        ",",
+        " Wednesday",
+        ",",
+        " Thursday",
+        ",",
+        " Friday",
+        ",",
+        " Saturday"
+       ],
+       "drafts": [
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.95989
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00779
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00464
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00463
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.002
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.9451
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.01252
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00875
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00471
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00421
+          }
+         ]
+        },
+        {
+         "token": " Sunday",
+         "id": 7270,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.98174
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00417
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00214
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00109
+          },
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.00069
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.90377
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.05315
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00917
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00458
+          },
+          {
+           "token": " or",
+           "id": 476,
+           "p": 0.00297
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.80871
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.04063
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.02484
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.02422
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.01068
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.61321
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.09858
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.04145
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.03984
+          },
+          {
+           "token": ":",
+           "id": 25,
+           "p": 0.01678
+          }
+         ]
+        },
+        {
+         "token": " Monday",
+         "id": 7014,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.96258
+          },
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.00553
+          },
+          {
+           "token": " Tuesday",
+           "id": 7589,
+           "p": 0.00534
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00211
+          },
+          {
+           "token": "Monday",
+           "id": 35239,
+           "p": 0.00186
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.94784
+          },
+          {
+           "token": " Tuesday",
+           "id": 7589,
+           "p": 0.0163
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00397
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00378
+          },
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.00194
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": ",",
+        "id": 11,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        " Wednesday",
+        ",",
+        " Thursday",
+        ",",
+        " Friday",
+        ",",
+        " Saturday",
+        ",",
+        " Sunday",
+        ",",
+        " Monday",
+        ","
+       ],
+       "drafts": [
+        {
+         "token": " Tuesday",
+         "id": 7589,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Tuesday",
+           "id": 7589,
+           "p": 0.95564
+          },
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.00689
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00325
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00309
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00232
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Tuesday",
+           "id": 7589,
+           "p": 0.96637
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00694
+          },
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.00569
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00395
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00225
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.9736
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00465
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00343
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00304
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00121
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98131
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00333
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00228
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00202
+          },
+          {
+           "token": ",\n",
+           "id": 345,
+           "p": 0.00107
+          }
+         ]
+        },
+        {
+         "token": " Wednesday",
+         "id": 7920,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.98147
+          },
+          {
+           "token": "Wednesday",
+           "id": 40519,
+           "p": 0.00176
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00166
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00101
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00098
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.98243
+          },
+          {
+           "token": " Thursday",
+           "id": 7794,
+           "p": 0.00284
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00239
+          },
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.00198
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.0016
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.97967
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00345
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00303
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00183
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00109
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98247
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00249
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00225
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00192
+          },
+          {
+           "token": ",\n",
+           "id": 345,
+           "p": 0.00119
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " Thursday",
+        "id": 7794,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        ",",
+        " Saturday",
+        ",",
+        " Sunday",
+        ",",
+        " Monday",
+        ",",
+        " Tuesday",
+        ",",
+        " Wednesday",
+        ",",
+        " Thursday"
+       ],
+       "drafts": [
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.97783
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.0035
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00312
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00208
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00112
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98434
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00266
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00222
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00178
+          },
+          {
+           "token": ",\n",
+           "id": 345,
+           "p": 0.0008
+          }
+         ]
+        },
+        {
+         "token": " Friday",
+         "id": 6602,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.97958
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00243
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.0021
+          },
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.00137
+          },
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.00131
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.98119
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00349
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.0023
+          },
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.00179
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00141
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.96608
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00612
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00516
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00416
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00219
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98273
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00329
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00267
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00223
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00083
+          }
+         ]
+        },
+        {
+         "token": " Saturday",
+         "id": 7728,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.98324
+          },
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.00342
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00238
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00097
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00089
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.98465
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00234
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00213
+          },
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.00186
+          },
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.00132
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": ",",
+        "id": 11,
+        "kind": "bonus"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "greedy",
+     "temperature": 0.0,
+     "category": "medium",
+     "prompt_index": 0,
+     "prompt": "The Danube is the second-longest river in Europe. It flows through",
+     "k": 4,
+     "steps": [
+      {
+       "context_tail": [
+        " is",
+        " the",
+        " second",
+        "-long",
+        "est",
+        " river",
+        " in",
+        " Europe",
+        ".",
+        " It",
+        " flows",
+        " through"
+       ],
+       "drafts": [
+        {
+         "token": " ",
+         "id": 220,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.27039
+          },
+          {
+           "token": " Germany",
+           "id": 9856,
+           "p": 0.10098
+          },
+          {
+           "token": " ten",
+           "id": 5779,
+           "p": 0.09454
+          },
+          {
+           "token": " eight",
+           "id": 8063,
+           "p": 0.05459
+          },
+          {
+           "token": " nine",
+           "id": 11627,
+           "p": 0.05155
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.30037
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.10714
+          },
+          {
+           "token": " six",
+           "id": 4743,
+           "p": 0.06536
+          },
+          {
+           "token": " nine",
+           "id": 11627,
+           "p": 0.04767
+          },
+          {
+           "token": " several",
+           "id": 3807,
+           "p": 0.04108
+          }
+         ]
+        },
+        {
+         "token": "1",
+         "id": 16,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.90597
+          },
+          {
+           "token": "9",
+           "id": 24,
+           "p": 0.0698
+          },
+          {
+           "token": "8",
+           "id": 23,
+           "p": 0.00668
+          },
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.00577
+          },
+          {
+           "token": "3",
+           "id": 18,
+           "p": 0.00339
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.92641
+          },
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.02398
+          },
+          {
+           "token": "3",
+           "id": 18,
+           "p": 0.01734
+          },
+          {
+           "token": "4",
+           "id": 19,
+           "p": 0.01172
+          },
+          {
+           "token": "5",
+           "id": 20,
+           "p": 0.00743
+          }
+         ]
+        },
+        {
+         "token": "1",
+         "id": 16,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "0",
+           "id": 15,
+           "p": 0.88526
+          },
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.04669
+          },
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.02217
+          },
+          {
+           "token": "4",
+           "id": 19,
+           "p": 0.01148
+          },
+          {
+           "token": "5",
+           "id": 20,
+           "p": 0.00957
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.44117
+          },
+          {
+           "token": "0",
+           "id": 15,
+           "p": 0.43473
+          },
+          {
+           "token": "4",
+           "id": 19,
+           "p": 0.0228
+          },
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.02217
+          },
+          {
+           "token": "3",
+           "id": 18,
+           "p": 0.01925
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 2,
+       "new_token": {
+        "token": "0",
+        "id": 15,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        "-long",
+        "est",
+        " river",
+        " in",
+        " Europe",
+        ".",
+        " It",
+        " flows",
+        " through",
+        " ",
+        "1",
+        "0"
+       ],
+       "drafts": [
+        {
+         "token": " countries",
+         "id": 5837,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " countries",
+           "id": 5837,
+           "p": 0.80787
+          },
+          {
+           "token": " European",
+           "id": 7513,
+           "p": 0.098
+          },
+          {
+           "token": " of",
+           "id": 315,
+           "p": 0.03368
+          },
+          {
+           "token": " nations",
+           "id": 16675,
+           "p": 0.01397
+          },
+          {
+           "token": " Central",
+           "id": 10684,
+           "p": 0.00964
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " countries",
+           "id": 5837,
+           "p": 0.76708
+          },
+          {
+           "token": " states",
+           "id": 5302,
+           "p": 0.06168
+          },
+          {
+           "token": " European",
+           "id": 7513,
+           "p": 0.05472
+          },
+          {
+           "token": " nations",
+           "id": 16675,
+           "p": 0.01667
+          },
+          {
+           "token": " republic",
+           "id": 34444,
+           "p": 0.01166
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.2542
+          },
+          {
+           "token": ":",
+           "id": 25,
+           "p": 0.21404
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.12754
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.11974
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.06728
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.30525
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.13901
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.13624
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.08142
+          },
+          {
+           "token": ":",
+           "id": 25,
+           "p": 0.06844
+          }
+         ]
+        },
+        {
+         "token": " from",
+         "id": 504,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " including",
+           "id": 2670,
+           "p": 0.15065
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.09618
+          },
+          {
+           "token": " with",
+           "id": 448,
+           "p": 0.07602
+          },
+          {
+           "token": " from",
+           "id": 504,
+           "p": 0.0506
+          },
+          {
+           "token": " of",
+           "id": 315,
+           "p": 0.03743
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " from",
+           "id": 504,
+           "p": 0.12148
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.10522
+          },
+          {
+           "token": " including",
+           "id": 2670,
+           "p": 0.06765
+          },
+          {
+           "token": " passing",
+           "id": 12299,
+           "p": 0.04644
+          },
+          {
+           "token": " with",
+           "id": 448,
+           "p": 0.03725
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 2,
+       "new_token": {
+        "token": " including",
+        "id": 2670,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " in",
+        " Europe",
+        ".",
+        " It",
+        " flows",
+        " through",
+        " ",
+        "1",
+        "0",
+        " countries",
+        ",",
+        " including"
+       ],
+       "drafts": [
+        {
+         "token": " Romania",
+         "id": 46049,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Germany",
+           "id": 9856,
+           "p": 0.31628
+          },
+          {
+           "token": " Austria",
+           "id": 34898,
+           "p": 0.15847
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.12383
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.05986
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.05581
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.21261
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.09541
+          },
+          {
+           "token": " Austria",
+           "id": 34898,
+           "p": 0.07752
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.06942
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.06588
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": " Germany",
+        "id": 9856,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " Europe",
+        ".",
+        " It",
+        " flows",
+        " through",
+        " ",
+        "1",
+        "0",
+        " countries",
+        ",",
+        " including",
+        " Germany"
+       ],
+       "drafts": [
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.56188
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.22665
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.14845
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.02069
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.01029
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.85884
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.06522
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.02781
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.02475
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.0032
+          }
+         ]
+        },
+        {
+         "token": " Austria",
+         "id": 34898,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Austria",
+           "id": 34898,
+           "p": 0.47107
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.08939
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.07603
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.05438
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.05134
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Austria",
+           "id": 34898,
+           "p": 0.44859
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.10488
+          },
+          {
+           "token": " Slovakia",
+           "id": 80685,
+           "p": 0.10458
+          },
+          {
+           "token": " Poland",
+           "id": 27602,
+           "p": 0.08943
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.08377
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.8865
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.10727
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00106
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00099
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.0009
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.95978
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.03288
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00183
+          },
+          {
+           "token": ",\n",
+           "id": 345,
+           "p": 0.00087
+          },
+          {
+           "token": "-H",
+           "id": 11278,
+           "p": 0.00063
+          }
+         ]
+        },
+        {
+         "token": " Slovakia",
+         "id": 80685,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.30983
+          },
+          {
+           "token": " Slovakia",
+           "id": 80685,
+           "p": 0.27111
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.17485
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.05947
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.03496
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Slovakia",
+           "id": 80685,
+           "p": 0.41721
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.33273
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.06506
+          },
+          {
+           "token": " Croatia",
+           "id": 57211,
+           "p": 0.02879
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.02006
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 3,
+       "new_token": {
+        "token": " and",
+        "id": 323,
+        "kind": "correction"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "greedy",
+     "temperature": 0.0,
+     "category": "medium",
+     "prompt_index": 1,
+     "prompt": "Photosynthesis is the process by which green plants convert light energy into",
+     "k": 4,
+     "steps": [
+      {
+       "context_tail": [
+        "ynthesis",
+        " is",
+        " the",
+        " process",
+        " by",
+        " which",
+        " green",
+        " plants",
+        " convert",
+        " light",
+        " energy",
+        " into"
+       ],
+       "drafts": [
+        {
+         "token": " chemical",
+         "id": 11483,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " chemical",
+           "id": 11483,
+           "p": 0.95909
+          },
+          {
+           "token": " organic",
+           "id": 17356,
+           "p": 0.00995
+          },
+          {
+           "token": " stored",
+           "id": 9768,
+           "p": 0.00891
+          },
+          {
+           "token": " glucose",
+           "id": 33223,
+           "p": 0.00327
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.00314
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " chemical",
+           "id": 11483,
+           "p": 0.93538
+          },
+          {
+           "token": " stored",
+           "id": 9768,
+           "p": 0.01668
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.00927
+          },
+          {
+           "token": " energy",
+           "id": 4802,
+           "p": 0.00694
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.00566
+          }
+         ]
+        },
+        {
+         "token": " energy",
+         "id": 4802,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " energy",
+           "id": 4802,
+           "p": 0.99785
+          },
+          {
+           "token": " potential",
+           "id": 4650,
+           "p": 0.00068
+          },
+          {
+           "token": " bonds",
+           "id": 26363,
+           "p": 0.00042
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00023
+          },
+          {
+           "token": " forms",
+           "id": 7586,
+           "p": 9e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " energy",
+           "id": 4802,
+           "p": 0.98638
+          },
+          {
+           "token": " potential",
+           "id": 4650,
+           "p": 0.00208
+          },
+          {
+           "token": " bonds",
+           "id": 26363,
+           "p": 0.00152
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00114
+          },
+          {
+           "token": " power",
+           "id": 2355,
+           "p": 0.00088
+          }
+         ]
+        },
+        {
+         "token": ".",
+         "id": 13,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.46784
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.23914
+          },
+          {
+           "token": " stored",
+           "id": 9768,
+           "p": 0.11483
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.07822
+          },
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.01829
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.33017
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.1719
+          },
+          {
+           "token": " stored",
+           "id": 9768,
+           "p": 0.14875
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.14383
+          },
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.02707
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 2,
+       "new_token": {
+        "token": ",",
+        "id": 11,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " process",
+        " by",
+        " which",
+        " green",
+        " plants",
+        " convert",
+        " light",
+        " energy",
+        " into",
+        " chemical",
+        " energy",
+        ","
+       ],
+       "drafts": [
+        {
+         "token": " which",
+         "id": 892,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " storing",
+           "id": 27572,
+           "p": 0.24269
+          },
+          {
+           "token": " producing",
+           "id": 17387,
+           "p": 0.15562
+          },
+          {
+           "token": " primarily",
+           "id": 15503,
+           "p": 0.12602
+          },
+          {
+           "token": " which",
+           "id": 892,
+           "p": 0.10163
+          },
+          {
+           "token": " using",
+           "id": 1667,
+           "p": 0.09113
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " which",
+           "id": 892,
+           "p": 0.21852
+          },
+          {
+           "token": " storing",
+           "id": 27572,
+           "p": 0.14422
+          },
+          {
+           "token": " producing",
+           "id": 17387,
+           "p": 0.10905
+          },
+          {
+           "token": " primarily",
+           "id": 15503,
+           "p": 0.08131
+          },
+          {
+           "token": " forming",
+           "id": 29064,
+           "p": 0.07103
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": " storing",
+        "id": 27572,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " by",
+        " which",
+        " green",
+        " plants",
+        " convert",
+        " light",
+        " energy",
+        " into",
+        " chemical",
+        " energy",
+        ",",
+        " storing"
+       ],
+       "drafts": [
+        {
+         "token": " it",
+         "id": 432,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " it",
+           "id": 432,
+           "p": 0.97141
+          },
+          {
+           "token": " this",
+           "id": 419,
+           "p": 0.01182
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.00951
+          },
+          {
+           "token": " that",
+           "id": 429,
+           "p": 0.00196
+          },
+          {
+           "token": " energy",
+           "id": 4802,
+           "p": 0.00142
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " it",
+           "id": 432,
+           "p": 0.90651
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.02568
+          },
+          {
+           "token": " this",
+           "id": 419,
+           "p": 0.02024
+          },
+          {
+           "token": " that",
+           "id": 429,
+           "p": 0.01709
+          },
+          {
+           "token": " energy",
+           "id": 4802,
+           "p": 0.01554
+          }
+         ]
+        },
+        {
+         "token": " in",
+         "id": 304,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.97637
+          },
+          {
+           "token": " as",
+           "id": 438,
+           "p": 0.02171
+          },
+          {
+           "token": " within",
+           "id": 2878,
+           "p": 0.00074
+          },
+          {
+           "token": " for",
+           "id": 369,
+           "p": 0.00031
+          },
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.00019
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.72075
+          },
+          {
+           "token": " as",
+           "id": 438,
+           "p": 0.26284
+          },
+          {
+           "token": " within",
+           "id": 2878,
+           "p": 0.00575
+          },
+          {
+           "token": " for",
+           "id": 369,
+           "p": 0.0028
+          },
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.00157
+          }
+         ]
+        },
+        {
+         "token": " the",
+         "id": 279,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.70898
+          },
+          {
+           "token": " glucose",
+           "id": 33223,
+           "p": 0.13155
+          },
+          {
+           "token": " organic",
+           "id": 17356,
+           "p": 0.10749
+          },
+          {
+           "token": " molecules",
+           "id": 34615,
+           "p": 0.01423
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.00605
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.58296
+          },
+          {
+           "token": " glucose",
+           "id": 33223,
+           "p": 0.14978
+          },
+          {
+           "token": " organic",
+           "id": 17356,
+           "p": 0.06417
+          },
+          {
+           "token": " molecules",
+           "id": 34615,
+           "p": 0.02943
+          },
+          {
+           "token": " carbohydrates",
+           "id": 61245,
+           "p": 0.02056
+          }
+         ]
+        },
+        {
+         "token": " form",
+         "id": 1352,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " form",
+           "id": 1352,
+           "p": 0.64265
+          },
+          {
+           "token": " bonds",
+           "id": 26363,
+           "p": 0.3465
+          },
+          {
+           "token": " chemical",
+           "id": 11483,
+           "p": 0.00372
+          },
+          {
+           "token": " molecules",
+           "id": 34615,
+           "p": 0.00239
+          },
+          {
+           "token": " bond",
+           "id": 10815,
+           "p": 0.00094
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " form",
+           "id": 1352,
+           "p": 0.78501
+          },
+          {
+           "token": " bonds",
+           "id": 26363,
+           "p": 0.13813
+          },
+          {
+           "token": " molecules",
+           "id": 34615,
+           "p": 0.00903
+          },
+          {
+           "token": " forms",
+           "id": 7586,
+           "p": 0.00896
+          },
+          {
+           "token": " chemical",
+           "id": 11483,
+           "p": 0.00891
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " of",
+        "id": 315,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        " light",
+        " energy",
+        " into",
+        " chemical",
+        " energy",
+        ",",
+        " storing",
+        " it",
+        " in",
+        " the",
+        " form",
+        " of"
+       ],
+       "drafts": [
+        {
+         "token": " glucose",
+         "id": 33223,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " glucose",
+           "id": 33223,
+           "p": 0.53178
+          },
+          {
+           "token": " organic",
+           "id": 17356,
+           "p": 0.25303
+          },
+          {
+           "token": " sugars",
+           "id": 69813,
+           "p": 0.09032
+          },
+          {
+           "token": " carbohydrates",
+           "id": 61245,
+           "p": 0.0821
+          },
+          {
+           "token": " sugar",
+           "id": 13163,
+           "p": 0.02115
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " glucose",
+           "id": 33223,
+           "p": 0.681
+          },
+          {
+           "token": " carbohydrates",
+           "id": 61245,
+           "p": 0.07568
+          },
+          {
+           "token": " sugars",
+           "id": 69813,
+           "p": 0.07443
+          },
+          {
+           "token": " sugar",
+           "id": 13163,
+           "p": 0.06239
+          },
+          {
+           "token": " organic",
+           "id": 17356,
+           "p": 0.03944
+          }
+         ]
+        },
+        {
+         "token": ".",
+         "id": 13,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.39598
+          },
+          {
+           "token": " or",
+           "id": 476,
+           "p": 0.26669
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.2098
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.06942
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.02006
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.59619
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.08653
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.08456
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.07114
+          },
+          {
+           "token": " or",
+           "id": 476,
+           "p": 0.06684
+          }
+         ]
+        },
+        {
+         "token": " This",
+         "id": 1096,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " This",
+           "id": 1096,
+           "p": 0.73467
+          },
+          {
+           "token": " It",
+           "id": 1084,
+           "p": 0.06686
+          },
+          {
+           "token": " The",
+           "id": 576,
+           "p": 0.03633
+          },
+          {
+           "token": " While",
+           "id": 5976,
+           "p": 0.02044
+          },
+          {
+           "token": " In",
+           "id": 758,
+           "p": 0.01427
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " This",
+           "id": 1096,
+           "p": 0.64536
+          },
+          {
+           "token": " It",
+           "id": 1084,
+           "p": 0.0832
+          },
+          {
+           "token": " The",
+           "id": 576,
+           "p": 0.06341
+          },
+          {
+           "token": " In",
+           "id": 758,
+           "p": 0.03873
+          },
+          {
+           "token": " However",
+           "id": 4354,
+           "p": 0.02319
+          }
+         ]
+        },
+        {
+         "token": " process",
+         "id": 1882,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " process",
+           "id": 1882,
+           "p": 0.70006
+          },
+          {
+           "token": " fundamental",
+           "id": 15811,
+           "p": 0.12458
+          },
+          {
+           "token": " vital",
+           "id": 16198,
+           "p": 0.03606
+          },
+          {
+           "token": " essential",
+           "id": 7565,
+           "p": 0.02057
+          },
+          {
+           "token": " conversion",
+           "id": 14409,
+           "p": 0.0176
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " process",
+           "id": 1882,
+           "p": 0.89035
+          },
+          {
+           "token": " chemical",
+           "id": 11483,
+           "p": 0.01509
+          },
+          {
+           "token": " fundamental",
+           "id": 15811,
+           "p": 0.01123
+          },
+          {
+           "token": " transformation",
+           "id": 17991,
+           "p": 0.01114
+          },
+          {
+           "token": " conversion",
+           "id": 14409,
+           "p": 0.01114
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " is",
+        "id": 374,
+        "kind": "bonus"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "greedy",
+     "temperature": 0.0,
+     "category": "medium",
+     "prompt_index": 2,
+     "prompt": "The Great Wall of China is a series of fortifications that were built",
+     "k": 4,
+     "steps": [
+      {
+       "context_tail": [
+        " Wall",
+        " of",
+        " China",
+        " is",
+        " a",
+        " series",
+        " of",
+        " fort",
+        "ifications",
+        " that",
+        " were",
+        " built"
+       ],
+       "drafts": [
+        {
+         "token": " to",
+         "id": 311,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " by",
+           "id": 553,
+           "p": 0.2641
+          },
+          {
+           "token": " over",
+           "id": 916,
+           "p": 0.18387
+          },
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.11645
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.08663
+          },
+          {
+           "token": " during",
+           "id": 2337,
+           "p": 0.05836
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.2219
+          },
+          {
+           "token": " by",
+           "id": 553,
+           "p": 0.19508
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.12026
+          },
+          {
+           "token": " during",
+           "id": 2337,
+           "p": 0.11083
+          },
+          {
+           "token": " over",
+           "id": 916,
+           "p": 0.08533
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": " by",
+        "id": 553,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " of",
+        " China",
+        " is",
+        " a",
+        " series",
+        " of",
+        " fort",
+        "ifications",
+        " that",
+        " were",
+        " built",
+        " by"
+       ],
+       "drafts": [
+        {
+         "token": " the",
+         "id": 279,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.33785
+          },
+          {
+           "token": " China",
+           "id": 5616,
+           "p": 0.2677
+          },
+          {
+           "token": " successive",
+           "id": 48924,
+           "p": 0.11844
+          },
+          {
+           "token": " Chinese",
+           "id": 8453,
+           "p": 0.07177
+          },
+          {
+           "token": " various",
+           "id": 5257,
+           "p": 0.03633
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.72876
+          },
+          {
+           "token": " Chinese",
+           "id": 8453,
+           "p": 0.06554
+          },
+          {
+           "token": " various",
+           "id": 5257,
+           "p": 0.06533
+          },
+          {
+           "token": " ancient",
+           "id": 13833,
+           "p": 0.02907
+          },
+          {
+           "token": " China",
+           "id": 5616,
+           "p": 0.01779
+          }
+         ]
+        },
+        {
+         "token": " Chinese",
+         "id": 8453,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Chinese",
+           "id": 8453,
+           "p": 0.76693
+          },
+          {
+           "token": " ancient",
+           "id": 13833,
+           "p": 0.03025
+          },
+          {
+           "token": " state",
+           "id": 1584,
+           "p": 0.02809
+          },
+          {
+           "token": " successive",
+           "id": 48924,
+           "p": 0.02287
+          },
+          {
+           "token": " Qin",
+           "id": 73351,
+           "p": 0.01334
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Chinese",
+           "id": 8453,
+           "p": 0.68988
+          },
+          {
+           "token": " Han",
+           "id": 20644,
+           "p": 0.08188
+          },
+          {
+           "token": " Qin",
+           "id": 73351,
+           "p": 0.05477
+          },
+          {
+           "token": " Ming",
+           "id": 55883,
+           "p": 0.03497
+          },
+          {
+           "token": " X",
+           "id": 1599,
+           "p": 0.0152
+          }
+         ]
+        },
+        {
+         "token": " to",
+         "id": 311,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.15416
+          },
+          {
+           "token": " dyn",
+           "id": 31070,
+           "p": 0.09646
+          },
+          {
+           "token": " over",
+           "id": 916,
+           "p": 0.08893
+          },
+          {
+           "token": " state",
+           "id": 1584,
+           "p": 0.08753
+          },
+          {
+           "token": " government",
+           "id": 3033,
+           "p": 0.08075
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.15624
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.13169
+          },
+          {
+           "token": " dyn",
+           "id": 31070,
+           "p": 0.11102
+          },
+          {
+           "token": " over",
+           "id": 916,
+           "p": 0.06918
+          },
+          {
+           "token": " people",
+           "id": 1251,
+           "p": 0.05457
+          }
+         ]
+        },
+        {
+         "token": " protect",
+         "id": 6016,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " protect",
+           "id": 6016,
+           "p": 0.61586
+          },
+          {
+           "token": " defend",
+           "id": 10505,
+           "p": 0.18102
+          },
+          {
+           "token": " control",
+           "id": 2524,
+           "p": 0.04178
+          },
+          {
+           "token": " prevent",
+           "id": 5358,
+           "p": 0.02073
+          },
+          {
+           "token": " keep",
+           "id": 2506,
+           "p": 0.01779
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " protect",
+           "id": 6016,
+           "p": 0.49479
+          },
+          {
+           "token": " defend",
+           "id": 10505,
+           "p": 0.28286
+          },
+          {
+           "token": " prevent",
+           "id": 5358,
+           "p": 0.04419
+          },
+          {
+           "token": " control",
+           "id": 2524,
+           "p": 0.01989
+          },
+          {
+           "token": " resist",
+           "id": 22106,
+           "p": 0.01826
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " their",
+        "id": 862,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        " of",
+        " fort",
+        "ifications",
+        " that",
+        " were",
+        " built",
+        " by",
+        " the",
+        " Chinese",
+        " to",
+        " protect",
+        " their"
+       ],
+       "drafts": [
+        {
+         "token": " country",
+         "id": 3146,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " borders",
+           "id": 23806,
+           "p": 0.16903
+          },
+          {
+           "token": " country",
+           "id": 3146,
+           "p": 0.1454
+          },
+          {
+           "token": " empire",
+           "id": 31347,
+           "p": 0.11001
+          },
+          {
+           "token": " states",
+           "id": 5302,
+           "p": 0.04456
+          },
+          {
+           "token": " nation",
+           "id": 6995,
+           "p": 0.03889
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " country",
+           "id": 3146,
+           "p": 0.21528
+          },
+          {
+           "token": " territory",
+           "id": 17971,
+           "p": 0.1413
+          },
+          {
+           "token": " borders",
+           "id": 23806,
+           "p": 0.0971
+          },
+          {
+           "token": " homeland",
+           "id": 55236,
+           "p": 0.06915
+          },
+          {
+           "token": " territories",
+           "id": 38443,
+           "p": 0.04556
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": " borders",
+        "id": 23806,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " fort",
+        "ifications",
+        " that",
+        " were",
+        " built",
+        " by",
+        " the",
+        " Chinese",
+        " to",
+        " protect",
+        " their",
+        " borders"
+       ],
+       "drafts": [
+        {
+         "token": ".",
+         "id": 13,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.34861
+          },
+          {
+           "token": " from",
+           "id": 504,
+           "p": 0.28141
+          },
+          {
+           "token": " against",
+           "id": 2348,
+           "p": 0.08624
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.08569
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.04242
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.24989
+          },
+          {
+           "token": " from",
+           "id": 504,
+           "p": 0.22705
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.20104
+          },
+          {
+           "token": " against",
+           "id": 2348,
+           "p": 0.101
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.06623
+          }
+         ]
+        },
+        {
+         "token": " It",
+         "id": 1084,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " The",
+           "id": 576,
+           "p": 0.29379
+          },
+          {
+           "token": " It",
+           "id": 1084,
+           "p": 0.21104
+          },
+          {
+           "token": " In",
+           "id": 758,
+           "p": 0.02318
+          },
+          {
+           "token": " These",
+           "id": 4220,
+           "p": 0.02316
+          },
+          {
+           "token": " There",
+           "id": 2619,
+           "p": 0.01968
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " It",
+           "id": 1084,
+           "p": 0.41319
+          },
+          {
+           "token": " The",
+           "id": 576,
+           "p": 0.19999
+          },
+          {
+           "token": " These",
+           "id": 4220,
+           "p": 0.05169
+          },
+          {
+           "token": " They",
+           "id": 2379,
+           "p": 0.02883
+          },
+          {
+           "token": " In",
+           "id": 758,
+           "p": 0.01674
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 1,
+       "new_token": {
+        "token": " The",
+        "id": 576,
+        "kind": "correction"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "greedy",
+     "temperature": 0.0,
+     "category": "unpredictable",
+     "prompt_index": 0,
+     "prompt": "The old lighthouse keeper opened the door and saw something that made him",
+     "k": 4,
+     "steps": [
+      {
+       "context_tail": [
+        " l",
+        "ighthouse",
+        " keeper",
+        " opened",
+        " the",
+        " door",
+        " and",
+        " saw",
+        " something",
+        " that",
+        " made",
+        " him"
+       ],
+       "drafts": [
+        {
+         "token": " smile",
+         "id": 15289,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " jump",
+           "id": 7784,
+           "p": 0.10627
+          },
+          {
+           "token": " trem",
+           "id": 18162,
+           "p": 0.06097
+          },
+          {
+           "token": " stop",
+           "id": 2936,
+           "p": 0.06013
+          },
+          {
+           "token": " feel",
+           "id": 2666,
+           "p": 0.04356
+          },
+          {
+           "token": " ______",
+           "id": 32671,
+           "p": 0.04308
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " smile",
+           "id": 15289,
+           "p": 0.05259
+          },
+          {
+           "token": " look",
+           "id": 1401,
+           "p": 0.04464
+          },
+          {
+           "token": " laugh",
+           "id": 12550,
+           "p": 0.04107
+          },
+          {
+           "token": " jump",
+           "id": 7784,
+           "p": 0.0378
+          },
+          {
+           "token": " wonder",
+           "id": 5775,
+           "p": 0.03591
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": " jump",
+        "id": 7784,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        "ighthouse",
+        " keeper",
+        " opened",
+        " the",
+        " door",
+        " and",
+        " saw",
+        " something",
+        " that",
+        " made",
+        " him",
+        " jump"
+       ],
+       "drafts": [
+        {
+         "token": ".",
+         "id": 13,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.23748
+          },
+          {
+           "token": " back",
+           "id": 1182,
+           "p": 0.19447
+          },
+          {
+           "token": " out",
+           "id": 700,
+           "p": 0.07436
+          },
+          {
+           "token": ":",
+           "id": 25,
+           "p": 0.0607
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.04793
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.44243
+          },
+          {
+           "token": " with",
+           "id": 448,
+           "p": 0.0686
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.04629
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.04132
+          },
+          {
+           "token": " out",
+           "id": 700,
+           "p": 0.04107
+          }
+         ]
+        },
+        {
+         "token": " He",
+         "id": 1260,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " It",
+           "id": 1084,
+           "p": 0.14757
+          },
+          {
+           "token": " He",
+           "id": 1260,
+           "p": 0.1442
+          },
+          {
+           "token": " What",
+           "id": 3555,
+           "p": 0.06093
+          },
+          {
+           "token": " The",
+           "id": 576,
+           "p": 0.05407
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.04128
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " He",
+           "id": 1260,
+           "p": 0.27118
+          },
+          {
+           "token": " What",
+           "id": 3555,
+           "p": 0.11867
+          },
+          {
+           "token": " It",
+           "id": 1084,
+           "p": 0.09139
+          },
+          {
+           "token": " The",
+           "id": 576,
+           "p": 0.08867
+          },
+          {
+           "token": " \"",
+           "id": 330,
+           "p": 0.04174
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 1,
+       "new_token": {
+        "token": " It",
+        "id": 1084,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " opened",
+        " the",
+        " door",
+        " and",
+        " saw",
+        " something",
+        " that",
+        " made",
+        " him",
+        " jump",
+        ".",
+        " It"
+       ],
+       "drafts": [
+        {
+         "token": " was",
+         "id": 572,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " was",
+           "id": 572,
+           "p": 0.89848
+          },
+          {
+           "token": " wasn",
+           "id": 5710,
+           "p": 0.02423
+          },
+          {
+           "token": " looked",
+           "id": 6966,
+           "p": 0.0145
+          },
+          {
+           "token": "'s",
+           "id": 594,
+           "p": 0.00944
+          },
+          {
+           "token": " had",
+           "id": 1030,
+           "p": 0.00789
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " was",
+           "id": 572,
+           "p": 0.8324
+          },
+          {
+           "token": " looked",
+           "id": 6966,
+           "p": 0.04072
+          },
+          {
+           "token": " wasn",
+           "id": 5710,
+           "p": 0.01663
+          },
+          {
+           "token": " had",
+           "id": 1030,
+           "p": 0.01322
+          },
+          {
+           "token": " seemed",
+           "id": 9324,
+           "p": 0.01292
+          }
+         ]
+        },
+        {
+         "token": " a",
+         "id": 264,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.483
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.14772
+          },
+          {
+           "token": " an",
+           "id": 458,
+           "p": 0.05735
+          },
+          {
+           "token": " his",
+           "id": 806,
+           "p": 0.05605
+          },
+          {
+           "token": " not",
+           "id": 537,
+           "p": 0.01834
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.63311
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.08914
+          },
+          {
+           "token": " an",
+           "id": 458,
+           "p": 0.06173
+          },
+          {
+           "token": " his",
+           "id": 806,
+           "p": 0.02833
+          },
+          {
+           "token": " not",
+           "id": 537,
+           "p": 0.01461
+          }
+         ]
+        },
+        {
+         "token": " beautiful",
+         "id": 6233,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " small",
+           "id": 2613,
+           "p": 0.04618
+          },
+          {
+           "token": " man",
+           "id": 883,
+           "p": 0.03072
+          },
+          {
+           "token": " large",
+           "id": 3460,
+           "p": 0.03036
+          },
+          {
+           "token": " huge",
+           "id": 6765,
+           "p": 0.02659
+          },
+          {
+           "token": " little",
+           "id": 2632,
+           "p": 0.02605
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " beautiful",
+           "id": 6233,
+           "p": 0.04203
+          },
+          {
+           "token": " man",
+           "id": 883,
+           "p": 0.02965
+          },
+          {
+           "token": " small",
+           "id": 2613,
+           "p": 0.02853
+          },
+          {
+           "token": " huge",
+           "id": 6765,
+           "p": 0.02747
+          },
+          {
+           "token": " big",
+           "id": 2409,
+           "p": 0.02326
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 2,
+       "new_token": {
+        "token": " small",
+        "id": 2613,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " and",
+        " saw",
+        " something",
+        " that",
+        " made",
+        " him",
+        " jump",
+        ".",
+        " It",
+        " was",
+        " a",
+        " small"
+       ],
+       "drafts": [
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.10787
+          },
+          {
+           "token": " box",
+           "id": 3745,
+           "p": 0.0337
+          },
+          {
+           "token": " wooden",
+           "id": 22360,
+           "p": 0.02844
+          },
+          {
+           "token": " white",
+           "id": 4158,
+           "p": 0.02792
+          },
+          {
+           "token": " boy",
+           "id": 8171,
+           "p": 0.02748
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.12694
+          },
+          {
+           "token": " boy",
+           "id": 8171,
+           "p": 0.06663
+          },
+          {
+           "token": " child",
+           "id": 1682,
+           "p": 0.04097
+          },
+          {
+           "token": " boat",
+           "id": 15328,
+           "p": 0.04061
+          },
+          {
+           "token": " girl",
+           "id": 3743,
+           "p": 0.03184
+          }
+         ]
+        },
+        {
+         "token": " shiny",
+         "id": 41199,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " old",
+           "id": 2310,
+           "p": 0.05601
+          },
+          {
+           "token": " round",
+           "id": 4778,
+           "p": 0.0498
+          },
+          {
+           "token": " black",
+           "id": 3691,
+           "p": 0.04317
+          },
+          {
+           "token": " white",
+           "id": 4158,
+           "p": 0.03984
+          },
+          {
+           "token": " dark",
+           "id": 6319,
+           "p": 0.03719
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " shiny",
+           "id": 41199,
+           "p": 0.0585
+          },
+          {
+           "token": " round",
+           "id": 4778,
+           "p": 0.04683
+          },
+          {
+           "token": " white",
+           "id": 4158,
+           "p": 0.03602
+          },
+          {
+           "token": " dark",
+           "id": 6319,
+           "p": 0.03494
+          },
+          {
+           "token": " old",
+           "id": 2310,
+           "p": 0.03012
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 1,
+       "new_token": {
+        "token": " old",
+        "id": 2310,
+        "kind": "correction"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "sampling",
+     "temperature": 0.8,
+     "category": "predictable",
+     "prompt_index": 0,
+     "prompt": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Monday, Tuesday, Wednesday,",
+     "k": 4,
+     "steps": [
+      {
+       "context_tail": [
+        " Friday",
+        ",",
+        " Saturday",
+        ",",
+        " Sunday",
+        ",",
+        " Monday",
+        ",",
+        " Tuesday",
+        ",",
+        " Wednesday",
+        ","
+       ],
+       "drafts": [
+        {
+         "token": " Thursday",
+         "id": 7794,
+         "accepted": true,
+         "p_target": 0.98307,
+         "q_draft": 0.98427,
+         "r": 0.90003,
+         "target_top": [
+          {
+           "token": " Thursday",
+           "id": 7794,
+           "p": 0.91691
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.0095
+          },
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.00756
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00502
+          },
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.00475
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Thursday",
+           "id": 7794,
+           "p": 0.94256
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.01859
+          },
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.01328
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00173
+          },
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.00172
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.9914,
+         "q_draft": 0.99143,
+         "r": 0.45736,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.95282
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00737
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00529
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00364
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00194
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.95663
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00766
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.0044
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00408
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00348
+          }
+         ]
+        },
+        {
+         "token": " Friday",
+         "id": 6602,
+         "accepted": true,
+         "p_target": 0.99147,
+         "q_draft": 0.99299,
+         "r": 0.48104,
+         "target_top": [
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.95287
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00634
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00362
+          },
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.0034
+          },
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.00321
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.96481
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.01063
+          },
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.00253
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.0023
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.002
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.98334,
+         "q_draft": 0.98804,
+         "r": 0.67739,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.92668
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.01442
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00875
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00783
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.0035
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.94544
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.01084
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00542
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00532
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00444
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " Saturday",
+        "id": 7728,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        ",",
+        " Monday",
+        ",",
+        " Tuesday",
+        ",",
+        " Wednesday",
+        ",",
+        " Thursday",
+        ",",
+        " Friday",
+        ",",
+        " Saturday"
+       ],
+       "drafts": [
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99229,
+         "q_draft": 0.98675,
+         "r": 0.88828,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.95989
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00779
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00464
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00463
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.002
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.9451
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.01252
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00875
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00471
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00421
+          }
+         ]
+        },
+        {
+         "token": " Sunday",
+         "id": 7270,
+         "accepted": true,
+         "p_target": 0.9972,
+         "q_draft": 0.96365,
+         "r": 0.20269,
+         "target_top": [
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.98174
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00417
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00214
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00109
+          },
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.00069
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.90377
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.05315
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00917
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00458
+          },
+          {
+           "token": " or",
+           "id": 476,
+           "p": 0.00297
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.93361,
+         "q_draft": 0.80043,
+         "r": 0.78082,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.80871
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.04063
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.02484
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.02422
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.01068
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.61321
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.09858
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.04145
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.03984
+          },
+          {
+           "token": ":",
+           "id": 25,
+           "p": 0.01678
+          }
+         ]
+        },
+        {
+         "token": " Monday",
+         "id": 7014,
+         "accepted": true,
+         "p_target": 0.99342,
+         "q_draft": 0.98837,
+         "r": 0.45866,
+         "target_top": [
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.96258
+          },
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.00553
+          },
+          {
+           "token": " Tuesday",
+           "id": 7589,
+           "p": 0.00534
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00211
+          },
+          {
+           "token": "Monday",
+           "id": 35239,
+           "p": 0.00186
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.94784
+          },
+          {
+           "token": " Tuesday",
+           "id": 7589,
+           "p": 0.0163
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00397
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00378
+          },
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.00194
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": ",",
+        "id": 11,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        " Wednesday",
+        ",",
+        " Thursday",
+        ",",
+        " Friday",
+        ",",
+        " Saturday",
+        ",",
+        " Sunday",
+        ",",
+        " Monday",
+        ","
+       ],
+       "drafts": [
+        {
+         "token": " Tuesday",
+         "id": 7589,
+         "accepted": true,
+         "p_target": 0.99221,
+         "q_draft": 0.99311,
+         "r": 0.50257,
+         "target_top": [
+          {
+           "token": " Tuesday",
+           "id": 7589,
+           "p": 0.95564
+          },
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.00689
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00325
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00309
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00232
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Tuesday",
+           "id": 7589,
+           "p": 0.96637
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00694
+          },
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.00569
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00395
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00225
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99554,
+         "q_draft": 0.99701,
+         "r": 0.76331,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.9736
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00465
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00343
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00304
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00121
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98131
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00333
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00228
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00202
+          },
+          {
+           "token": ",\n",
+           "id": 345,
+           "p": 0.00107
+          }
+         ]
+        },
+        {
+         "token": " Wednesday",
+         "id": 7920,
+         "accepted": true,
+         "p_target": 0.99747,
+         "q_draft": 0.99692,
+         "r": 0.8811,
+         "target_top": [
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.98147
+          },
+          {
+           "token": "Wednesday",
+           "id": 40519,
+           "p": 0.00176
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00166
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00101
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00098
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Wednesday",
+           "id": 7920,
+           "p": 0.98243
+          },
+          {
+           "token": " Thursday",
+           "id": 7794,
+           "p": 0.00284
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00239
+          },
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.00198
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.0016
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99681,
+         "q_draft": 0.99725,
+         "r": 0.01241,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.97967
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00345
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00303
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00183
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00109
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98247
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00249
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00225
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00192
+          },
+          {
+           "token": ",\n",
+           "id": 345,
+           "p": 0.00119
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " Thursday",
+        "id": 7794,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        ",",
+        " Saturday",
+        ",",
+        " Sunday",
+        ",",
+        " Monday",
+        ",",
+        " Tuesday",
+        ",",
+        " Wednesday",
+        ",",
+        " Thursday"
+       ],
+       "drafts": [
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99649,
+         "q_draft": 0.99752,
+         "r": 0.0145,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.97783
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.0035
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00312
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00208
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00112
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98434
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00266
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00222
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00178
+          },
+          {
+           "token": ",\n",
+           "id": 345,
+           "p": 0.0008
+          }
+         ]
+        },
+        {
+         "token": " Friday",
+         "id": 6602,
+         "accepted": true,
+         "p_target": 0.99693,
+         "q_draft": 0.99699,
+         "r": 0.3712,
+         "target_top": [
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.97958
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00243
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.0021
+          },
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.00137
+          },
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.00131
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.98119
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00349
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.0023
+          },
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.00179
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00141
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99345,
+         "q_draft": 0.99706,
+         "r": 0.649,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.96608
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00612
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00516
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00416
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00219
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98273
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00329
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00267
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.00223
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.00083
+          }
+         ]
+        },
+        {
+         "token": " Saturday",
+         "id": 7728,
+         "accepted": true,
+         "p_target": 0.99741,
+         "q_draft": 0.99753,
+         "r": 0.54717,
+         "target_top": [
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.98324
+          },
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.00342
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00238
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00097
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00089
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Saturday",
+           "id": 7728,
+           "p": 0.98465
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00234
+          },
+          {
+           "token": " Monday",
+           "id": 7014,
+           "p": 0.00213
+          },
+          {
+           "token": " Sunday",
+           "id": 7270,
+           "p": 0.00186
+          },
+          {
+           "token": " Friday",
+           "id": 6602,
+           "p": 0.00132
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": ",",
+        "id": 11,
+        "kind": "bonus"
+       }
+      }
+     ]
+    }
+   ],
+   "scenarios": {
+    "all_accepted": {
+     "trace": 0,
+     "step": 0
+    },
+    "partial": {
+     "trace": 1,
+     "step": 0
+    },
+    "first_rejected": {
+     "trace": 1,
+     "step": 2
+    },
+    "probabilistic_accept": {
+     "trace": 5,
+     "step": 0
+    }
+   },
+   "missing_scenarios": [],
+   "validation": [
+    {
+     "category": "predictable",
+     "prompt": 0,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "medium",
+     "prompt": 0,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "medium",
+     "prompt": 1,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "medium",
+     "prompt": 2,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "unpredictable",
+     "prompt": 0,
+     "identical_to_target_greedy": true
+    }
+   ],
+   "provenance": "measured"
+  },
+  "duration_s": 74.0
+ }
+}
