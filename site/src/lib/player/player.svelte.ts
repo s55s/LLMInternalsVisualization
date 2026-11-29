@@ -1,0 +1,385 @@
+/**
+ * Player engine (Specification §9): one global instance drives both Explore and Cinematic modes.
+ *
+ * Each beat gets a GSAP timeline that schedules note reveals, ghost interactions and the reading
+ * hold. gsap.globalTimeline.timeScale(speed) scales every animation and hold uniformly. The
+ * side-quest window runs on real time (performance.now) and does not scale with speed.
+ */
+import { browser } from '$app/environment';
+import { goto, replaceState } from '$app/navigation';
+import { base } from '$app/paths';
+import { page } from '$app/state';
+import { byId, nextMain, type SectionMeta } from '$lib/content/sections';
+import { settings } from '$lib/stores/settings.svelte';
+import { gsap } from 'gsap';
+import { isOpen, openWindow, remaining, spaceAction, type SideQuestWindow } from './sidequest';
+import { animSeconds, clampSpeed, glossaryRefs, holdMs } from './timing';
+import type { Beat, Mode, Note, SectionScript } from './types';
+
+const MAX_VISIBLE_NOTES = 2;
+
+class Player {
+	mode = $state<Mode>('explore');
+	playing = $state(false);
+	script = $state<SectionScript | null>(null);
+	beatIndex = $state(0);
+	/** Scene parameters: section defaults ⊕ beat state ⊕ visitor/ghost changes. */
+	params = $state<Record<string, unknown>>({});
+	visibleNotes = $state<Note[]>([]);
+	/** Glossary definitions to show as cards (cinematic, first occurrence). */
+	definitionCards = $state<string[]>([]);
+	/** Beat progress 0..1 (for the scrubber). */
+	progress = $state(0);
+	/** Control currently being demonstrated by a ghost interaction. */
+	ghostControl = $state<string | null>(null);
+	/** Cinematic playback paused because the visitor touched a control. */
+	interrupted = $state(false);
+	sideQuestWindow = $state<SideQuestWindow | null>(null);
+	windowRemaining = $state(0);
+	/** Where to return after a side-quest. */
+	returnTo = $state<{ section: string; beat: number } | null>(null);
+	/** Remembered beat per section for Explore mode. */
+	visited = $state<Record<string, number[]>>({});
+
+	private tl: gsap.core.Timeline | null = null;
+	private seenTerms = new Set<string>();
+	private windowTimer: ReturnType<typeof setInterval> | null = null;
+	private hiddenPaused = false;
+
+	get beat(): Beat | null {
+		return this.script?.beats[this.beatIndex] ?? null;
+	}
+
+	get section(): SectionMeta | null {
+		return this.script ? byId(this.script.id) : null;
+	}
+
+	get beatCount(): number {
+		return this.script?.beats.length ?? 0;
+	}
+
+	get isSideQuest(): boolean {
+		return !!this.section?.sideQuestOf;
+	}
+
+	get windowOpen(): boolean {
+		return this.windowRemaining > 0;
+	}
+
+	// ------------------------------------------------------------------ lifecycle
+
+	/** Called by each section page on mount. */
+	load(script: SectionScript, beatId?: string | null): void {
+		this.kill();
+		this.script = script;
+		const pending = takePendingBeat();
+		const idx = pending ?? (beatId ? script.beats.findIndex((b) => b.id === beatId) : -1);
+		this.beatIndex = Math.min(script.beats.length - 1, Math.max(0, idx));
+		this.params = { ...script.params };
+		this.enterBeat(this.mode === 'cinematic' && this.playing);
+	}
+
+	unload(script: SectionScript): void {
+		if (this.script?.id === script.id) this.kill();
+	}
+
+	private kill(): void {
+		this.tl?.kill();
+		this.tl = null;
+		this.visibleNotes = [];
+		this.definitionCards = [];
+		this.ghostControl = null;
+	}
+
+	// ------------------------------------------------------------------ beats
+
+	private stateFor(index: number): Record<string, unknown> {
+		// Scripted state accumulates: a beat inherits state set by earlier beats unless it overrides it.
+		const s: Record<string, unknown> = { ...(this.script?.params ?? {}) };
+		for (let i = 0; i <= index; i++) Object.assign(s, this.script?.beats[i]?.state ?? {});
+		return s;
+	}
+
+	private enterBeat(autoplay: boolean): void {
+		const beat = this.beat;
+		if (!beat || !this.script) return;
+		this.tl?.kill();
+		this.interrupted = false;
+		this.ghostControl = null;
+		this.visibleNotes = [];
+		this.definitionCards = [];
+		this.params = { ...this.params, ...this.stateFor(this.beatIndex) };
+		this.markVisited();
+		this.syncUrl();
+
+		const anim = settings.reducedMotion ? 0.15 : animSeconds(beat);
+		const newTerms = this.mode === 'cinematic' ? this.newTermsIn(beat) : [];
+		const hold = holdMs(beat, newTerms.length) / 1000;
+		const tl = gsap.timeline({
+			paused: true,
+			onUpdate: () => (this.progress = tl.progress()),
+			onComplete: () => this.onBeatComplete()
+		});
+		for (const note of beat.notes ?? []) {
+			tl.call(() => this.showNote(note), [], (note.at ?? 0.35) * anim);
+		}
+		if (newTerms.length) {
+			tl.call(() => (this.definitionCards = newTerms), [], anim * 0.5);
+		}
+		if (this.mode === 'cinematic') {
+			for (const step of beat.ghost ?? []) {
+				tl.call(() => this.applyGhost(step.set, step.control ?? null), [], step.at);
+			}
+			if (beat.junction) {
+				tl.call(() => this.openSideQuestWindow(beat.junction!.sideQuest), [], 0);
+			}
+		}
+		tl.to({}, { duration: anim + hold });
+		this.tl = tl;
+		if (autoplay || this.mode === 'explore') {
+			this.playing = true;
+			tl.play(0);
+		} else {
+			// Paused cinematic: show the end state of the beat statically.
+			tl.progress(1, true).pause();
+			this.visibleNotes = (beat.notes ?? []).slice(-MAX_VISIBLE_NOTES);
+		}
+	}
+
+	private newTermsIn(beat: Beat): string[] {
+		const out: string[] = [];
+		for (const n of beat.notes ?? []) {
+			for (const t of glossaryRefs(n.text)) {
+				if (!this.seenTerms.has(t)) {
+					this.seenTerms.add(t);
+					out.push(t);
+				}
+			}
+		}
+		return out.slice(0, 2);
+	}
+
+	private showNote(note: Note): void {
+		const next = [...this.visibleNotes.filter((n) => n.id !== note.id), note];
+		this.visibleNotes = next.slice(-MAX_VISIBLE_NOTES);
+	}
+
+	private applyGhost(set: Record<string, unknown>, control: string | null): void {
+		this.ghostControl = control;
+		this.params = { ...this.params, ...set };
+	}
+
+	private onBeatComplete(): void {
+		this.progress = 1;
+		this.ghostControl = null;
+		if (this.mode === 'cinematic' && this.playing) {
+			this.next(true);
+		} else {
+			this.playing = false;
+			// Keep every note of the beat visible at the end state in Explore mode.
+			this.visibleNotes = (this.beat?.notes ?? []).slice(-MAX_VISIBLE_NOTES);
+		}
+	}
+
+	// ------------------------------------------------------------------ navigation
+
+	goto(index: number): void {
+		if (!this.script) return;
+		const i = Math.min(this.script.beats.length - 1, Math.max(0, index));
+		this.beatIndex = i;
+		this.enterBeat(this.mode === 'cinematic' && this.playing);
+	}
+
+	next(auto = false): void {
+		if (!this.script) return;
+		if (this.beatIndex < this.script.beats.length - 1) {
+			this.goto(this.beatIndex + 1);
+			return;
+		}
+		// End of section
+		if (this.isSideQuest) {
+			this.leaveSideQuest(auto);
+			return;
+		}
+		if (auto || this.mode === 'cinematic') {
+			const nxt = nextMain(this.script.id);
+			if (nxt) this.navigate(nxt.path);
+			else this.playing = false;
+		}
+	}
+
+	prev(): void {
+		if (this.beatIndex > 0) this.goto(this.beatIndex - 1);
+	}
+
+	navigate(path: string, hash = ''): void {
+		if (!browser) return;
+		void goto(`${base}${path === '/' ? '/' : path + '/'}${hash}`);
+	}
+
+	// ------------------------------------------------------------------ playback
+
+	play(): void {
+		if (!this.tl) return;
+		this.playing = true;
+		this.interrupted = false;
+		if (this.tl.progress() >= 1) {
+			if (this.mode === 'cinematic') this.next(true);
+			else this.tl.play(0);
+		} else this.tl.play();
+	}
+
+	pause(): void {
+		this.playing = false;
+		this.tl?.pause();
+	}
+
+	toggle(): void {
+		if (this.playing) this.pause();
+		else this.play();
+	}
+
+	setMode(mode: Mode): void {
+		if (this.mode === mode) return;
+		this.mode = mode;
+		this.seenTerms.clear();
+		if (mode === 'cinematic') {
+			this.playing = true;
+			this.enterBeat(true);
+		} else {
+			this.closeSideQuestWindow();
+			this.pause();
+			this.tl?.progress(1);
+		}
+	}
+
+	setSpeed(speed: number): void {
+		settings.speed = clampSpeed(speed);
+		settings.save();
+		gsap.globalTimeline.timeScale(settings.speed);
+	}
+
+	/** Visitor touched an interactive control. */
+	userInteracted(set?: Record<string, unknown>): void {
+		if (set) this.params = { ...this.params, ...set };
+		if (this.mode === 'cinematic' && this.playing) {
+			this.pause();
+			this.interrupted = true;
+		}
+	}
+
+	resumeCinematic(): void {
+		this.interrupted = false;
+		this.params = { ...this.params, ...this.stateFor(this.beatIndex) };
+		this.play();
+	}
+
+	scrubTo(fraction: number): void {
+		if (!this.script) return;
+		const i = Math.round(fraction * (this.script.beats.length - 1));
+		this.goto(i);
+	}
+
+	// ------------------------------------------------------------------ side-quests
+
+	private openSideQuestWindow(sideQuest: string): void {
+		this.sideQuestWindow = openWindow(sideQuest, this.beatIndex + 1, performance.now());
+		this.windowRemaining = 1;
+		if (this.windowTimer) clearInterval(this.windowTimer);
+		this.windowTimer = setInterval(() => {
+			const r = remaining(this.sideQuestWindow, performance.now());
+			this.windowRemaining = r;
+			if (r <= 0) this.closeSideQuestWindow();
+		}, 50);
+	}
+
+	private closeSideQuestWindow(): void {
+		if (this.windowTimer) clearInterval(this.windowTimer);
+		this.windowTimer = null;
+		this.sideQuestWindow = null;
+		this.windowRemaining = 0;
+	}
+
+	/** Space key semantics (§9.4). */
+	space(): void {
+		if (spaceAction(this.sideQuestWindow, performance.now()) === 'enter-side-quest') this.enterSideQuest();
+		else this.toggle();
+	}
+
+	enterSideQuest(id?: string): void {
+		const w = this.sideQuestWindow;
+		const sq = id ?? (isOpen(w, performance.now()) ? w.sideQuest : null);
+		if (!sq || !this.script) return;
+		this.returnTo = { section: this.script.id, beat: w?.resumeBeat ?? this.beatIndex + 1 };
+		this.closeSideQuestWindow();
+		this.navigate(byId(sq).path);
+	}
+
+	leaveSideQuest(auto = false): void {
+		const parentId = this.section?.sideQuestOf;
+		const target = this.returnTo ?? (parentId ? { section: parentId, beat: 0 } : null);
+		this.returnTo = null;
+		if (!target) return;
+		const parent = byId(target.section);
+		const parentBeat = target.beat;
+		pendingBeatIndex = parentBeat;
+		if (!auto && this.mode === 'explore') this.playing = false;
+		this.navigate(parent.path);
+	}
+
+	// ------------------------------------------------------------------ misc
+
+	private markVisited(): void {
+		if (!this.script) return;
+		const id = this.script.id;
+		const list = this.visited[id] ?? [];
+		if (!list.includes(this.beatIndex)) this.visited = { ...this.visited, [id]: [...list, this.beatIndex] };
+		if (browser) {
+			try {
+				localStorage.setItem('llmvis:visited', JSON.stringify(this.visited));
+			} catch {
+				/* best effort */
+			}
+		}
+	}
+
+	restoreVisited(): void {
+		if (!browser) return;
+		try {
+			this.visited = JSON.parse(localStorage.getItem('llmvis:visited') || '{}');
+		} catch {
+			this.visited = {};
+		}
+	}
+
+	private syncUrl(): void {
+		if (!browser || !this.beat) return;
+		try {
+			// eslint-disable-next-line svelte/prefer-svelte-reactivity -- throwaway copy, not reactive state
+			const url = new URL(page.url);
+			url.hash = this.beatIndex === 0 ? '' : this.beat.id;
+			replaceState(url, page.state);
+		} catch {
+			/* router not ready yet (initial hydration); harmless */
+		}
+	}
+
+	onVisibilityChange(hidden: boolean): void {
+		if (hidden && this.playing && this.mode === 'cinematic') {
+			this.pause();
+			this.hiddenPaused = true;
+		} else if (!hidden && this.hiddenPaused) {
+			this.hiddenPaused = false;
+		}
+	}
+}
+
+/** Beat to open when a section page mounts after returning from a side-quest. */
+let pendingBeatIndex: number | null = null;
+export function takePendingBeat(): number | null {
+	const v = pendingBeatIndex;
+	pendingBeatIndex = null;
+	return v;
+}
+
+export const player = new Player();

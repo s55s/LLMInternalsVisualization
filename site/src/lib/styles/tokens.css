@@ -1,0 +1,148 @@
+/*
+ * Design tokens (Specification §10). Light palette on :root; dark palette for an explicit
+ * data-theme="dark" and for the system preference unless light is chosen explicitly.
+ * Categorical colors start from Okabe–Ito hue families and were tuned per theme (scripted search) so that every
+ * pair used together keeps CIEDE2000 ΔE ≥ 15 under protanopia, deuteranopia and tritanopia simulation and ≥ 3:1
+ * contrast to the background. Verified by tests/unit/palette.test.ts.
+ */
+:root {
+	color-scheme: light;
+
+	/* surfaces & text */
+	--bg: #faf8f5;
+	--surface: #fffdf9;
+	--surface-2: #f2efe9;
+	--surface-3: #e9e5dd;
+	--border: #e0dbd1;
+	--border-strong: #c9c2b5;
+	--text: #1f2430;
+	--text-muted: #555b69;
+	--text-faint: #7c8190;
+	--focus-ring: #2858c8;
+	--scrim: rgba(31, 36, 48, 0.32);
+
+	/* categorical (Okabe–Ito based) */
+	--c-blue: #2858c8;
+	--c-orange: #604800;
+	--c-sky: #3d9bd3;
+	--c-green: #38a078;
+	--c-vermillion: #d87048;
+	--c-purple: #a80058;
+	--c-yellow: #8a7d00;
+	--c-gray: #505850;
+
+	/* semantic roles (fixed across the site) */
+	--accept: var(--c-blue);
+	--reject: var(--c-vermillion);
+	--waste: var(--c-vermillion);
+	--draft: var(--c-orange);
+	--target: var(--c-blue);
+	--key: var(--c-blue);
+	--query: var(--c-orange);
+	--value: var(--c-green);
+	--cpu: var(--c-orange);
+	--gpu: var(--c-blue);
+	--measured: var(--text);
+	--computed: var(--c-green);
+	--inferred: var(--c-purple);
+
+	/* diverging scale endpoints (blue – neutral – orange) */
+	--div-neg: #2166ac;
+	--div-mid: #f2efe9;
+	--div-pos: #c25e00;
+
+	/* emphasis */
+	--glow: rgba(40, 88, 200, 0.28);
+	--dim-opacity: 0.4;
+
+	/* type */
+	--font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
+	--fs-xs: 0.75rem;
+	--fs-sm: 0.875rem;
+	--fs-md: 1rem;
+	--fs-lg: 1.125rem;
+	--fs-xl: 1.375rem;
+	--fs-2xl: 1.75rem;
+	--fs-3xl: 2.25rem;
+	--note-scale: 1;
+
+	/* geometry */
+	--radius-sm: 6px;
+	--radius: 10px;
+	--radius-lg: 16px;
+	--shadow-sm: 0 1px 2px rgba(31, 36, 48, 0.06), 0 1px 1px rgba(31, 36, 48, 0.04);
+	--shadow: 0 4px 16px rgba(31, 36, 48, 0.08), 0 1px 3px rgba(31, 36, 48, 0.06);
+	--topbar-h: 56px;
+	--playerbar-h: 64px;
+	--rail-w: 232px;
+	--notes-w: 340px;
+	--gutter: clamp(16px, 3vw, 32px);
+	--safe-bottom: env(safe-area-inset-bottom, 0px);
+	--safe-top: env(safe-area-inset-top, 0px);
+
+	/* motion */
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--dur-fast: 140ms;
+	--dur: 260ms;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		color-scheme: dark;
+		--bg: #15181e;
+		--surface: #1b1f27;
+		--surface-2: #232833;
+		--surface-3: #2c3240;
+		--border: #313847;
+		--border-strong: #444c5e;
+		--text: #e6e3dc;
+		--text-muted: #a9aeb9;
+		--text-faint: #7f8593;
+		--focus-ring: #56b4e9;
+		--scrim: rgba(0, 0, 0, 0.5);
+		--c-blue: #58a0e8;
+		--c-orange: #f8c848;
+		--c-sky: #9bd3f5;
+		--c-green: #60e8b0;
+		--c-vermillion: #e88068;
+		--c-purple: #d03078;
+		--c-yellow: #f0e442;
+		--c-gray: #807088;
+		--div-neg: #4f9bd9;
+		--div-mid: #232833;
+		--div-pos: #e8973a;
+		--glow: rgba(86, 168, 230, 0.32);
+		--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+		--shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.3);
+	}
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #15181e;
+	--surface: #1b1f27;
+	--surface-2: #232833;
+	--surface-3: #2c3240;
+	--border: #313847;
+	--border-strong: #444c5e;
+	--text: #e6e3dc;
+	--text-muted: #a9aeb9;
+	--text-faint: #7f8593;
+	--focus-ring: #56b4e9;
+	--scrim: rgba(0, 0, 0, 0.5);
+	--c-blue: #58a0e8;
+	--c-orange: #f8c848;
+	--c-sky: #9bd3f5;
+	--c-green: #60e8b0;
+	--c-vermillion: #e88068;
+	--c-purple: #d03078;
+	--c-yellow: #f0e442;
+	--c-gray: #807088;
+	--div-neg: #4f9bd9;
+	--div-mid: #232833;
+	--div-pos: #e8973a;
+	--glow: rgba(86, 168, 230, 0.32);
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
