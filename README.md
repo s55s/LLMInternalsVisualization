@@ -21,20 +21,47 @@ An interactive, animated web tutorial that builds intuition for five core LLM in
 - **Measured, not made up.** The charts use data from repeatable offline experiments with small local models (the Qwen3 family, with Qwen3.5 as a contrast example), run on CPU and GPU with [llama.cpp](https://github.com/ggml-org/llama.cpp) and [Hugging Face Transformers](https://github.com/huggingface/transformers).
 - **Every number shows where it came from.** Each value is labelled *Measured* (observed in an experiment), *Computed* (an exact formula or model config) or *Inferred* (an estimate or extrapolation, for example to larger models).
 - **Two ways to watch.** *Explore* mode lets you move freely and try different configurations. *Cinematic* mode is a hands-free guided tour with adjustable speed; press **Space** during a short window to take an optional side-quest.
-- **Built for everyone.** Light and dark themes with color-blind-safe palettes, designed for mobile, and light enough to load fast.
+- **Built for everyone.** Light and dark themes with color-blind-safe palettes (checked by an automated test), designed for mobile, and light enough to load fast.
 
-## Planned technology
+## Quick start
 
-- **Experiments:** Python (uv), llama.cpp (CPU, Vulkan, Metal, ROCm/CUDA) and Hugging Face Transformers / PyTorch
-- **Site:** SvelteKit (static build), GSAP animations, SVG/Canvas rendering, KaTeX for math
-- **Hosting:** GitHub Pages
-- **Developer experience:** one-command setup on Windows, Linux and macOS, and one-button (F5) debugging in VS Code
+**Just the website** (needs [Node.js](https://nodejs.org/) 22+; the measured data is committed):
+
+```bash
+cd site
+npm ci
+npm run dev          # http://localhost:5173
+```
+
+In VS Code, press **F5** ("Site: Debug in browser").
+
+**Everything, including the experiments** (also needs [uv](https://docs.astral.sh/uv/)):
+
+```bash
+python scripts/bootstrap.py             # Windows, Linux or macOS
+cd experiments
+uv run llmvis-exp env                   # what hardware and backends were found
+uv run llmvis-exp prepare               # download, convert and quantize models (~30 GB)
+uv run llmvis-exp run all --smoke       # quick check (minutes)
+uv run llmvis-exp run all --backend all # full measurements (hours)
+uv run llmvis-exp export                # write the site's data files
+```
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [`docs/`](docs/) | [Specification](docs/Specification.md) (also the implementation prompt) and the original brief |
+| [`experiments/`](experiments/) | Python harness: model preparation, the seven experiments, raw results (`results/`), export to the site |
+| [`schemas/`](schemas/) | JSON Schemas for raw results and site data (validated on both sides) |
+| [`site/`](site/) | SvelteKit static site: player engine, scenes, charts, content |
+| [`scripts/bootstrap.py`](scripts/bootstrap.py) | One-command setup |
 
 ## Status
 
-🚧 Early stage. The specification is done and implementation hasn't started yet.
+- **Done:** experiment harness (all experiments, tested), data export, the full site (all sections and side-quests, Explore and Cinematic modes, themes, accessibility), tests, and CI and GitHub Pages workflows (not yet run on GitHub).
+- **Data:** the committed numbers come from quick **smoke runs** (one repetition, tiny grids), and the site says so in a banner. The full measurement run on the reference machine (Ryzen 5 9600X, RX 9070 XT) is still to do.
 
-## Documentation
+## License
 
-- [Specification](docs/Specification.md): the full, detailed specification. It also serves as the implementation prompt.
-- [Specification prompt](docs/Specification%20Prompt.md): the original brief the specification was derived from.
+Code: [MIT](LICENSE). Models, datasets and tokenizers keep their own licenses (listed on the site's “About the data” page).

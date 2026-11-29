@@ -112,7 +112,7 @@ Requirements:
 | **Main model** (all sections) | `Qwen/Qwen3-1.7B-Base` | Standard dense transformer with GQA, modern, Apache-2.0, not gated, fast on CPU and GPU |
 | **Draft model** (speculative decoding) | `Qwen/Qwen3-0.6B-Base` | Same tokenizer/vocabulary as the targets |
 | **Second target** (speculative decoding, size-ratio comparison) | `Qwen/Qwen3-4B-Base` | Shows how speedup depends on the draft/target cost ratio. FP16 plus a 32K-token KV cache fits in 16 GB of VRAM |
-| **Contrast model** (Context-length aside only, §8.1 beat 8) | `Qwen/Qwen3.5-2B` (use the `-Base` variant if published) | Hybrid architecture: 3 Gated DeltaNet layers per 1 full-attention layer. Shows how newer models limit KV growth. Text-only use; if only the post-trained model exists, thinking is disabled |
+| **Contrast model** (Context-length aside only, §8.1 beat 8) | `Qwen/Qwen3.5-2B-Base` | Hybrid architecture: 3 Gated DeltaNet layers per 1 full-attention layer. Shows how newer models limit KV growth. Text-only use (the vision tower is not converted) |
 
 - **Base** (non-instruct) models are used for Qwen3. This allows plain text completion with no chat template and keeps behavior deterministic.
 - Exact HF **revision SHAs** MUST be pinned in `experiments/configs/models.yaml` the first time they are downloaded. Every derived GGUF file's SHA-256 is recorded too.
@@ -166,7 +166,7 @@ Quantized variants are produced for the main model. Draft and second-target mode
 5. **Repetitions:** at least 2 warm-up runs (discarded), then **5 measured repetitions** (configurable). Store all raw samples and summarize as median, p25, p75, min and max. Charts show the median with p25–p75 as a band or error bar.
 6. **Isolation:** one experiment process at a time. Before each GPU configuration the harness checks that no other llama.cpp/PyTorch process from the harness is still alive.
 7. **Memory metrics:**
-   - *llama.cpp:* per-device buffer sizes reported by the engine (model weights, KV cache, recurrent state, compute buffers), parsed from the pinned version's log output or its memory-breakdown printout. Process peak RSS comes from `psutil`.
+   - *llama.cpp:* per-device buffer sizes reported by the engine (model weights, KV cache, recurrent state, compute buffers), parsed from the verbose (`-v`) log of a short `llama-completion` run with the pinned version (lines such as `KV buffer size = … MiB`; the parser is tested against captured output). Process peak RSS is sampled with `psutil` while the tool runs.
    - *PyTorch:* `torch.cuda.max_memory_allocated` / `reset_peak_memory_stats` (or the MPS/XPU equivalents) on GPU, and `psutil` peak RSS / tracemalloc deltas on CPU.
    - Memory values always state what they include (weights / KV / activations / total).
 8. **Smoke mode:** every experiment supports `--smoke`, which uses a tiny parameter grid and 1 repetition and finishes in under about 3 minutes on CPU. CI and tests use it.
@@ -221,7 +221,7 @@ Runs Transformers on CPU (FP32), so results are deterministic. Output feeds the 
   - File size and weight buffer size.
   - Prefill tokens/s (pp512) and decode tokens/s (tg128 at depth 512 and 4K).
   - Peak memory.
-  - **Quality:** WikiText-2 test perplexity (`llama-perplexity`, fixed context 512, a fixed number of chunks) and **mean KL divergence vs. f16 logits** (`--kl-divergence`, with the f16 base logits saved once). Quality is measured once per variant, because it doesn't depend on hardware within numerical noise; the backend used is recorded.
+  - **Quality:** WikiText-2 test perplexity (`llama-perplexity`, fixed context 512, a fixed number of chunks) and **mean KL divergence vs. f16 logits** (`--kl-divergence`, with the f16 base logits saved once). Every variant, F16 included, is scored in KL-divergence mode against the same saved F16 logits, so all perplexities are computed identically (`Mean PPL(Q)`). Quality is measured once per variant, because it doesn't depend on hardware within numerical noise; the backend used is recorded.
 - **Interval-transformation data (Computed):** from real weights of the main model, using one fixed tensor (default: the middle layer's `attn_q` or `ffn_down`):
   - one 32-value block with a typical distribution and one with an outlier;
   - per-tensor vs. per-block absmax scaling;
@@ -234,7 +234,7 @@ Runs Transformers on CPU (FP32), so results are deterministic. Output feeds the 
 
 **Question:** when does drafting with a small model speed up generation, and what does it cost?
 
-- **Timing (llama.cpp):** `llama-speculative` (or `llama-server` with `-md`), with the pinned version's equivalent flags for draft length.
+- **Timing (llama.cpp):** `llama-server` with `-md <draft> --spec-type draft-simple --spec-draft-n-max k --spec-draft-n-min k --spec-draft-p-min 0` (the prebuilt releases do not ship `llama-speculative`). Decode speed and draft statistics (`draft_n`, `draft_n_accepted`) come from the server's `timings`.
   - Pairs: 0.6B → 1.7B and 0.6B → 4B, both in `q8_0` (and `f16` on GPU).
   - Baseline: the same target without a draft.
   - Draft length k ∈ {1, 2, 4, 8, 16}.
@@ -336,7 +336,7 @@ Running `all` on the reference machine SHOULD finish in a few hours unattended. 
 
 | Concern | Choice | Rationale |
 |---|---|---|
-| Framework | **Svelte 5 + SvelteKit 2** with `@sveltejs/adapter-static` (every route prerendered), TypeScript | Compiles away the framework (small runtime), fine-grained reactivity without virtual-DOM overhead, stable and well-designed, and first-class static output for GitHub Pages. One app means global player/cinematic state works across sections |
+| Framework | **Svelte 5 + SvelteKit 2** (2.70, the maintained 2.x line; SvelteKit 3 was deliberately not adopted yet) with `@sveltejs/adapter-static` (every route prerendered), TypeScript 5.9, Vite 7 | Compiles away the framework (small runtime), fine-grained reactivity without virtual-DOM overhead, stable and well-designed, and first-class static output for GitHub Pages. One app means global player/cinematic state works across sections |
 | Animation orchestration | **GSAP 3** (core + only the plugins needed), wrapped by the project's own player engine (§9) | Timelines with labels, `timeScale` for speed control, seek/reverse/scrub and reliable 60fps transforms. That's exactly what beat-based explore and cinematic playback need. Free for all use (including plugins) |
 | Micro-interactions | Svelte built-in `transition` / `tweened` / `spring` | No extra cost for small UI motion |
 | Rendering | **SVG** for diagrams and charts (< about 1,000 elements). **Canvas 2D** for dense views (embedding heatmaps, large KV grids, batching timelines with many cells) | SVG is accessible, themeable with CSS variables and crisp. Canvas keeps dense scenes at 60fps on mobile |
@@ -658,7 +658,7 @@ Cinematic mode uses the **same interface and scenes** as Explore mode, with thes
 - **Semantic mapping (fixed across the site):**
   - accept/good = blue + ✓;
   - reject/waste = vermillion/orange + ✗ or hatching;
-  - draft model = sky;
+  - draft model = orange (sky was too close to blue under CVD simulation);
   - target model = blue;
   - Measured/Computed/Inferred are distinguished by line style and markers (§3).
 - **Continuous scales:** *cividis*/*viridis*-type sequential, and a blue–white–orange diverging scale for signed values (embeddings, Q/K/V).
@@ -676,7 +676,7 @@ Cinematic mode uses the **same interface and scenes** as Explore mode, with thes
 
 ### 11.2 One-command bootstrap
 
-`python scripts/bootstrap.py [--site-only] [--backend auto|cpu|vulkan|metal|rocm|cuda] [--torch cpu|auto|rocm|cuda]`
+`python scripts/bootstrap.py [--site-only] [--backend auto|cpu|vulkan|metal|rocm|cuda] [--torch cpu|auto|<uv torch backend, e.g. cu128, rocm6.4>] [--prepare] [--yes]`
 
 It works the same on Windows, Linux and macOS:
 
@@ -787,4 +787,9 @@ A plain `python3` (3.10+) is enough to run `bootstrap.py`, which only uses the s
 | Side-quest window | 6 s real time, non-blocking, Space/tap | "Brief window" without dead time; doesn't scale with speed |
 | Cinematic speeds | 0.5–2× presets + custom 0.25–3× | "Set of speed options + custom" |
 | Hosting | Fully prerendered static site, base-path aware, Actions deploy | GitHub Pages requirement |
-| License | Not decided here; the owner chooses (MIT suggested for code; model/dataset licenses attributed on the methodology page) | Outside the prompt's scope |
+| License | MIT for the code (owner's choice); model/dataset licenses attributed on the methodology page | Owner's choice |
+| llama.cpp version | Pinned to release `b12619` (2026-11-21), prebuilt binaries; converter and `gguf-py` from the same source tag, run in an isolated uv environment with llama.cpp's own requirements | Reproducible conversions without constraining the experiments' Transformers version |
+| Categorical palette | Okabe–Ito hue families, values tuned per theme by a scripted search: every pair used together keeps CIEDE2000 ΔE ≥ 15 under normal, protan, deutan and tritan simulation, and ≥ 3:1 contrast to the background | The original Okabe–Ito values failed several pairs (e.g. blue vs. green under tritanopia) |
+| KV-cache memory in the summary map | Weights + cache tensors (both measured in the same run), not process RSS | On the CPU, process RSS hides the cache's share |
+| RTN vs. calibrated demo block | The block where calibration reduced the importance-weighted error most (disclosed on screen), shown with the whole-tensor improvement | A typical block shows almost no difference; the tensor-wide number keeps the example honest |
+| Windows drive-letter casing | npm scripts run Vite, Vitest and svelte-kit through `site/scripts/run.mjs`, which normalizes `c:\` to `C:\` | With a lower-case drive letter Vite lost stylesheet links in the build and Vitest found no tests |
