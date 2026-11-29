@@ -1,0 +1,97 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** The player fills in the section title once the page has hydrated and loaded its script. */
+async function hydrated(page: Page) {
+	await expect(page.locator('.where .sec')).not.toBeEmpty();
+}
+
+const ROUTES = [
+	'/',
+	'/context-length/',
+	'/context-length/tokenizers/',
+	'/kv-cache/',
+	'/quantization/',
+	'/quantization/rtn-vs-calibrated/',
+	'/speculative-decoding/',
+	'/batching/',
+	'/summary/',
+	'/methodology/'
+];
+
+function collectErrors(page: Page): string[] {
+	const errors: string[] = [];
+	page.on('pageerror', (e) => errors.push(String(e)));
+	page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+	return errors;
+}
+
+for (const route of ROUTES) {
+	test(`renders ${route} without errors`, async ({ page }) => {
+		const errors = collectErrors(page);
+		await page.goto(route);
+		await expect(page.locator('.stage')).toBeVisible();
+		await expect(page.getByRole('region', { name: 'Playback' })).toBeVisible();
+		await page.waitForTimeout(800);
+		expect(errors).toEqual([]);
+	});
+}
+
+test('every beat of every section can be reached directly', async ({ page }) => {
+	const errors = collectErrors(page);
+	for (const route of ROUTES.slice(1, -1)) {
+		await page.goto(route);
+		await hydrated(page);
+		const count = Number((await page.locator('.where .count').textContent())?.split('/')[1]);
+		for (let i = 1; i < count; i++) await page.getByRole('button', { name: 'Next beat' }).click();
+		await expect(page.locator('.where .count')).toHaveText(`${count}/${count}`);
+	}
+	expect(errors).toEqual([]);
+});
+
+test('deep link opens the requested beat', async ({ page }) => {
+	await page.goto('/kv-cache/#formula');
+	await expect(page.locator('.where .beat')).toContainText('How big does the cache get?');
+});
+
+test('cinematic mode offers the side-quest and Space enters it', async ({ page }, info) => {
+	test.skip(info.project.name === 'mobile', 'keyboard flow is tested on desktop');
+	await page.goto('/context-length/#why-subwords');
+	await hydrated(page);
+	await page.getByRole('button', { name: /Cinematic/ }).click();
+	await page.getByRole('button', { name: /^\d/ }).first().click(); // speed menu (e.g. "1×")
+	await page.getByRole('menuitemradio', { name: '2×' }).click();
+	const prompt = page.getByRole('button', { name: /Side-quest/ });
+	await expect(prompt).toBeVisible({ timeout: 30_000 });
+	await page.locator('body').press('Space');
+	await expect(page).toHaveURL(/\/context-length\/tokenizers\/$/);
+	await page.locator('body').press('Escape');
+	await expect(page).toHaveURL(/\/context-length\/(#.*)?$/);
+});
+
+test('theme toggle switches between light and dark', async ({ page }) => {
+	await page.goto('/');
+	await hydrated(page);
+	await page.getByRole('button', { name: 'Toggle light/dark theme' }).click();
+	const first = await page.locator('html').getAttribute('data-theme');
+	await page.getByRole('button', { name: 'Toggle light/dark theme' }).click();
+	const second = await page.locator('html').getAttribute('data-theme');
+	expect([first, second].sort()).toEqual(['dark', 'light']);
+});
+
+test('reduced motion still shows every beat', async ({ browser }) => {
+	const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+	const page = await ctx.newPage();
+	await page.goto('/quantization/#interval');
+	await expect(page.getByRole('img', { name: /snapping/ })).toBeVisible();
+	await ctx.close();
+});
+
+test('no horizontal overflow at phone width', async ({ page }, info) => {
+	test.skip(info.project.name !== 'mobile', 'mobile only');
+	for (const route of ROUTES) {
+		await page.goto(route);
+		await page.waitForTimeout(400);
+		const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+		expect(overflow, route).toBeLessThanOrEqual(1);
+	}
+});

@@ -1,0 +1,12 @@
+build/
+.svelte-kit/
+node_modules/
+src/lib/data/*.json
+src/lib/data/types.ts
+static/tokenizer/
+package-lock.json
+# Inline-whitespace-sensitive components: reformatting adds visible spaces around inline elements.
+src/lib/components/Rich.svelte
+src/lib/components/Term.svelte
+src/lib/components/Popover.svelte
+src/lib/components/Provenance.svelte
