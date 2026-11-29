@@ -1,0 +1,49 @@
+# Specification §5.8 — speculative decoding timing (llama-server) and traces (Transformers).
+flash_attn: "on"
+timeout_s: 1800
+protocol: { warmup: 1, reps: 3 }
+
+pairs:
+  - { draft: qwen3-0.6b, target: qwen3-1.7b }
+  - { draft: qwen3-0.6b, target: qwen3-4b }
+variants_gpu: [q8_0, f16]
+variants_cpu: [q8_0]
+draft_lengths: [1, 2, 4, 8, 16]
+n_predict: 128
+ctx: 4096
+modes:
+  - { name: greedy, temperature: 0.0 }
+  - { name: sampling, temperature: 0.8, seed: 1234 }
+
+prompts:
+  predictable:
+    - "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n    if n < 2:\n        return n\n    return"
+    - "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Monday, Tuesday, Wednesday,"
+    - "<ul>\n  <li>Apple</li>\n  <li>Banana</li>\n  <li>Cherry</li>\n  <li>"
+  medium:
+    - "The Danube is the second-longest river in Europe. It flows through"
+    - "Photosynthesis is the process by which green plants convert light energy into"
+    - "The Great Wall of China is a series of fortifications that were built"
+  unpredictable:
+    - "The old lighthouse keeper opened the door and saw something that made him"
+    - "Write a surprising first line for a novel about a city made of glass:"
+    - "My favourite thing about rainy Tuesdays is"
+
+traces:
+  draft: qwen3-0.6b
+  target: qwen3-1.7b
+  k: 4
+  max_steps: 12
+  temperature_sampling: 0.8
+  seed: 7
+
+smoke:
+  pairs: [{ draft: qwen3-0.6b, target: qwen3-1.7b }]
+  variants_gpu: [q8_0]
+  draft_lengths: [2, 4]
+  n_predict: 32
+  modes: [{ name: greedy, temperature: 0.0 }]
+  prompts:
+    predictable: ["Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Monday, Tuesday, Wednesday,"]
+    unpredictable: ["The old lighthouse keeper opened the door and saw something that made him"]
+  traces: { max_steps: 4 }

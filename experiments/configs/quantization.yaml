@@ -1,0 +1,24 @@
+# Specification §5.7 — memory, speed and quality of INT8/INT4 weight variants.
+flash_attn: "on"
+timeout_s: 3600
+protocol: { warmup: 2, reps: 5 }
+
+model: qwen3-1.7b
+variants: [f16, q8_0, q4_0, q4_0-imat, q4_k_m]
+prefill_tokens: 512
+decode_tokens: 128
+decode_depths: [512, 4096]
+memory_ctx: 4096
+
+quality:
+  ctx: 512
+  chunks: 80               # 80 x 512 = ~41K evaluation tokens of WikiText-2 test
+
+interval:
+  tensor: blk.14.attn_q.weight   # middle layer of the 28-layer main model
+  n_hist_bins: 64
+
+smoke:
+  variants: [f16, q8_0, q4_0]
+  decode_depths: [512]
+  quality: { chunks: 4 }

@@ -1,0 +1,48 @@
+# Models used by all experiments (Specification §4).
+# Revisions are pinned commit SHAs on the Hugging Face Hub. GGUF files are always
+# produced locally from these snapshots by `llmvis-exp prepare`.
+
+llama_cpp:
+  tag: b12619            # pinned llama.cpp release (2026-11-21)
+
+models:
+  qwen3-1.7b:
+    role: main
+    repo: Qwen/Qwen3-1.7B-Base
+    revision: ea980cb0a6c2ae4b936e82123acc929f1cec04c1
+    variants: [f16, q8_0, q4_0, q4_0-imat, q4_k_m]
+
+  qwen3-0.6b:
+    role: draft
+    repo: Qwen/Qwen3-0.6B-Base
+    revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+    variants: [f16, q8_0]
+
+  qwen3-4b:
+    role: target2
+    repo: Qwen/Qwen3-4B-Base
+    revision: 906bfd4b4dc7f14ee4320094d8b41684abff8539
+    variants: [f16, q8_0]
+
+  qwen3.5-2b:
+    role: contrast
+    repo: Qwen/Qwen3.5-2B-Base
+    revision: b1485b2fa6dfa1287294f269f5fb618e03d52d7c
+    variants: [f16]
+    # Text-only use; the vision tower is not converted (no mmproj).
+
+# Tokenizer-only downloads for the tokenization side-quest (§5.10).
+tokenizers:
+  qwen3-bpe:   { repo: Qwen/Qwen3-1.7B-Base, revision: ea980cb0a6c2ae4b936e82123acc929f1cec04c1, method: "Byte-level BPE" }
+  gpt2-bpe:    { repo: openai-community/gpt2, revision: 607a30d783dfa663caf39e06633721c8d4cfcd7e, method: "Byte-level BPE" }
+  bert-wp:     { repo: google-bert/bert-base-uncased, revision: 86b5e0934494bd15c9632b12f734a8a67f723594, method: "WordPiece" }
+  t5-unigram:  { repo: google-t5/t5-small, revision: df1b051c49625cf57a3d0d8d3863ed4d13564fe4, method: "Unigram (SentencePiece)" }
+  byt5-bytes:  { repo: google/byt5-small, revision: 68377bdc18a2ffec8a0533fef03b1c513a4dd49d, method: "Byte-level" }
+
+datasets:
+  wikitext2:
+    repo: Salesforce/wikitext
+    revision: b08601e04326c79dfdd32d625aee71d232d685c3
+    train: wikitext-2-raw-v1/train-00000-of-00001.parquet
+    test: wikitext-2-raw-v1/test-00000-of-00001.parquet
+    calibration_tokens: 100000

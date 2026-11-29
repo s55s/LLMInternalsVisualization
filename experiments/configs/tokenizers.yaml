@@ -1,0 +1,2 @@
+# Specification §5.10 — tokenizer comparison (side-quest). Texts come from internals.yaml.
+tokenizers: [qwen3-bpe, gpt2-bpe, bert-wp, t5-unigram, byt5-bytes]

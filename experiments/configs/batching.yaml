@@ -1,0 +1,40 @@
+# Specification §5.9 — step-cost surface and workload replay for static/dynamic/ragged/continuous batching.
+flash_attn: "on"
+timeout_s: 3600
+protocol: { warmup: 1, reps: 3 }
+
+model: qwen3-1.7b
+surface:
+  variants: [q8_0, f16]
+  batch_sizes: [1, 2, 4, 8, 16, 32]
+  batch_sizes_cpu: [1, 2, 4, 8, 16]
+  prompt_tokens: [128, 1024]
+  gen_tokens: 128
+
+replay:
+  variant: q8_0
+  n_requests: 64
+  seed: 42
+  prompt_range: [32, 1024]
+  output_range: [16, 256]
+  load_factors: [0.5, 1.0, 2.0, 4.0]
+  load_factors_cpu: [1.0, 2.0]
+  batch_sizes: [4, 8, 16]
+  batch_sizes_cpu: [4, 8]
+  dynamic_timeouts_ms: [50, 250]
+  techniques: [static, dynamic, ragged, continuous]
+  calibration_requests: 4
+  kv_sample_ms: 100
+
+smoke:
+  surface: { variants: [q8_0], batch_sizes: [1, 4], batch_sizes_cpu: [1, 2], prompt_tokens: [128], gen_tokens: 16 }
+  replay:
+    n_requests: 8
+    prompt_range: [16, 64]
+    output_range: [4, 16]
+    load_factors: [2.0]
+    load_factors_cpu: [2.0]
+    batch_sizes: [4]
+    batch_sizes_cpu: [4]
+    dynamic_timeouts_ms: [50]
+    calibration_requests: 2
