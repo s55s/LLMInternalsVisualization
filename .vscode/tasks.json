@@ -1,0 +1,43 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "site: dev",
+			"type": "npm",
+			"script": "dev",
+			"path": "site",
+			"isBackground": true,
+			"problemMatcher": {
+				"owner": "vite",
+				"pattern": { "regexp": "^x{1000}$" },
+				"background": { "activesBegin": ".", "beginsPattern": "VITE v|vite v|> vite", "endsPattern": "Local:|ready in" }
+			},
+			"presentation": { "reveal": "silent", "panel": "dedicated" }
+		},
+		{ "label": "site: test", "type": "npm", "script": "test", "path": "site", "group": "test", "problemMatcher": [] },
+		{ "label": "site: e2e", "type": "npm", "script": "test:e2e", "path": "site", "group": "test", "problemMatcher": [] },
+		{ "label": "site: check", "type": "npm", "script": "check", "path": "site", "problemMatcher": [] },
+		{
+			"label": "exp: smoke",
+			"type": "shell",
+			"command": "uv run llmvis-exp run all --smoke --backend all",
+			"options": { "cwd": "${workspaceFolder}/experiments" },
+			"problemMatcher": []
+		},
+		{
+			"label": "exp: export",
+			"type": "shell",
+			"command": "uv run llmvis-exp export --include-smoke",
+			"options": { "cwd": "${workspaceFolder}/experiments" },
+			"problemMatcher": []
+		},
+		{
+			"label": "exp: test",
+			"type": "shell",
+			"command": "uv run pytest -q",
+			"options": { "cwd": "${workspaceFolder}/experiments" },
+			"group": "test",
+			"problemMatcher": []
+		}
+	]
+}

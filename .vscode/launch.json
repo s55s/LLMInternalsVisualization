@@ -1,0 +1,73 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Site: Debug in browser",
+			"type": "chrome",
+			"request": "launch",
+			"url": "http://localhost:5173",
+			"webRoot": "${workspaceFolder}/site",
+			"preLaunchTask": "site: dev",
+			"sourceMaps": true
+		},
+		{
+			"name": "Site: Debug in Edge",
+			"type": "msedge",
+			"request": "launch",
+			"url": "http://localhost:5173",
+			"webRoot": "${workspaceFolder}/site",
+			"preLaunchTask": "site: dev",
+			"sourceMaps": true
+		},
+		{
+			"name": "Site: Vitest (current file)",
+			"type": "node",
+			"request": "launch",
+			"cwd": "${workspaceFolder}/site",
+			"program": "${workspaceFolder}/site/scripts/run.mjs",
+			"args": ["vitest", "run", "--config", "vitest.config.ts", "${relativeFile}"],
+			"console": "integratedTerminal",
+			"skipFiles": ["<node_internals>/**"]
+		},
+		{
+			"name": "Experiments: Run experiment (debugpy)",
+			"type": "debugpy",
+			"request": "launch",
+			"module": "llmvis_exp.cli",
+			"cwd": "${workspaceFolder}/experiments",
+			"python": "${workspaceFolder}/experiments/.venv/bin/python",
+			"windows": { "python": "${workspaceFolder}/experiments/.venv/Scripts/python.exe" },
+			"args": ["run", "${input:experiment}", "--smoke", "--backend", "${input:backend}"],
+			"console": "integratedTerminal",
+			"justMyCode": true
+		},
+		{
+			"name": "Experiments: Export data (debugpy)",
+			"type": "debugpy",
+			"request": "launch",
+			"module": "llmvis_exp.cli",
+			"cwd": "${workspaceFolder}/experiments",
+			"python": "${workspaceFolder}/experiments/.venv/bin/python",
+			"windows": { "python": "${workspaceFolder}/experiments/.venv/Scripts/python.exe" },
+			"args": ["export", "--include-smoke"],
+			"console": "integratedTerminal"
+		}
+	],
+	"compounds": [
+		{
+			"name": "Full stack: export data, then debug the site",
+			"configurations": ["Experiments: Export data (debugpy)", "Site: Debug in browser"],
+			"stopAll": true
+		}
+	],
+	"inputs": [
+		{
+			"id": "experiment",
+			"type": "pickString",
+			"description": "Experiment",
+			"options": ["internals", "tokenizers", "context_length", "kv_cache", "quantization", "speculative", "batching", "all"],
+			"default": "context_length"
+		},
+		{ "id": "backend", "type": "pickString", "description": "Backend", "options": ["gpu", "cpu", "all"], "default": "gpu" }
+	]
+}

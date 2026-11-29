@@ -1,0 +1,12 @@
+{
+	"python.analysis.extraPaths": ["${workspaceFolder}/experiments"],
+	"python.testing.pytestEnabled": true,
+	"python.testing.cwd": "${workspaceFolder}/experiments",
+	"python.testing.pytestArgs": ["tests"],
+	"[python]": { "editor.defaultFormatter": "charliermarsh.ruff" },
+	"[svelte]": { "editor.defaultFormatter": "svelte.svelte-vscode" },
+	"[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+	"eslint.workingDirectories": ["site"],
+	"files.exclude": { "**/.svelte-kit": true, "**/__pycache__": true },
+	"search.exclude": { "experiments/.cache": true, "site/build": true, "site/src/lib/data/*.json": true }
+}
