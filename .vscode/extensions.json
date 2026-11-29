@@ -1,0 +1,12 @@
+{
+	"recommendations": [
+		"svelte.svelte-vscode",
+		"dbaeumer.vscode-eslint",
+		"esbenp.prettier-vscode",
+		"ms-python.python",
+		"ms-python.debugpy",
+		"charliermarsh.ruff",
+		"ms-playwright.playwright",
+		"vitest.explorer"
+	]
+}
