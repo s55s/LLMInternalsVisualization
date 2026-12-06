@@ -23,68 +23,56 @@ export const intro: SectionScript = {
 			label: 'Title card: a visual, measured guide to LLM inference.'
 		},
 		{
-			id: 'generate',
-			title: 'One token at a time',
+			id: 'latency',
+			title: 'How long you wait',
 			state: { view: 'generate' },
-			anim: 5.0,
+			anim: 6.4,
 			notes: [
 				{
-					id: 'g1',
+					id: 'l1',
 					anchor: 'stream',
-					text: 'A language model writes text one [[token]] at a time.',
-					at: 0.05
+					text: 'When you ask a model something, you first wait for the answer to start: the [[ttft|time to first token]].',
+					at: 0.02
 				},
 				{
-					id: 'g2',
+					id: 'l2',
 					anchor: 'stream',
-					text: 'Each new token is appended, and the whole text is fed back in to predict the next one.'
+					text: 'Then it streams in [[token]] by token. The gap between tokens is the [[itl|time per token]].'
+				},
+				{
+					id: 'l3',
+					anchor: 'model',
+					text: 'That is because the model writes one token at a time: each new token is appended, and the whole text is fed back in to predict the next.'
 				}
 			],
-			label: 'Tokens of a sentence appear one after another from a model box.'
+			label: 'A short wait, then the tokens of a sentence appear one after another from a model box.'
 		},
 		{
 			id: 'phases',
-			title: 'Prefill, then decode',
-			state: { view: 'timeline', annotate: false },
+			title: 'Where the wait comes from',
+			state: { view: 'timeline', annotate: true },
 			anim: 3.6,
 			notes: [
 				{
 					id: 'p1',
 					anchor: 'prefill',
-					text: '[[prefill|Prefill]]: the whole prompt is processed in one parallel pass.',
+					text: '[[prefill|Prefill]] processes the whole prompt in one parallel pass: that is your time to first token.',
 					at: 0.1
 				},
 				{
 					id: 'p2',
 					anchor: 'decode',
-					text: '[[decode|Decode]]: then one token per step. Each step re-reads all the model’s weights from memory.',
+					text: '[[decode|Decode]] then produces one token per step, re-reading all the model’s weights each time: that is the time per token.',
 					provenance: 'measured'
-				}
-			],
-			label: 'Measured timeline: one long prefill block followed by many short decode steps, for GPU and CPU.'
-		},
-		{
-			id: 'latency',
-			title: 'What “latency” means',
-			state: { view: 'timeline', annotate: true },
-			anim: 1.4,
-			notes: [
-				{
-					id: 'l1',
-					anchor: 'ttft',
-					text: '[[ttft|Time to first token]]: how long you stare at an empty screen.'
 				},
 				{
-					id: 'l1b',
-					anchor: 'itl',
-					text: '[[itl|Time per token]]: how fast the answer then streams in.'
-				},
-				{
-					id: 'l2',
+					id: 'p3',
 					kind: 'key',
 					text: 'Every technique in this tutorial targets one or both of these.'
 				}
-			]
+			],
+			label:
+				'Measured timeline for GPU and CPU: one long prefill block (the time to first token) followed by many short decode steps (the time per token).'
 		},
 		{
 			id: 'memory',

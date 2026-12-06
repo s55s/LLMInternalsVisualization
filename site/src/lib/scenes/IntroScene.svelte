@@ -37,7 +37,14 @@
 	$effect(() => {
 		if (view !== 'generate') return;
 		anim.count = 0;
-		const tw = gsap.to(anim, { count: tokens.length, duration: gdur(4.8), ease: 'none', snap: { count: 1 } });
+		// a short wait before the first token (the time to first token), then the answer streams in
+		const tw = gsap.to(anim, {
+			count: tokens.length,
+			delay: gdur(1.4),
+			duration: gdur(4.8),
+			ease: 'none',
+			snap: { count: 1 }
+		});
 		return () => tw.kill();
 	});
 
@@ -92,6 +99,7 @@
 			<div class="arrow" aria-hidden="true">→</div>
 			<div class="stream" data-anchor="stream">
 				<TokenChips {tokens} visible={Math.round(anim.count)} showIds={false} stagger={0} />
+				{#if Math.round(anim.count) === 0}<span class="caret" aria-hidden="true"></span>{/if}
 			</div>
 		</div>
 	{:else if view === 'timeline'}
@@ -316,6 +324,26 @@
 	}
 	.stream {
 		min-height: 3rem;
+	}
+	/* waiting for the first token */
+	.caret {
+		display: inline-block;
+		width: 0.6rem;
+		height: 1.6rem;
+		margin: 0.55rem 0.7rem; /* where the first token will appear */
+		border-radius: 2px;
+		background: var(--text-faint);
+		animation: blink 1s steps(2, jump-none) infinite;
+	}
+	@keyframes blink {
+		to {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.caret {
+			animation: none;
+		}
 	}
 	.tl,
 	.mem {

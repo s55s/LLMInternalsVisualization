@@ -380,7 +380,7 @@ Each section is a **script** of ordered **beats** (§9.1). Each beat has a visua
 
 **Story thread:** prefill/decode and the cost of context (1) → caching avoids recomputation but costs memory (2) → that memory and the weights can be shrunk (3) → decode is memory-bound, so idle compute can verify guesses (4) → idle compute can serve many users at once (5) → putting it all together (6).
 
-**Intro beats (0):** a model generates text one token at a time (animated tokens appearing). *Prefill* processes the prompt in parallel, *decode* produces one token per step, shown on a measured timeline (TTFT, then per-token ms) for a real prompt on GPU and CPU. Latency is defined (TTFT, inter-token latency, end-to-end) and memory is defined (weights + KV cache + activations), with a measured memory breakdown bar for the main model. Then the mode selection.
+**Intro beats (0):** latency is introduced from the user's side first: you wait for the answer to start (time to first token), then it streams in token by token (time per token), because the model writes one token at a time (animated tokens appearing after a short wait). Then the cause: *prefill* processes the prompt in parallel (the time to first token), *decode* produces one token per step (the time per token), shown on a measured timeline for a real prompt on GPU and CPU with both latencies marked. Memory is defined (weights + KV cache + activations), with a measured memory breakdown bar for the main model. Then the mode selection.
 
 ### 8.1 Context length: tokenization and context
 
