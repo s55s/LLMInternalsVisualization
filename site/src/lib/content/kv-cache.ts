@@ -108,10 +108,6 @@ export const kvCache: SectionScript = {
 					id: 'q2',
 					anchor: 'qkv',
 					text: 'Three different matrices give three vectors per token: a [[query]], a [[key]] and a [[value]].'
-				},
-				{
-					id: 'q3',
-					text: 'Query: “what am I looking for?” Key: “what do I contain?” Value: “what I pass on”.'
 				}
 			]
 		},

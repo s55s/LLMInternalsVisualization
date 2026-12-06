@@ -428,7 +428,7 @@ Picks up directly from the tokenized sample sentence.
 
 1. **Token embeddings:** each token ID looks up a row of the embedding matrix (vocab × hidden: 151,936 × 2,048 for the main model, from config). Vectors show as color strips (first 64 dimensions, Measured), with a diverging, color-blind-safe colormap. A 2D PCA map (Measured, projected) shows that similar tokens sit near each other.
 2. **Into a layer:** the stack of 28 layers appears briefly. Zoom into one attention block.
-3. **Q, K, V projections:** X·W_Q, X·W_K, X·W_V shown as matrix multiplications with real shapes. Intuition note: Query = "what am I looking for", Key = "what do I contain", Value = "what I pass on".
+3. **Q, K, V projections:** X·W_Q, X·W_K, X·W_V shown as matrix multiplications with real shapes. The diagram labels each vector with its intuition: Query = "what am I looking for?", Key = "what do I contain?", Value = "what do I pass on?".
    - **GQA** note: 16 query heads share 8 KV heads, which halves the cache (Computed).
    - A one-line mention that positions are encoded by rotating Q and K (RoPE).
 4. **Attention:** QKᵀ/√d scores, causal mask, softmax and weighted sum of V, all with real values (Measured) for the chosen head.

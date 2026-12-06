@@ -59,7 +59,7 @@
 			<text class="sub" x={xBox.x + xBox.w / 2} y={xBox.y + xBox.h + 40} text-anchor="middle">
 				{hidden.toLocaleString('en-US')} numbers
 			</text>
-			{#each [['q', 'W', 'Q', 'query', 'what am I looking for?'], ['k', 'W', 'K', 'key', 'what do I contain?'], ['v', 'W', 'V', 'value', 'what do I pass on?']] as [name, , sub, word, meaning], i (name)}
+			{#each [['q', 'W', 'Q', 'Query', 'What am I looking for?'], ['k', 'W', 'K', 'Key', 'What do I contain?'], ['v', 'W', 'V', 'Value', 'What do I pass on?']] as [name, , sub, word, meaning], i (name)}
 				{@const y = rowY[i]}
 				<g class="row" style="--d:{300 + i * 500}ms">
 					<path
