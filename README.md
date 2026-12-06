@@ -35,6 +35,8 @@ npm run dev          # http://localhost:5173
 
 In VS Code, press **F5** ("Site: Debug in browser").
 
+`npm ci` is for a fresh checkout: it first deletes `node_modules` entirely. On Windows that fails halfway if a program is still running from that folder, typically the dev server or VS Code's Svelte extension (its language server keeps `esbuild.exe` open). To update an existing install, use `npm install` instead, or close VS Code and stop the dev server before running `npm ci`.
+
 **Everything, including the experiments** (also needs [uv](https://docs.astral.sh/uv/)):
 
 ```bash
