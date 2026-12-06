@@ -60,6 +60,18 @@ test('deep link opens the requested beat', async ({ page }) => {
 	await expect(page.locator('.where .beat')).toContainText('How big does the cache get?');
 });
 
+test('a note picked in Explore mode is not overridden by the note schedule', async ({ page }) => {
+	await page.goto('/quantization/#interval');
+	await hydrated(page);
+	const dots = page.locator('.caption .dot');
+	await expect(dots).toHaveCount(3);
+	await dots.nth(2).click();
+	// past the slots where the schedule shows notes 1 and 2 of this beat
+	await page.waitForTimeout(4000);
+	await expect(dots.nth(2)).toHaveAttribute('aria-current', 'step');
+	await expect(page.locator('.caption .note').first()).toContainText('255 steps');
+});
+
 test('cinematic mode offers the side-quest and Space enters it', async ({ page }, info) => {
 	test.skip(info.project.name === 'mobile', 'keyboard flow is tested on desktop');
 	await page.goto('/context-length/#why-subwords');

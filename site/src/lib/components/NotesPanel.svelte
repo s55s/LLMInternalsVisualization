@@ -20,37 +20,62 @@
 	const stack = $derived(player.noteIndex < 0 ? [] : notes.slice(0, player.noteIndex + 1).reverse());
 
 	/*
-	 * The scroller is as tall as the newest note plus a short peek of the one before it; the rest is reached by
-	 * scrolling (scrollbar hidden). Gradient masks fade whichever edge has more content beyond it, and a small
-	 * arrow marks that scrolling is possible.
+	 * The scroller is tall enough for the newest note and the whole note before it, so both stay readable after
+	 * a push-down. If there are earlier notes still, a short peek of the next one shows below (under the fade);
+	 * the rest is reached by scrolling (scrollbar hidden). Gradient masks fade whichever edge has more content
+	 * beyond it, and a small arrow marks that scrolling is possible.
 	 */
-	const PEEK = 30;
+	const PEEK = 34;
 	let scroller = $state<HTMLElement>();
-	let currentH = $state(0);
+	let firstH = $state(0);
+	let secondH = $state(0);
+	let gap = $state(0);
 	let atTop = $state(true);
 	let atBottom = $state(true);
-	const more = $derived(stack.length > 1);
-	const boxH = $derived(currentH > 0 ? currentH + (more ? PEEK : 0) : undefined);
+	const boxH = $derived.by(() => {
+		if (firstH <= 0) return undefined;
+		if (stack.length < 2 || secondH <= 0) return firstH;
+		return firstH + gap + secondH + (stack.length > 2 ? gap + PEEK : 0);
+	});
 
+	/*
+	 * Edges are judged against where the box is heading, not its state mid-transition: the height it grows or
+	 * shrinks to, and only the notes that stay (leaving notes still take up room while they fade out).
+	 * Otherwise the arrow and the fade flash until the animations have settled.
+	 */
 	function updateEdges() {
-		if (!scroller) return;
-		atTop = scroller.scrollTop <= 1;
-		atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+		const box = scroller;
+		if (!box) return;
+		const max = parseFloat(getComputedStyle(box).maxHeight);
+		const h = boxH === undefined ? box.clientHeight : Math.min(boxH, Number.isFinite(max) ? max : Infinity);
+		const kept = stack
+			.map((n) => box.querySelector<HTMLElement>(`[data-note="${n.id}"]`))
+			.filter((el): el is HTMLElement => !!el);
+		const content = kept.reduce((sum, el) => sum + el.offsetHeight, 0) + Math.max(0, kept.length - 1) * gap;
+		atTop = box.scrollTop <= 1;
+		atBottom = box.scrollTop + h >= content - 1;
 	}
+	$effect(updateEdges); // re-judge whenever the target height changes
 
-	// Measure the newest note (its height changes with the text, the font scale and the viewport).
+	// Measure the two newest notes (their heights change with the text, the font scale and the viewport).
 	$effect(() => {
-		const id = stack[0]?.id;
-		const el = id ? scroller?.querySelector<HTMLElement>(`[data-note="${id}"]`) : null;
-		if (!el) {
-			currentH = 0;
+		const box = scroller;
+		const els = stack
+			.slice(0, 2)
+			.map((n) => box?.querySelector<HTMLElement>(`[data-note="${n.id}"]`))
+			.filter((el): el is HTMLElement => !!el);
+		if (!box || !els.length) {
+			firstH = secondH = 0;
 			return;
 		}
-		const ro = new ResizeObserver(() => {
-			currentH = el.offsetHeight;
+		const measure = () => {
+			firstH = els[0].offsetHeight;
+			secondH = els[1]?.offsetHeight ?? 0;
+			gap = parseFloat(getComputedStyle(box).rowGap) || 0;
 			updateEdges();
-		});
-		ro.observe(el);
+		};
+		const ro = new ResizeObserver(measure);
+		for (const el of els) ro.observe(el);
 		return () => ro.disconnect();
 	});
 
@@ -94,7 +119,7 @@
 					aria-label="Note {i + 1} of {notes.length}"
 					aria-current={i === player.noteIndex ? 'step' : undefined}
 					disabled={player.mode === 'cinematic' && player.playing}
-					onclick={() => player.showNote(i)}
+					onclick={() => player.pickNote(i)}
 				></button>
 			{/each}
 		</div>
@@ -118,6 +143,7 @@
 					animate:flip={{ duration: 550 }}
 					in:fly={{ y: -16, duration: 450, delay: 150 }}
 					out:fade={{ duration: 250 }}
+					onoutroend={updateEdges}
 				>
 					{#if n.kind === 'key'}<span class="kicker">Key point</span>{/if}
 					<p><Rich text={n.text} /></p>
@@ -225,7 +251,10 @@
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		scrollbar-width: none;
-		transition: height 450ms var(--ease);
+		/* two long notes on a small screen would push the stage away; beyond this, scrolling takes over */
+		max-height: 55vh;
+		/* same duration as the push-down (animate:flip), so the box grows with the notes */
+		transition: height 550ms var(--ease);
 		/* gradient fade over whichever edge has more content beyond it */
 		-webkit-mask-image: linear-gradient(
 			to bottom,

@@ -45,6 +45,8 @@ class Player {
 	private seenTerms = new Set<string>();
 	private windowTimer: ReturnType<typeof setInterval> | null = null;
 	private hiddenPaused = false;
+	/** The visitor picked a note via the dots: the beat's note schedule no longer overrides it. */
+	private notePicked = false;
 
 	get beat(): Beat | null {
 		return this.script?.beats[this.beatIndex] ?? null;
@@ -126,8 +128,9 @@ class Player {
 			onComplete: () => this.onBeatComplete()
 		});
 		this.noteIndex = -1;
+		this.notePicked = false;
 		for (const slot of slots) {
-			tl.call(() => this.showNote(slot.index, defs[slot.index]), [], slot.start / 1000);
+			tl.call(() => !this.notePicked && this.showNote(slot.index, defs[slot.index]), [], slot.start / 1000);
 		}
 		if (this.mode === 'cinematic') {
 			for (const step of beat.ghost ?? []) {
@@ -166,6 +169,12 @@ class Player {
 		this.noteIndex = note ? i : -1;
 		this.visibleNotes = note ? [note] : [];
 		this.definitionCards = defs;
+	}
+
+	/** The visitor picks note `i` (note dots); it stays until they pick another or leave the beat. */
+	pickNote(i: number): void {
+		this.notePicked = true;
+		this.showNote(i);
 	}
 
 	private applyGhost(set: Record<string, unknown>, control: string | null): void {
@@ -227,6 +236,7 @@ class Player {
 		if (!this.tl) return;
 		this.playing = true;
 		this.interrupted = false;
+		this.notePicked = false; // playing hands the notes back to the schedule
 		if (this.tl.progress() >= 1) {
 			if (this.mode === 'cinematic') this.next(true);
 			else this.tl.play(0);
