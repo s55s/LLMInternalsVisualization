@@ -78,7 +78,7 @@ export const quantization: SectionScript = {
 				},
 				{
 					id: 'i1c',
-					text: 'With 8 bits there are 255 steps, so the rounding error (red) is tiny.'
+					text: 'With 8 bits there are 255 steps, so the rounding error (red) is tiny: it doesn’t even show up on the chart.'
 				}
 			]
 		},
