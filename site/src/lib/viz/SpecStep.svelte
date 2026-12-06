@@ -101,7 +101,7 @@
 		background: var(--surface-2);
 	}
 	.ll {
-		font-size: var(--fs-xs);
+		font-size: var(--fs-sm);
 		color: var(--text-muted);
 	}
 	.who {
@@ -125,12 +125,12 @@
 	}
 	.tok {
 		position: relative;
-		padding: 0.2rem 0.45rem;
+		padding: 0.3rem 0.6rem;
 		border-radius: 6px;
 		background: var(--surface);
 		border: 1px solid var(--border);
 		font-family: var(--font-mono);
-		font-size: 0.85rem;
+		font-size: 1.05rem;
 		white-space: pre;
 		animation: in 260ms var(--ease) both;
 	}
@@ -181,10 +181,10 @@
 	}
 	.cell {
 		display: grid;
-		padding: 0.3rem 0.4rem;
+		padding: 0.4rem 0.55rem;
 		border-radius: 6px;
 		background: var(--surface);
-		font-size: var(--fs-xs);
+		font-size: var(--fs-sm);
 		opacity: 0;
 		transition: opacity var(--dur) var(--ease);
 	}
@@ -203,12 +203,12 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.4rem;
-		padding: 0.6rem 0.75rem;
-		border-left: 3px solid var(--accept);
+		gap: 0.5rem;
+		padding: 0.7rem 0.9rem;
+		border-left: 4px solid var(--accept);
 		border-radius: var(--radius-sm);
 		background: var(--surface-2);
-		font-size: var(--fs-sm);
+		font-size: var(--fs-md);
 	}
 	.result.bad {
 		border-left-color: var(--reject);

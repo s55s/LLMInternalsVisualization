@@ -1,6 +1,7 @@
 <!--
   Causal attention heatmap: rows = query token, columns = key token, real softmax weights.
-  `rows` limits how many query rows are revealed (decode-style growth); hover/focus a row to inspect it.
+  `rows` limits how many query rows are revealed (decode-style growth). Hovering a row shows, right next to
+  it inside the figure, which earlier tokens that row looks at most. Nothing outside the figure changes.
 -->
 <script lang="ts">
 	interface Props {
@@ -10,13 +11,14 @@
 		anchor?: string;
 		cell?: number;
 	}
-	let { tokens, weights, rows, anchor, cell = 22 }: Props = $props();
+	let { tokens, weights, rows, anchor, cell = 30 }: Props = $props();
 	let hover = $state<number | null>(null);
 	const n = $derived(tokens.length);
 	const shownRows = $derived(rows ?? n);
-	const labelW = 120;
-	const W = $derived(labelW + n * cell + 4);
-	const H = $derived(70 + n * cell + 4);
+	const labelW = 150;
+	const tipW = 300;
+	const W = $derived(labelW + n * cell + 16 + tipW);
+	const H = $derived(116 + n * cell + 4);
 
 	function show(t: string): string {
 		const s = t.replace(/\n/g, '⏎');
@@ -24,6 +26,15 @@
 	}
 	// Power scale (display only): attention is very peaked, so small weights would be invisible on a linear scale.
 	const shade = (w: number) => Math.pow(Math.max(0, Math.min(1, w)), 0.4);
+	const top3 = $derived(
+		hover === null
+			? []
+			: weights[hover]
+					.map((w, j) => ({ w, j }))
+					.filter((d) => d.j <= hover!)
+					.sort((a, b) => b.w - a.w)
+					.slice(0, 3)
+	);
 </script>
 
 <div class="am" data-anchor={anchor}>
@@ -32,30 +43,27 @@
 		width="100%"
 		role="img"
 		aria-label="Attention weights between {n} tokens; each row shows which earlier tokens a token attends to."
+		onmouseleave={() => (hover = null)}
 	>
-		<g transform="translate({labelW} 66)">
+		<g transform="translate({labelW} 112)">
 			{#each tokens as t, j (j)}
 				<text
 					class="col"
-					class:hl={hover !== null && weights[hover]?.[j] > 0.15}
+					class:hl={hover !== null && top3.some((d) => d.j === j)}
 					transform="translate({j * cell + cell / 2} -6) rotate(-55)"
 				>
 					{show(t)}
 				</text>
 			{/each}
 			{#each weights as row, i (i)}
+				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<g
 					class="row"
 					class:dim={i >= shownRows}
 					class:hov={hover === i}
-					role="button"
-					tabindex={i < shownRows ? 0 : -1}
-					aria-label="Row {i + 1}: {show(tokens[i])}"
-					onmouseenter={() => (hover = i)}
-					onmouseleave={() => (hover = null)}
-					onfocus={() => (hover = i)}
-					onblur={() => (hover = null)}
+					onmouseenter={() => i < shownRows && (hover = i)}
 				>
+					<rect class="hit" x={-labelW} y={i * cell} width={labelW + n * cell} height={cell} />
 					<text class="rl" x="-8" y={i * cell + cell * 0.68} text-anchor="end">{show(tokens[i])}</text>
 					{#each row as w, j (j)}
 						{#if j <= i}
@@ -80,27 +88,24 @@
 					{/each}
 				</g>
 			{/each}
+			{#if hover !== null}
+				{@const ty = Math.min(hover * cell - 6, n * cell - 116)}
+				<g class="tip" transform="translate({n * cell + 16} {ty})">
+					<line x1="-14" x2="-2" y1={hover * cell - ty + cell / 2} y2={hover * cell - ty + cell / 2} />
+					<rect width={tipW - 8} height="116" rx="8" />
+					<text x="14" y="28" class="th">“{show(tokens[hover])}” looks at:</text>
+					{#each top3 as d, k (d.j)}
+						<text x="14" y={56 + k * 24}>
+							{show(tokens[d.j])}<tspan class="pct" dx="8">{(d.w * 100).toFixed(0)}%</tspan>
+						</text>
+					{/each}
+				</g>
+			{/if}
 		</g>
 	</svg>
-	{#if hover !== null}
-		{@const top = weights[hover]
-			.map((w, j) => ({ w, j }))
-			.filter((d) => d.j <= hover!)
-			.sort((a, b) => b.w - a.w)
-			.slice(0, 3)}
-		<p class="readout">
-			<strong>“{show(tokens[hover])}”</strong> attends most to
-			{#each top as d, k (d.j)}<span class="pill">“{show(tokens[d.j])}” {(d.w * 100).toFixed(0)}%</span>{k <
-				top.length - 1
-					? ' '
-					: ''}{/each}
-		</p>
-	{:else}
-		<p class="readout hint">
-			Hover or focus a row to see which earlier tokens it attends to. Hatched cells are hidden by the causal
-			mask.
-		</p>
-	{/if}
+	<p class="hint">
+		Hover over a row to see which earlier tokens it looks at most. Hatched cells: hidden by the causal mask.
+	</p>
 </div>
 
 <style>
@@ -111,19 +116,24 @@
 		overflow-x: auto;
 	}
 	svg {
-		max-width: 640px;
-		min-width: 380px;
+		max-width: 980px;
+		min-width: 420px;
+		/* a tall figure: allowed more height than other visuals, text sized to stay readable when scaled */
+		max-height: max(380px, calc(100dvh - 330px));
 	}
 	text {
 		font-family: var(--font-mono);
-		font-size: 10px;
+		font-size: 16px;
 		fill: var(--text-muted);
 	}
 	.col.hl {
 		fill: var(--text);
 		font-weight: 700;
 	}
-	rect {
+	.hit {
+		fill: transparent;
+	}
+	.row rect:not(.hit):not(.masked) {
 		fill: color-mix(in srgb, var(--c-blue) calc(var(--a) * 100%), var(--surface-2));
 		transition: opacity var(--dur) var(--ease);
 	}
@@ -140,31 +150,33 @@
 		fill: var(--text);
 		font-weight: 700;
 	}
-	.row.hov rect:not(.masked) {
+	.row.hov rect:not(.masked):not(.hit) {
 		stroke: var(--text);
-		stroke-width: 0.6;
+		stroke-width: 0.8;
 	}
-	.row:focus-visible {
-		outline: none;
+	.tip rect {
+		fill: var(--surface);
+		stroke: var(--border-strong);
 	}
-	.row:focus-visible .rl {
-		fill: var(--focus-ring);
+	.tip line {
+		stroke: var(--text-faint);
+		stroke-width: 1.5;
 	}
-	.readout {
+	.tip text {
+		font-size: 19px;
+		fill: var(--text);
+	}
+	.tip .th {
+		font-family: var(--font-sans);
+		font-weight: 650;
+	}
+	.tip .pct {
+		fill: var(--text-muted);
+		font-family: var(--font-sans);
+	}
+	.hint {
 		margin: 0;
 		font-size: var(--fs-sm);
-		min-height: 2.6em;
-	}
-	.readout.hint {
 		color: var(--text-faint);
-	}
-	.pill {
-		display: inline-block;
-		padding: 0 0.4em;
-		margin: 0 0.15em;
-		border-radius: 999px;
-		background: var(--surface-2);
-		font-family: var(--font-mono);
-		font-size: 0.85em;
 	}
 </style>

@@ -285,14 +285,15 @@
 			{/if}
 		</svg>
 	</div>
-	<ul class="details">
-		{#each points as p (p.id)}
-			<li>
-				<span class="sw" style="background:{p.color}"></span><strong>{p.label}</strong>: memory {fmtR(p.mem)},
-				latency {fmtR(p.lat)} <span class="n">({p.note})</span>
-			</li>
-		{/each}
-	</ul>
+	{#if player.mode === 'explore'}<ul class="details">
+			{#each points as p (p.id)}
+				<li>
+					<span class="sw" style="background:{p.color}"></span><strong>{p.label}</strong>: memory {fmtR(
+						p.mem
+					)}, latency {fmtR(p.lat)} <span class="n">({p.note})</span>
+				</li>
+			{/each}
+		</ul>{/if}
 </div>
 
 <style>

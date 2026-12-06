@@ -6,20 +6,28 @@
 	import { backendLabel, fmtBytes, fmtMs, fmtNum, fmtTokens, med } from '$lib/data/helpers';
 	import quantData from '$lib/data/quantization.json';
 	import { backendsOf } from '$lib/data/select';
-	import type { ContextLengthFile, QuantizationFile } from '$lib/data/types';
+	import type { ContextLengthFile, InternalsFile, QuantizationFile } from '$lib/data/types';
 	import { gdur } from '$lib/player/motion';
 	import { player } from '$lib/player/player.svelte';
 	import { settings } from '$lib/stores/settings.svelte';
+	import DequantDot from '$lib/viz/DequantDot.svelte';
 	import NumberLine from '$lib/viz/NumberLine.svelte';
+	import internalsData from '$lib/data/internals.json';
 	import { gsap } from 'gsap';
 	import { fade } from 'svelte/transition';
 
 	const Q = quantData as unknown as QuantizationFile;
+	const exampleActivations = (internalsData as unknown as InternalsFile).internals.embedding.values[3].slice(
+		0,
+		32
+	);
 	const CTX = contextData as unknown as ContextLengthFile;
 	const IV = Q.interval;
 	const p = $derived(player.params);
 	const view = $derived(String(p.view));
 	const set = (k: string, v: unknown) => player.userInteracted({ [k]: v });
+	const has = (c: string) => player.mode === 'explore' || (player.beat?.controls ?? []).includes(c);
+	const panel = $derived(String(p.panel ?? 'decode'));
 
 	const LABEL: Record<string, string> = {
 		f16: 'FP16',
@@ -36,12 +44,15 @@
 	const blockKey = $derived(String(p.block) === 'outlier' ? 'outlier' : 'typical');
 	const scaleMode = $derived(String(p.scaleMode) === 'tensor' ? 'tensor' : 'block');
 	$effect(() => {
-		if (view !== 'interval') return;
+		if (view !== 'interval' && view !== 'compute') return;
 		void bits;
 		void blockKey;
 		void scaleMode;
 		anim.t = 0;
-		const tw = gsap.to(anim, { t: 1, duration: gdur(1.4), delay: gdur(0.5), ease: 'power2.inOut' });
+		const tw =
+			view === 'compute'
+				? gsap.to(anim, { t: 1, duration: gdur(7), delay: gdur(0.6), ease: 'none' })
+				: gsap.to(anim, { t: 1, duration: gdur(2.2), delay: gdur(0.8), ease: 'power2.inOut' });
 		return () => tw.kill();
 	});
 	const blk = $derived(IV ? IV.blocks[blockKey] : null);
@@ -151,6 +162,9 @@
 					</div>
 				{/each}
 			</div>
+		</div>
+	{:else if view === 'sizes'}
+		<div class="pane" in:fade>
 			<div class="sizes" data-anchor="sizes">
 				<div class="cap">
 					<strong>Qwen3-1.7B model file</strong><Provenance
@@ -159,8 +173,8 @@
 						runs={Q.runs}
 					/>
 				</div>
-				{#each variantsOf(hw[0] ?? '') as v (v.variant)}
-					<div class="brow">
+				{#each variantsOf(hw[0] ?? '') as v, i (v.variant)}
+					<div class="brow big" style="--d:{i * 300}ms">
 						<span class="bn">{LABEL[v.variant] ?? v.variant}</span>
 						{@render bar(v.file_bytes, maxFile, fmtBytes(v.file_bytes), v.variant)}
 					</div>
@@ -170,34 +184,52 @@
 	{:else if view === 'interval'}
 		<div class="pane" in:fade>
 			<div class="ctrl">
-				<div class="seg" role="group" aria-label="Integer width" class:ghost={player.ghostControl === 'bits'}>
-					<button type="button" aria-pressed={bits === 8} onclick={() => set('bits', 8)}>INT8</button>
-					<button type="button" aria-pressed={bits === 4} onclick={() => set('bits', 4)}>INT4</button>
-				</div>
-				<div class="seg" role="group" aria-label="Scale" class:ghost={player.ghostControl === 'scaleMode'}>
-					<button
-						type="button"
-						aria-pressed={scaleMode === 'block'}
-						onclick={() => set('scaleMode', 'block')}
+				{#if has('bits')}<div
+						class="seg"
+						role="group"
+						aria-label="Integer width"
+						class:ghost={player.ghostControl === 'bits'}
 					>
-						Scale per block of 32
-					</button>
-					<button
-						type="button"
-						aria-pressed={scaleMode === 'tensor'}
-						onclick={() => set('scaleMode', 'tensor')}
+						<button type="button" aria-pressed={bits === 8} onclick={() => set('bits', 8)}>INT8</button>
+						<button type="button" aria-pressed={bits === 4} onclick={() => set('bits', 4)}>INT4</button>
+					</div>{/if}
+				{#if has('scaleMode')}<div
+						class="seg"
+						role="group"
+						aria-label="Scale"
+						class:ghost={player.ghostControl === 'scaleMode'}
 					>
-						One scale per tensor
-					</button>
-				</div>
-				<div class="seg" role="group" aria-label="Block">
-					<button type="button" aria-pressed={blockKey === 'typical'} onclick={() => set('block', 'typical')}>
-						Typical block
-					</button>
-					<button type="button" aria-pressed={blockKey === 'outlier'} onclick={() => set('block', 'outlier')}>
-						Block with an outlier
-					</button>
-				</div>
+						<button
+							type="button"
+							aria-pressed={scaleMode === 'block'}
+							onclick={() => set('scaleMode', 'block')}
+						>
+							Scale per block of 32
+						</button>
+						<button
+							type="button"
+							aria-pressed={scaleMode === 'tensor'}
+							onclick={() => set('scaleMode', 'tensor')}
+						>
+							One scale per tensor
+						</button>
+					</div>{/if}
+				{#if player.mode === 'explore'}<div class="seg" role="group" aria-label="Block">
+						<button
+							type="button"
+							aria-pressed={blockKey === 'typical'}
+							onclick={() => set('block', 'typical')}
+						>
+							Typical block
+						</button>
+						<button
+							type="button"
+							aria-pressed={blockKey === 'outlier'}
+							onclick={() => set('block', 'outlier')}
+						>
+							Block with an outlier
+						</button>
+					</div>{/if}
 			</div>
 			{#if blk && qd}
 				<NumberLine
@@ -227,47 +259,45 @@
 		</div>
 	{:else if view === 'compute'}
 		<div class="pane" in:fade>
-			<div class="mm" data-anchor="matmul">
-				<div class="mm-col">
-					<span class="mm-t">In memory (one block)</span>
-					<span class="packed">
-						{#each Array(32) as _, i (i)}<span class="nib"></span>{/each}<span class="sc">scale</span>
-					</span>
-					<span class="mm-s">32 × 4-bit integers + one 16-bit scale = 18 bytes</span>
-				</div>
-				<span class="arrow">→</span>
-				<div class="mm-col">
-					<span class="mm-t">Unpacked on the fly</span>
-					<span class="mm-f">wᵢ = qᵢ × scale</span>
-					<span class="mm-s">in registers, never written back</span>
-				</div>
-				<span class="arrow">→</span>
-				<div class="mm-col">
-					<span class="mm-t">Dot product</span>
-					<span class="mm-f">y = Σ wᵢ · xᵢ</span>
-					<span class="mm-s">x = activations (INT8 on CPU, FP16 on GPU)</span>
-				</div>
+			<div class="flow3" data-anchor="flow">
+				<span class="fstep"><b>1</b> stored: 4-bit integer</span><span class="arrow">→</span>
+				<span class="fstep"><b>2</b> × block scale = weight</span><span class="arrow">→</span>
+				<span class="fstep"><b>3</b> × activation, add up</span>
 			</div>
-			<p class="fine">
-				Decode reads every weight once per token: bytes moved per token ≈ model size. That is why the measured
-				speed follows file size.
-			</p>
+			{#if IV}
+				<DequantDot
+					anchor="matmul"
+					ints={IV.blocks.typical.int4.q}
+					scale={IV.blocks.typical.int4.scale}
+					activations={exampleActivations}
+					progress={anim.t}
+				/>
+				<p class="fine">
+					Integers and scale: the real INT4 block from {IV.tensor}
+					<Provenance
+						kind="computed"
+						compact
+						method="Q4_0 quantization of a real weight block (verified against llama.cpp)."
+					/>
+					· activations are example values.
+				</p>
+			{/if}
 		</div>
 	{:else if view === 'measured'}
 		<div class="pane" in:fade>
-			<div class="ctrl">
-				<div class="seg" role="group" aria-label="Context depth">
-					{#each depths as d (d)}<button
-							type="button"
-							aria-pressed={depth === d}
-							onclick={() => set('depth', d)}
-						>
-							decode at {fmtTokens(d)} context
-						</button>{/each}
-				</div>
-			</div>
-			<div class="grid2">
-				<div class="panel" data-anchor="chart-speed">
+			{#if panel === 'decode'}<div class="ctrl">
+					<div class="seg" role="group" aria-label="Context depth">
+						{#each depths as d (d)}<button
+								type="button"
+								aria-pressed={depth === d}
+								onclick={() => set('depth', d)}
+							>
+								decode at {fmtTokens(d)} context
+							</button>{/each}
+					</div>
+				</div>{/if}
+			{#if panel === 'decode'}
+				<div class="panel" data-anchor="chart-speed" in:fade>
 					<div class="cap">
 						<strong>Decode speed (tokens/s)</strong><Provenance
 							kind="measured"
@@ -289,7 +319,8 @@
 						{/each}
 					{/each}
 				</div>
-				<div class="panel">
+			{:else if panel === 'prefill'}
+				<div class="panel" data-anchor="chart-prefill" in:fade>
 					<div class="cap">
 						<strong>
 							Prefill speed (tokens/s, {Q.backends[hw[0] ?? '']?.prefill_tokens ?? 512}-token prompt)
@@ -309,38 +340,39 @@
 						{/each}
 					{/each}
 				</div>
-			</div>
-			<div class="panel" data-anchor="quality">
-				<div class="cap">
-					<strong>Quality vs. the 16-bit model</strong><Provenance
-						kind="measured"
-						method="llama-perplexity on WikiText-2 test ({Q.quality?.chunks ?? '?'} chunks × {Q.quality
-							?.ctx ?? '?'} tokens); every variant scored against the same saved FP16 logits."
-						runs={Q.runs.filter((r) => r.part === 'quality')}
-					/>
-				</div>
-				<table class="qt">
-					<thead>
-						<tr>
-							<th>Variant</th><th>Bits / weight</th><th>Perplexity ↓</th><th>KL divergence ↓</th><th>
-								Same top token
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each quality as q (q.variant)}
+			{:else}
+				<div class="panel" data-anchor="quality" in:fade>
+					<div class="cap">
+						<strong>Quality vs. the 16-bit model</strong><Provenance
+							kind="measured"
+							method="llama-perplexity on WikiText-2 test ({Q.quality?.chunks ?? '?'} chunks × {Q.quality
+								?.ctx ?? '?'} tokens); every variant scored against the same saved FP16 logits."
+							runs={Q.runs.filter((r) => r.part === 'quality')}
+						/>
+					</div>
+					<table class="qt">
+						<thead>
 							<tr>
-								<th>{LABEL[q.variant] ?? q.variant}</th><td>{BITS[q.variant] ?? '–'}</td><td>
-									{q.ppl?.toFixed(3) ?? '–'}{#if q.ppl_err}
-										<small>± {q.ppl_err.toFixed(2)}</small>{/if}
-								</td><td>{q.kld != null ? Math.max(0, q.kld).toFixed(4) : '–'}</td><td>
-									{q.same_top_pct != null ? q.same_top_pct.toFixed(1) + '%' : '–'}
-								</td>
+								<th>Variant</th><th>Bits / weight</th><th>Perplexity ↓</th><th>KL divergence ↓</th><th>
+									Same top token
+								</th>
 							</tr>
-						{/each}
-					</tbody>
-				</table>
-			</div>
+						</thead>
+						<tbody>
+							{#each quality as q (q.variant)}
+								<tr>
+									<th>{LABEL[q.variant] ?? q.variant}</th><td>{BITS[q.variant] ?? '–'}</td><td>
+										{q.ppl?.toFixed(3) ?? '–'}{#if q.ppl_err}
+											<small>± {q.ppl_err.toFixed(2)}</small>{/if}
+									</td><td>{q.kld != null ? Math.max(0, q.kld).toFixed(4) : '–'}</td><td>
+										{q.same_top_pct != null ? q.same_top_pct.toFixed(1) + '%' : '–'}
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			{/if}
 		</div>
 	{:else if view === 'kvq'}
 		<div class="pane" in:fade data-anchor="kvq">
@@ -436,16 +468,18 @@
 	}
 	.byterow {
 		display: grid;
-		grid-template-columns: 4rem auto 5rem;
+		grid-template-columns: 4rem minmax(0, 1fr) 5rem;
 		align-items: center;
 		gap: 0.75rem;
 	}
 	.bitbox {
 		display: flex;
 		gap: 3px;
+		min-width: 0;
 	}
 	.bit {
-		width: 20px;
+		flex: 0 1 22px;
+		min-width: 6px;
 		height: 26px;
 		border-radius: 4px;
 		animation: pop 350ms var(--ease) both;
@@ -466,10 +500,49 @@
 		border-radius: var(--radius);
 		background: var(--surface);
 	}
+	.flow3 {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.fstep {
+		padding: 0.45rem 0.8rem;
+		border-radius: 8px;
+		background: var(--surface-2);
+		font-size: var(--fs-md);
+	}
+	.fstep b {
+		display: inline-grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-right: 0.3rem;
+		border-radius: 50%;
+		background: var(--c-blue);
+		color: var(--bg);
+		font-size: var(--fs-sm);
+	}
+	.brow.big {
+		grid-template-columns: 11rem 1fr 7rem;
+		margin: 10px 0;
+		font-size: var(--fs-lg);
+		animation: rise 450ms var(--ease) both;
+		animation-delay: var(--d);
+	}
+	.brow.big .bar {
+		height: 26px;
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
 	.brow,
 	.brow3 {
 		display: grid;
-		grid-template-columns: 8.5rem 1fr 5rem;
+		grid-template-columns: 10rem 1fr 6rem;
 		gap: 0.5rem;
 		align-items: center;
 		margin: 3px 0;
@@ -478,7 +551,7 @@
 		grid-template-columns: 4rem 1fr 5rem 1fr 6rem;
 	}
 	.bar {
-		height: 14px;
+		height: 20px;
 		border-radius: 3px;
 		background: var(--surface-2);
 		overflow: hidden;

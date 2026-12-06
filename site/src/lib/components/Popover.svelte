@@ -1,6 +1,7 @@
 <!--
   Accessible popover: opens on hover, focus or tap; closes on Escape, blur or outside click.
-  The panel is positioned with fixed coordinates so it never gets clipped by scroll containers.
+  The panel is moved to <body> while open and positioned with fixed coordinates, so no ancestor can clip or
+  offset it (scroll boxes, the notes' gradient mask, transforms during animations).
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -26,7 +27,9 @@
 		const r = btn.getBoundingClientRect();
 		const vw = window.innerWidth;
 		const x = Math.min(Math.max(8, r.left + r.width / 2 - width / 2), vw - width - 8);
-		const above = r.bottom + 200 > window.innerHeight && r.top > 220;
+		// the fixed player bar counts as the bottom edge of the usable area
+		const floor = document.querySelector('.playerbar')?.getBoundingClientRect().top ?? window.innerHeight;
+		const above = r.bottom + 200 > floor && r.top > 220;
 		pos = { x, y: above ? r.top - 8 : r.bottom + 8, above };
 	}
 	function show() {
@@ -60,6 +63,12 @@
 		};
 	});
 	onDestroy(() => closeTimer && clearTimeout(closeTimer));
+
+	/** Render the node as a direct child of <body> (escapes masks, overflow and transformed ancestors). */
+	function portal(node: HTMLElement) {
+		document.body.appendChild(node);
+		return { destroy: () => node.remove() };
+	}
 </script>
 
 <button
@@ -83,6 +92,7 @@
 	<div
 		{id}
 		role="tooltip"
+		use:portal
 		class="pop-panel"
 		class:above={pos.above}
 		style="left:{pos.x}px; top:{pos.y}px; width:{width}px"

@@ -31,7 +31,7 @@
 		range,
 		importance,
 		anchor,
-		height = 150,
+		height = 190,
 		ariaLabel
 	}: Props = $props();
 	let width = $state(640);
@@ -47,7 +47,7 @@
 	});
 	const dense = $derived(levels.length > 40);
 	const impMax = $derived(importance ? Math.max(...importance, 1e-12) : 1);
-	const rowY = (i: number) => 54 + (i % 4) * 16;
+	const rowY = (i: number) => 60 + (i % 4) * 22;
 </script>
 
 <div class="nl" bind:clientWidth={width} data-anchor={anchor}>
@@ -116,7 +116,7 @@
 	}
 	.levels text,
 	.ax {
-		font-size: 10px;
+		font-size: 12px;
 		fill: var(--text-faint);
 		font-family: var(--font-mono);
 	}
@@ -124,6 +124,7 @@
 		stroke: var(--text-faint);
 	}
 	circle {
+		r: 6px;
 		fill: var(--c-blue);
 		stroke: var(--surface);
 		stroke-width: 1.2;

@@ -508,26 +508,27 @@ Picks up directly from the tokenized sample sentence.
 
 - **Glossary** (`src/lib/content/glossary.ts`): token, tokenizer, vocabulary, embedding, context window, prefill, decode, TTFT, inter-token latency, throughput, attention, causal mask, query/key/value, head, GQA, KV-cache, quantization, scale, zero-point, block, RTN, calibration, importance matrix, perplexity, KL divergence, draft model, target model, acceptance rate, batch, padding, ragged, continuous batching, memory-bound, compute-bound, Measured/Computed/Inferred.
 - **In-text terms** are marked with a subtle dotted underline. Hover, focus or tap opens a definition popover.
-- **First occurrence in cinematic mode:** a compact definition card slides in beside the visualization (it never covers the focus area) and stays for its reading time.
-- **Directed notes:** a note is anchored to a visual element by a thin leader line.
-  - When a note appears, the anchored element is emphasized (a soft glow or outline plus a slight scale) and the rest of the scene dims to about 60% opacity, with a smooth transition.
-  - Notes can be `info` (default), `key` (a core takeaway, styled more prominently and collected into a per-section "Key points" list) or `data` (shows the provenance badge).
-  - At most **two** notes are visible at once.
+- **First occurrence in cinematic mode:** a compact definition card appears in the caption area, under the note that introduces the term, and adds to that note's reading time.
+- **Directed notes (captions):** notes are shown as a caption directly **under** the visualization, in the same reading column.
+  - **Notes are sub-steps.** They appear in sequence, each with its own reading time. Dots above the caption show the sub-steps; in Explore mode they are clickable. A new note enters at the top and pushes the earlier ones down smoothly inside a scroll box that is only as tall as the current note plus a short peek of the previous one. Earlier notes of the beat are reached by scrolling; the box has no visible scrollbar, a gradient fades whichever edge has more content beyond it, and a small arrow marks that scrolling is possible. A new note scrolls the box back to the top.
+  - The caption is part of the page flow (it never covers the figure). In Cinematic mode the page scrolls just enough to keep a newly arrived note in view.
+  - When a note appears, its anchored element is emphasized with a crisp outline (no blur), and the rest of the scene dims.
+  - Notes are short: one idea each, at most three per beat. A beat with several charts or panels is split into several beats, one primary visual each.
+  - Notes can be `info` (default), `key` (a core takeaway, styled more prominently) or `data` (shows the provenance badge).
+- **Section title cards:** every part and side-quest opens with a card (kicker such as "Part 2 of 5", title, one line on what it covers, and a short "Previously" line closing the last topic).
+- **Side-quests** show a light-blue "Back to <section>" button above the figure (and in the player bar).
+- **Interactive figures only change themselves:** e.g. hovering an attention-map row shows a tooltip next to that row; rows are not buttons.
+- **Calculations are animated step by step** with real values where they exist: the Q/K/V projection (vector × matrix, schematic weights, labelled as such), attention (dot products → softmax → weighted sum of values), the KV-cache formula (factor by factor with a running product), and INT4 dequantize-and-multiply.
 
 ### 8.8 Global UI
 
-- **Layout (desktop ≥ 1024px):**
-  - Left: a slim section rail with progress per section, side-quests shown as branches.
-  - Center: the visualization stage.
-  - Right or bottom: the notes column.
-  - Bottom: the **player bar**.
-  - The top bar holds the title, mode switch, settings button and theme toggle.
-- **Layout (mobile < 768px):**
-  - The visualization stage stays sticky at the top (up to about 55% of viewport height).
-  - Notes appear as cards below it.
-  - The player bar sits fixed at the bottom with safe-area insets.
-  - The section rail becomes a bottom sheet.
-  - Interactive controls collapse into a "Configure" sheet. Touch targets are ≥ 44px.
+- **Layout (all sizes): one centered reading column** (about 980 px wide), so the eyes move up and down only.
+  - Top to bottom: the step title, the visualization stage, the caption (current note). The caption sticks above the player bar, so it is always visible.
+  - Large visualizations scale down to the height left above the caption; wide content scrolls inside the stage, never the page.
+  - The section list is a drawer, opened from the menu button in the top bar.
+  - Bottom: the **player bar**, fixed, with safe-area insets. The top bar holds the menu, title, mode switch, theme toggle and settings.
+  - Text and visual elements are large: 17 px body text, about 19 px captions, 13–15 px chart text. Touch targets are ≥ 44px.
+  - Each beat shows only the controls it needs in Cinematic mode; Explore mode shows all of them.
 - **Player bar:** previous beat, play/pause, next beat, a beat scrubber with section markers, the current speed (opens the speed menu), mode (Explore/Cinematic) and the side-quest indicator.
 - **Settings panel** (one click from anywhere):
   - theme (system / light / dark);
@@ -608,14 +609,14 @@ export const script: SectionScript = {
 
 Cinematic mode uses the **same interface and scenes** as Explore mode, with these differences:
 
-- **Auto-advance.** Each beat's duration = animation duration + reading hold. The reading hold is max(`minHoldMs`, words in the visible notes ÷ 220 wpm), plus 600 ms per newly shown definition card. All durations are divided by the speed factor.
+- **Auto-advance.** Notes are shown one after another. Each note gets max(4 s, words ÷ 150 wpm + 1.5 s to look at the visual), plus 1.5 s per definition card shown with it, and never appears before the previous note's time is over. A beat ends after its animation (plus `minHold`) and its last note, followed by a 1 s pause. All durations are divided by the speed factor.
 - **Speed options:** `0.5×`, `0.75×`, `1×` (default), `1.25×`, `1.5×`, `2×`, plus **Custom** (a slider from 0.25× to 3×, step 0.05, with a numeric field). Changing speed applies immediately, through GSAP `timeScale` and rescaled holds.
 - **Ghost interactions:** wherever Explore mode offers controls, cinematic mode shows a scripted demo. A pointer-like highlight moves a slider or selector through 2–3 meaningful settings, so the visitor sees the effect of each configuration without having to act.
 - **Visitor input:**
   - Pressing play/pause, prev/next or the scrubber keeps cinematic mode and pauses or seeks.
   - Touching an interactive control **pauses** playback and shows a "Resume cinematic" button; resuming restores the scripted state of the current beat.
   - A hidden tab (`visibilitychange`) auto-pauses.
-- **Target length:** about 25–35 minutes for the main path at 1×, and 2–4 minutes for each side-quest.
+- **Target length:** about 18–20 minutes for the main path at 1× (75 beats), and 1–2 minutes for each side-quest. Slower presets (0.75×, 0.5×) and custom speeds are available.
 - **Flow:** Intro → Context length → KV-cache → Quantization → Speculative decoding → Batching → Summary. Methodology is not included. Asides (§8.1 beat 8) appear as a collapsed card for one short hold and aren't expanded.
 
 **Designing visuals for both modes:** every beat MUST make sense as a self-running shot (clear focus, notes paced for reading) *and* as a stoppable, explorable state (end state legible on its own, controls discoverable). Scene composition keeps a stable layout across beats, so auto-advance never causes disorienting jumps.

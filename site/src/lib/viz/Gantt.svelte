@@ -16,8 +16,8 @@
 	}
 	let { requests, technique, lanes, makespan, progress, anchor }: Props = $props();
 	let width = $state(640);
-	const left = 46;
-	const laneH = 20;
+	const left = 56;
+	const laneH = 30;
 	const padded = $derived(technique === 'static' || technique === 'dynamic');
 	const now = $derived(progress * makespan);
 	const X = (t: number) => left + (t / makespan) * (width - left - 8);
@@ -184,7 +184,7 @@
 		display: block;
 	}
 	text {
-		font-size: 10px;
+		font-size: 12px;
 		fill: var(--text-faint);
 	}
 	.lane {

@@ -45,19 +45,21 @@
 			</div>
 			<p class="sentence">“{T.texts[textKey]}”</p>
 			<div class="rows" data-anchor="rows">
-				{#each order as k (k)}
+				{#each order.filter((k) => focus === 'all' || focus === k) as k (k)}
 					{@const tz = T.tokenizers[k]}
-					<div class="row" class:dim={focus !== 'all' && focus !== k} data-anchor="row-{k}">
+					<div class="row" class:solo={focus !== 'all'} data-anchor="row-{k}" in:fade>
 						<div class="meta">
 							<strong>{shortName[k]}</strong>
 							<span>{tz.method}</span>
-							<span class="n">{tz.texts[textKey]?.count ?? 0} tokens · vocab {fmtNum(tz.vocab_size)}</span>
+							<span class="n">
+								{tz.texts[textKey]?.count ?? 0} tokens · vocabulary {fmtNum(tz.vocab_size)}
+							</span>
 						</div>
 						{#key textKey}<TokenChips
 								tokens={pieces(k, textKey)}
 								showIds={false}
-								size="sm"
-								stagger={6}
+								size={focus === 'all' ? 'sm' : 'md'}
+								stagger={focus === 'all' ? 6 : 40}
 							/>{/key}
 					</div>
 				{/each}
@@ -152,8 +154,12 @@
 		background: var(--surface-2);
 		transition: opacity var(--dur) var(--ease);
 	}
-	.row.dim {
-		opacity: 0.35;
+	.row.solo {
+		grid-template-columns: 1fr;
+		padding: 1rem 1.1rem;
+	}
+	.row.solo .meta {
+		font-size: var(--fs-lg);
 	}
 	.meta {
 		display: grid;

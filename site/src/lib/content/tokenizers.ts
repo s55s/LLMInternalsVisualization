@@ -6,6 +6,17 @@ export const tokenizers: SectionScript = {
 	params: { view: 'rows', focus: 'all', text: 'sample' },
 	beats: [
 		{
+			id: 'start',
+			title: 'Tokenization methods',
+			card: {
+				kicker: 'Side-quest',
+				title: 'Tokenization methods',
+				text: 'Five real tokenizers, four ideas: how text gets cut into tokens, and what each choice costs.'
+			},
+			anim: 1.0,
+			minHold: 4500
+		},
+		{
 			id: 'overview',
 			title: 'One sentence, four tokenizers',
 			state: { view: 'rows', focus: 'all', text: 'sample' },
@@ -15,7 +26,7 @@ export const tokenizers: SectionScript = {
 				{
 					id: 'o1',
 					anchor: 'rows',
-					text: 'The same sentence, cut up by four real tokenizers. They disagree on where pieces start and end, and on how many pieces are needed.',
+					text: 'The same sentence, cut up by five real tokenizers. They disagree on where the pieces start and end.',
 					provenance: 'computed'
 				}
 			]
@@ -29,12 +40,12 @@ export const tokenizers: SectionScript = {
 				{
 					id: 'b1',
 					anchor: 'row-qwen3-bpe',
-					text: '**BPE** starts from single bytes and repeatedly merges the most frequent adjacent pair seen in training text, until the vocabulary is full. Frequent words become one token; rare words stay in pieces.'
+					text: '**BPE** starts from single bytes and keeps merging the most frequent neighbouring pair, until the vocabulary is full.'
 				},
 				{
 					id: 'b2',
 					at: 0.7,
-					text: 'Byte-level BPE (GPT-2, Llama 3, Qwen) can encode any input. Qwen additionally splits numbers into single digits, which keeps arithmetic more regular.'
+					text: 'Frequent words become one token; rare words stay in pieces. Any input can be encoded.'
 				}
 			]
 		},
@@ -47,12 +58,12 @@ export const tokenizers: SectionScript = {
 				{
 					id: 'w1',
 					anchor: 'row-bert-wp',
-					text: '**WordPiece** (BERT) splits words greedily into the longest known pieces; `##` marks a piece that continues a word. This BERT variant also lowercases everything.'
+					text: '**WordPiece** (BERT) splits each word into the longest known pieces. `##` marks a piece that continues a word.'
 				},
 				{
 					id: 'w2',
 					at: 0.7,
-					text: 'Characters missing from the vocabulary become `[UNK]`: information is simply lost. Byte-level methods avoid that.'
+					text: 'Unknown characters become `[UNK]`: that information is simply lost.'
 				}
 			]
 		},
@@ -65,12 +76,12 @@ export const tokenizers: SectionScript = {
 				{
 					id: 'u1',
 					anchor: 'row-t5-unigram',
-					text: '**Unigram** starts from a huge candidate vocabulary and prunes it, keeping the pieces that best explain the training text. It then picks the most probable split; `▁` marks the start of a word.'
+					text: '**Unigram** starts from a huge set of candidate pieces and prunes it down to the most useful ones. `▁` marks the start of a word.'
 				},
 				{
 					id: 'u2',
 					at: 0.7,
-					text: 'SentencePiece treats spaces as ordinary symbols, so it works for languages written without spaces between words.'
+					text: 'Spaces are ordinary symbols here, so it also works for languages written without spaces.'
 				}
 			]
 		},
@@ -83,7 +94,7 @@ export const tokenizers: SectionScript = {
 				{
 					id: 'y1',
 					anchor: 'row-byt5-bytes',
-					text: '**Byte-level** models (ByT5) use the raw UTF-8 bytes: 256 byte values plus a few special tokens, nothing to learn, nothing unknown. But sequences get several times longer, and an emoji alone takes 4 tokens.'
+					text: '**Byte-level** models (ByT5) simply use the raw bytes: nothing to learn, nothing unknown. But sequences get several times longer.'
 				}
 			]
 		},
@@ -97,7 +108,7 @@ export const tokenizers: SectionScript = {
 				{
 					id: 'c1',
 					anchor: 'counts',
-					text: 'Token counts for the same texts. Longer sequences mean more compute and a bigger KV-cache for the same content, which is exactly the cost the main path measures.',
+					text: 'Token counts for the same texts. More tokens means more compute and memory for the same content.',
 					provenance: 'computed'
 				}
 			]
@@ -112,7 +123,7 @@ export const tokenizers: SectionScript = {
 				{
 					id: 't1',
 					kind: 'key',
-					text: 'Modern LLMs almost all use byte-level BPE or Unigram: a fixed vocabulary of 32K–260K pieces, short sequences for common text, and no unknown inputs.'
+					text: 'Modern LLMs almost all use byte-level BPE or Unigram: short sequences for common text, and no unknown inputs.'
 				}
 			]
 		}

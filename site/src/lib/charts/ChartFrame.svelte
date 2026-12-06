@@ -116,7 +116,7 @@
 	}
 	.title {
 		font-weight: 600;
-		font-size: var(--fs-sm);
+		font-size: var(--fs-md);
 	}
 	.badges {
 		display: inline-flex;
@@ -130,7 +130,7 @@
 		margin: 0 0 0.35rem;
 		padding: 0;
 		list-style: none;
-		font-size: var(--fs-xs);
+		font-size: var(--fs-sm);
 		color: var(--text-muted);
 	}
 	.legend li {

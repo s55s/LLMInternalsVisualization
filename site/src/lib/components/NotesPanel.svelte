@@ -1,42 +1,150 @@
-<!-- Notes column: directed notes, definition cards (cinematic), side-quest prompt and junction card (§8.8, §9.4). -->
+<!--
+  Caption under the stage (§8.7): one note at a time, large and centered in the reading column. Dots show
+  the note sub-steps of the current beat (clickable in Explore mode). Definition cards, the side-quest prompt,
+  the junction card and "resume" appear in the same place, so the eyes never leave the column.
+-->
 <script lang="ts">
 	import { term } from '$lib/content/glossary';
 	import { byId } from '$lib/content/sections';
 	import { player } from '$lib/player/player.svelte';
-	import { fly, fade } from 'svelte/transition';
+	import { flip } from 'svelte/animate';
+	import { fade, fly } from 'svelte/transition';
+	import { tick } from 'svelte';
 	import Icon from './Icon.svelte';
 	import Rich from './Rich.svelte';
 
 	const beat = $derived(player.beat);
+	const notes = $derived(beat?.notes ?? []);
 	const junction = $derived(beat?.junction ? byId(beat.junction.sideQuest) : null);
-	const keyPoints = $derived(
-		(player.script?.beats ?? []).flatMap((b) => (b.notes ?? []).filter((n) => n.kind === 'key'))
-	);
+	/** Newest note first; earlier notes of the beat sit below it in the scroller. */
+	const stack = $derived(player.noteIndex < 0 ? [] : notes.slice(0, player.noteIndex + 1).reverse());
+
+	/*
+	 * The scroller is as tall as the newest note plus a short peek of the one before it; the rest is reached by
+	 * scrolling (scrollbar hidden). Gradient masks fade whichever edge has more content beyond it, and a small
+	 * arrow marks that scrolling is possible.
+	 */
+	const PEEK = 30;
+	let scroller = $state<HTMLElement>();
+	let currentH = $state(0);
+	let atTop = $state(true);
+	let atBottom = $state(true);
+	const more = $derived(stack.length > 1);
+	const boxH = $derived(currentH > 0 ? currentH + (more ? PEEK : 0) : undefined);
+
+	function updateEdges() {
+		if (!scroller) return;
+		atTop = scroller.scrollTop <= 1;
+		atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+	}
+
+	// Measure the newest note (its height changes with the text, the font scale and the viewport).
+	$effect(() => {
+		const id = stack[0]?.id;
+		const el = id ? scroller?.querySelector<HTMLElement>(`[data-note="${id}"]`) : null;
+		if (!el) {
+			currentH = 0;
+			return;
+		}
+		const ro = new ResizeObserver(() => {
+			currentH = el.offsetHeight;
+			updateEdges();
+		});
+		ro.observe(el);
+		return () => ro.disconnect();
+	});
+
+	// A new note always starts at the top of the scroller.
+	$effect(() => {
+		void player.noteIndex;
+		void beat?.id;
+		if (!scroller) return;
+		scroller.scrollTo({ top: 0, behavior: 'smooth' });
+		tick().then(updateEdges);
+		const t = setTimeout(updateEdges, 700); // after the push-down animation settles
+		return () => clearTimeout(t);
+	});
+
+	function scrollDown() {
+		scroller?.scrollBy({ top: Math.max(60, (scroller.clientHeight ?? 0) * 0.8), behavior: 'smooth' });
+	}
+
+	// Cinematic: keep the caption in view when a new note arrives (only scrolls if it is off-screen).
+	let captionEl = $state<HTMLElement>();
+	$effect(() => {
+		void player.noteIndex;
+		if (player.mode !== 'cinematic' || !captionEl) return;
+		tick().then(() => {
+			const r = captionEl!.getBoundingClientRect();
+			const bar = document.querySelector('.playerbar')?.getBoundingClientRect().top ?? window.innerHeight;
+			if (r.bottom > bar - 8) window.scrollBy({ top: r.bottom - bar + 24, behavior: 'smooth' });
+		});
+	});
 </script>
 
-<aside class="notes" aria-label="Notes">
-	<div class="live" aria-live="polite">
-		{#each player.visibleNotes as n (n.id)}
-			<div
-				class="note {n.kind ?? 'info'}"
-				data-note-id={n.id}
-				data-anchor-target={n.anchor}
-				in:fly={{ y: 10, duration: 260 }}
-				out:fade={{ duration: 120 }}
+<section class="caption" aria-label="Notes" bind:this={captionEl}>
+	{#if notes.length > 1}
+		<div class="dots" role="group" aria-label="Notes of this step">
+			{#each notes as n, i (n.id)}
+				<button
+					type="button"
+					class="dot"
+					class:on={i === player.noteIndex}
+					class:seen={i < player.noteIndex}
+					aria-label="Note {i + 1} of {notes.length}"
+					aria-current={i === player.noteIndex ? 'step' : undefined}
+					disabled={player.mode === 'cinematic' && player.playing}
+					onclick={() => player.showNote(i)}
+				></button>
+			{/each}
+		</div>
+	{/if}
+
+	<div class="notes-wrap">
+		<div
+			class="live"
+			class:fade-top={!atTop}
+			class:fade-bottom={!atBottom}
+			style:height={boxH === undefined ? undefined : `${boxH}px`}
+			aria-live="polite"
+			bind:this={scroller}
+			onscroll={updateEdges}
+		>
+			{#each stack as n, k (n.id)}
+				<div
+					class="note {n.kind ?? 'info'}"
+					class:prev={k > 0}
+					data-note={n.id}
+					animate:flip={{ duration: 550 }}
+					in:fly={{ y: -16, duration: 450, delay: 150 }}
+					out:fade={{ duration: 250 }}
+				>
+					{#if n.kind === 'key'}<span class="kicker">Key point</span>{/if}
+					<p><Rich text={n.text} /></p>
+				</div>
+			{/each}
+		</div>
+		{#if !atBottom}
+			<button
+				class="more"
+				type="button"
+				aria-label="Scroll to earlier notes"
+				title="Earlier notes"
+				onclick={scrollDown}
+				transition:fade={{ duration: 200 }}
 			>
-				{#if n.kind === 'key'}<span class="kicker">Key point</span>{/if}
-				<p><Rich text={n.text} /></p>
-			</div>
-		{/each}
+				<Icon name="chevronDown" size={18} />
+			</button>
+		{/if}
 	</div>
 
 	{#each player.definitionCards as id (id)}
 		{@const t = term(id)}
 		{#if t}
-			<div class="defcard" in:fly={{ x: 16, duration: 260 }} out:fade={{ duration: 150 }}>
+			<div class="defcard" in:fly={{ y: 8, duration: 280 }} out:fade={{ duration: 150 }}>
 				<span class="kicker">Definition</span>
 				<strong>{t.term}</strong>
-				<p>{t.def}</p>
+				<span class="def">{t.def}</span>
 			</div>
 		{/if}
 	{/each}
@@ -90,88 +198,187 @@
 			<Icon name="play" size={16} /> Resume cinematic
 		</button>
 	{/if}
-
-	{#if keyPoints.length && player.beatIndex === player.beatCount - 1}
-		<details class="keypoints">
-			<summary>Key points of this section</summary>
-			<ul>
-				{#each keyPoints as k (k.id)}<li><Rich text={k.text} /></li>{/each}
-			</ul>
-		</details>
-	{/if}
-</aside>
+</section>
 
 <style>
-	.notes {
-		display: flex;
-		flex-direction: column;
+	.caption {
+		display: grid;
 		gap: 0.6rem;
-		min-width: 0;
-		font-size: calc(var(--fs-md) * var(--note-scale));
+		justify-items: center;
+		min-height: 6rem;
+		font-size: calc(var(--fs-note) * var(--note-scale));
+	}
+	.notes-wrap {
+		position: relative;
+		width: 100%;
 	}
 	.live {
+		--ft: 0px;
+		--fb: 0px;
+		/* a little side room so the current note's shadow is not clipped */
+		width: calc(100% + 12px);
+		margin-inline: -6px;
+		padding-inline: 6px;
 		display: flex;
 		flex-direction: column;
-		gap: 0.6rem;
+		gap: 0.5rem;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: none;
+		transition: height 450ms var(--ease);
+		/* gradient fade over whichever edge has more content beyond it */
+		-webkit-mask-image: linear-gradient(
+			to bottom,
+			transparent 0,
+			#000 var(--ft),
+			#000 calc(100% - var(--fb)),
+			transparent 100%
+		);
+		mask-image: linear-gradient(
+			to bottom,
+			transparent 0,
+			#000 var(--ft),
+			#000 calc(100% - var(--fb)),
+			transparent 100%
+		);
+	}
+	.live::-webkit-scrollbar {
+		display: none;
+	}
+	.live.fade-top {
+		--ft: 28px;
+	}
+	.live.fade-bottom {
+		--fb: 40px;
+	}
+	.more {
+		position: absolute;
+		right: 0.4rem;
+		bottom: 0.1rem;
+		display: grid;
+		place-items: center;
+		width: 26px;
+		height: 26px;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--text-faint);
+		cursor: pointer;
+		animation: nudge 2.4s var(--ease) infinite;
+	}
+	.more:hover,
+	.more:focus-visible {
+		color: var(--text-muted);
+		background: var(--surface-2);
+	}
+	@keyframes nudge {
+		0%,
+		70%,
+		100% {
+			transform: translateY(0);
+		}
+		85% {
+			transform: translateY(3px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.more {
+			animation: none;
+		}
 	}
 	.note {
-		position: relative;
-		padding: 0.75rem 0.9rem;
-		border: 1px solid var(--border);
-		border-left: 3px solid var(--border-strong);
+		flex: none;
+		width: 100%;
+		padding: 0.9rem 1.2rem;
+		border-left: 4px solid var(--border-strong);
 		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-sm);
+		line-height: 1.55;
 	}
 	.note p {
 		margin: 0;
 	}
+	/* earlier notes: full contrast (the scroller's gradient does the fading), only the card is quieter */
+	.note.prev {
+		box-shadow: none;
+		background: var(--surface-2);
+	}
 	.note.key {
 		border-left-color: var(--key);
-		background: color-mix(in srgb, var(--c-blue) 7%, var(--surface));
+		background: color-mix(in srgb, var(--c-blue) 8%, var(--surface));
 	}
 	.note.data {
 		border-left-color: var(--text-muted);
 	}
 	.kicker {
 		display: block;
-		font-size: 0.68rem;
+		font-size: 0.72rem;
 		font-weight: 650;
 		letter-spacing: 0.07em;
 		text-transform: uppercase;
 		color: var(--text-faint);
-		margin-bottom: 0.2rem;
+		margin-bottom: 0.25rem;
+	}
+	.dots {
+		display: flex;
+		gap: 0.45rem;
+	}
+	.dot {
+		width: 10px;
+		height: 10px;
+		padding: 0;
+		border: 1.5px solid var(--border-strong);
+		border-radius: 50%;
+		background: transparent;
+		cursor: pointer;
+	}
+	.dot.seen {
+		background: var(--border-strong);
+	}
+	.dot.on {
+		background: var(--c-blue);
+		border-color: var(--c-blue);
+		transform: scale(1.2);
+	}
+	.dot:disabled {
+		cursor: default;
 	}
 	.defcard {
-		padding: 0.65rem 0.85rem;
+		width: 100%;
+		padding: 0.6rem 1rem;
 		border: 1px dashed var(--border-strong);
 		border-radius: var(--radius);
 		background: var(--surface-2);
-		font-size: 0.92em;
+		font-size: 0.88em;
 	}
-	.defcard p {
-		margin: 0.2rem 0 0;
+	.defcard strong {
+		margin-right: 0.4rem;
+	}
+	.def {
 		color: var(--text-muted);
 	}
 	.sq-prompt {
 		display: flex;
-		gap: 0.75rem;
+		gap: 0.85rem;
 		align-items: center;
 		width: 100%;
-		padding: 0.7rem 0.85rem;
+		padding: 0.8rem 1rem;
 		border: 1.5px solid var(--c-blue);
 		border-radius: var(--radius);
 		background: color-mix(in srgb, var(--c-blue) 9%, var(--surface));
 		text-align: left;
 		cursor: pointer;
+		font-size: 0.95em;
 	}
 	.sq-prompt > span {
 		display: grid;
 	}
 	.ring {
 		flex: none;
-		width: 36px;
-		height: 36px;
+		width: 40px;
+		height: 40px;
 		transform: rotate(-90deg);
 	}
 	.ring circle {
@@ -203,8 +410,9 @@
 	}
 	.junction {
 		display: flex;
-		gap: 0.7rem;
-		padding: 0.8rem 0.9rem;
+		gap: 0.8rem;
+		width: 100%;
+		padding: 0.9rem 1rem;
 		border: 1px dashed var(--border-strong);
 		border-radius: var(--radius);
 		background: var(--surface);
@@ -219,23 +427,5 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.4rem;
-	}
-	.resume {
-		align-self: flex-start;
-	}
-	.keypoints {
-		padding: 0.6rem 0.8rem;
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		background: var(--surface);
-		font-size: 0.92em;
-	}
-	.keypoints summary {
-		cursor: pointer;
-		font-weight: 600;
-	}
-	.keypoints ul {
-		margin: 0.5rem 0 0;
-		padding-left: 1.1rem;
 	}
 </style>

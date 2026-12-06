@@ -37,7 +37,7 @@
 	$effect(() => {
 		if (view !== 'generate') return;
 		anim.count = 0;
-		const tw = gsap.to(anim, { count: tokens.length, duration: gdur(3), ease: 'none', snap: { count: 1 } });
+		const tw = gsap.to(anim, { count: tokens.length, duration: gdur(4.8), ease: 'none', snap: { count: 1 } });
 		return () => tw.kill();
 	});
 
@@ -50,11 +50,10 @@
 			.map((b) => ({ backend: b, t: timelineAt(ctx, b, 1024) }))
 			.filter((r) => r.t && r.t.prefillMs != null && r.t.decodeMs != null)
 	);
-	const maxMs = $derived(Math.max(1, ...rows.map((r) => r.t!.prefillMs! + DECODE_TOKENS * r.t!.decodeMs!)));
 	$effect(() => {
 		if (view !== 'timeline') return;
 		anim.play = 0;
-		const tw = gsap.to(anim, { play: 1, duration: gdur(2.2), ease: 'power1.inOut' });
+		const tw = gsap.to(anim, { play: 1, duration: gdur(3.4), ease: 'power1.inOut' });
 		return () => tw.kill();
 	});
 
@@ -108,30 +107,45 @@
 			{#each rows as r (r.backend)}
 				{@const t = r.t!}
 				{@const total = t.prefillMs! + DECODE_TOKENS * t.decodeMs!}
+				{@const pre = (t.prefillMs! / total) * 100}
+				{@const step = (t.decodeMs! / total) * 100}
 				<div class="row">
 					<div class="rl">{backendLabel(r.backend)}</div>
-					<div class="track">
-						<div class="pre" data-anchor="prefill" style="width:{(t.prefillMs! / maxMs) * 100}%"></div>
-						<div
-							class="dec"
-							data-anchor="decode"
-							style="left:{(t.prefillMs! / maxMs) * 100}%; width:{((DECODE_TOKENS * t.decodeMs!) / maxMs) *
-								100}%; --n:{DECODE_TOKENS}"
-						></div>
-						<div class="cover" style="left:{anim.play * (total / maxMs) * 100}%"></div>
-						{#if annotate}
+					<div class="lanes">
+						<!-- lane 1: time to first token (bracket over the prefill block) -->
+						<div class="lane top">
+							{#if annotate}
+								<div class="ann" data-anchor="ttft" transition:fade>
+									<span class="brk" style="width:{pre}%"></span>
+									<span class="lbl">Time to first token: <b>{fmtMs(t.prefillMs)}</b></span>
+								</div>
+							{/if}
+						</div>
+						<!-- lane 2: the timeline itself -->
+						<div class="track">
+							<div class="pre" data-anchor="prefill" style="width:{pre}%"></div>
 							<div
-								class="ann ttft"
-								data-anchor="ttft"
-								style="width:{(t.prefillMs! / maxMs) * 100}%"
-								transition:fade
-							>
-								<span>TTFT {fmtMs(t.prefillMs)}</span>
-							</div>
-							<div class="ann itl" style="left:{(t.prefillMs! / maxMs) * 100}%" transition:fade>
-								<span>{fmtMs(t.decodeMs)} / token</span>
-							</div>
-						{/if}
+								class="dec"
+								data-anchor="decode"
+								style="left:{pre}%; width:{100 - pre}%; --n:{DECODE_TOKENS}"
+							></div>
+							<div class="cover" style="left:{anim.play * 100}%"></div>
+						</div>
+						<!-- lane 3: time per token (bracket under the first decode step) -->
+						<div class="lane bottom">
+							{#if annotate}
+								<div
+									class="ann per"
+									data-anchor="itl"
+									class:late={pre > 55}
+									style="padding-left:{pre}%"
+									transition:fade
+								>
+									<span class="brk" style="width:{(step / (100 - pre)) * 100}%"></span>
+									<span class="lbl">then <b>{fmtMs(t.decodeMs)}</b> per token</span>
+								</div>
+							{/if}
+						</div>
 					</div>
 					<div class="rt">{fmtMs(total)}</div>
 				</div>
@@ -139,8 +153,9 @@
 				<p class="empty">No timing data available yet.</p>
 			{/each}
 			<div class="legend">
-				<span class="sw pre"></span>Prefill (whole prompt, in parallel) <span class="sw dec"></span>Decode
-				(one token per step)
+				<span><span class="sw pre"></span>Prefill (whole prompt, in parallel)</span>
+				<span><span class="sw dec"></span>Decode (one token per step)</span>
+				<span class="scale">Each bar is scaled to its own total time (right).</span>
 			</div>
 		</div>
 	{:else if view === 'memory'}
@@ -320,9 +335,23 @@
 	}
 	.row {
 		display: grid;
-		grid-template-columns: 6.5rem 1fr 4rem;
+		grid-template-columns: 6.5rem 1fr 4.5rem;
+		grid-template-areas: 'label lanes total';
 		align-items: center;
-		gap: 0.75rem;
+		column-gap: 0.75rem;
+	}
+	.rl {
+		grid-area: label;
+		white-space: nowrap;
+	}
+	.lanes {
+		grid-area: lanes;
+		display: grid;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+	.rt {
+		grid-area: total;
 	}
 	.rl,
 	.rt {
@@ -331,20 +360,36 @@
 	}
 	.rt {
 		text-align: right;
+		font-weight: 650;
+		color: var(--text);
 		font-variant-numeric: tabular-nums;
+	}
+	@media (max-width: 560px) {
+		.row {
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-areas:
+				'label total'
+				'lanes lanes';
+			row-gap: 0.2rem;
+		}
+	}
+	.lane {
+		/* reserved even when empty, so the bars do not move when the labels appear */
+		min-height: 1.75rem;
+		position: relative;
 	}
 	.track {
 		position: relative;
-		height: 44px;
+		height: 34px;
 		border-radius: 8px;
 		background: var(--surface-2);
-		overflow: visible;
+		overflow: hidden;
 	}
 	.pre,
 	.dec {
 		position: absolute;
-		top: 8px;
-		bottom: 8px;
+		top: 6px;
+		bottom: 6px;
 		border-radius: 5px;
 	}
 	.pre {
@@ -367,28 +412,49 @@
 		border-left: 2px solid var(--text);
 	}
 	.ann {
-		position: absolute;
-		top: -2px;
-		height: 0;
-		font-size: var(--fs-xs);
-		font-weight: 600;
-	}
-	.ann span {
-		position: absolute;
-		bottom: 2px;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		font-size: var(--fs-sm);
 		white-space: nowrap;
 	}
-	.ann.ttft {
-		left: 0;
-		border-top: 2px solid var(--text);
+	.lane.top .ann {
+		flex-direction: column-reverse;
+		justify-content: flex-start;
 	}
-	.ann.itl span {
-		left: 4px;
+	/* the focus ring hugs the label lane instead of reaching into the bar */
+	.lanes .ann:global(.is-focus) {
+		outline-offset: 2px;
+		border-radius: 4px;
+	}
+	.ann .brk {
+		/* a bracket: a line with short end ticks, pointing at the bar */
+		flex: none;
+		min-width: 6px;
+		height: 7px;
+		border: 2px solid var(--text);
+	}
+	.lane.top .brk {
+		border-bottom: none;
+	}
+	.lane.bottom .brk {
+		border-top: none;
+	}
+	.ann .lbl {
+		line-height: 1.3;
+		color: var(--text);
+	}
+	.ann b {
+		font-weight: 700;
+	}
+	/* little room right of a late decode start: the label ends at the bar's end instead */
+	.ann.late .lbl {
+		align-self: flex-end;
 	}
 	.legend {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.4rem 1rem;
+		gap: 0.4rem 1.25rem;
 		align-items: center;
 		font-size: var(--fs-xs);
 		color: var(--text-muted);
@@ -407,6 +473,9 @@
 	.sw.dec {
 		position: static;
 		background: var(--c-blue);
+	}
+	.legend .scale {
+		color: var(--text-faint);
 	}
 	.fine,
 	.empty {

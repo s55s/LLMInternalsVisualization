@@ -123,10 +123,7 @@
 
 <style>
 	.shell {
-		display: grid;
-		grid-template-columns: var(--rail-w) minmax(0, 1fr);
-		max-width: 1680px;
-		margin: 0 auto;
+		display: block;
 	}
 	main {
 		min-width: 0;
@@ -151,10 +148,5 @@
 		font-size: var(--fs-xs);
 		text-align: center;
 		border-bottom: 1px solid var(--border);
-	}
-	@media (max-width: 1023px) {
-		.shell {
-			grid-template-columns: minmax(0, 1fr);
-		}
 	}
 </style>

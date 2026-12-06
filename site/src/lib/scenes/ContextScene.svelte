@@ -24,6 +24,7 @@
 	import { settings } from '$lib/stores/settings.svelte';
 	import { loadTokenizer, type LiveToken } from '$lib/tokenizer';
 	import AttentionMap from '$lib/viz/AttentionMap.svelte';
+	import AttentionWindow from '$lib/viz/AttentionWindow.svelte';
 	import TokenChips from '$lib/viz/TokenChips.svelte';
 	import { gdur } from '$lib/player/motion';
 	import { gsap } from 'gsap';
@@ -72,6 +73,23 @@
 		return () => tl.kill();
 	});
 
+	// ---------------------------------------------------------------- attention deep inside a longer text
+	const LA = I.long_attention ?? null;
+	const longHead = $derived(String(p.longHead ?? '5'));
+	const longRows = $derived(LA ? (LA.heads[longHead] ?? Object.values(LA.heads)[0]) : []);
+	const longClock = $state({ rows: 0 });
+	$effect(() => {
+		if (view !== 'attention-long' || !LA) return;
+		longClock.rows = 0;
+		const tw = gsap.to(longClock, {
+			rows: longRows.length,
+			duration: gdur(3.5),
+			delay: gdur(0.8),
+			ease: 'none'
+		});
+		return () => tw.kill();
+	});
+
 	// ---------------------------------------------------------------- split comparison
 	const splits = $derived.by(() => {
 		const chars = [...sentence].map((c) => ({ text: c }));
@@ -79,6 +97,13 @@
 		return { char: chars, word: words, subword: sTokens };
 	});
 	const split = $derived(String(p.split) as 'char' | 'word' | 'subword');
+	const vocabText = $derived(
+		{
+			char: '≈150K Unicode characters (or 256 bytes)',
+			word: 'open-ended: millions of words, and new ones keep appearing',
+			subword: `${fmtNum(main?.vocab)} pieces, fixed`
+		}[split]
+	);
 
 	// ---------------------------------------------------------------- try your own
 	const presetNames = Object.keys(I.presets);
@@ -280,7 +305,6 @@
 	]);
 	const runs = ctx.runs;
 	const ctxMax = main?.max_position_embeddings ?? 32768;
-	const isAside = $derived(!!player.beat?.aside);
 
 	function set(k: string, v: unknown) {
 		player.userInteracted({ [k]: v });
@@ -295,18 +319,18 @@
 	{#if view === 'tokens'}
 		<div class="pane" in:fade>
 			<p class="sentence">“{sentence}”</p>
-			<TokenChips tokens={sTokens} anchor="chips" highlight={[...rareIdx, ...digitIdx]} />
-			<div class="rare" data-anchor="rare">
-				<span class="mono">unbelievably</span> →
-				{#each rareIdx as i (i)}<span class="piece mono">{I.tokens[i].text}</span>{/each}
-				<span class="sep">·</span>
-				<span class="mono">1,234</span> →
-				{#each digitIdx as i (i)}<span class="piece mono">{I.tokens[i].text}</span>{/each}
-			</div>
+			<TokenChips tokens={sTokens} anchor="chips" highlight={p.showRare ? [...rareIdx, ...digitIdx] : []} />
+			{#if p.showRare}
+				<div class="rare" data-anchor="rare" in:fade>
+					<span class="mono">unbelievably</span> →
+					{#each rareIdx as i (i)}<span class="piece mono">{I.tokens[i].text}</span>{/each}
+					<span class="sep">·</span>
+					<span class="mono">1,234</span> →
+					{#each digitIdx as i (i)}<span class="piece mono">{I.tokens[i].text}</span>{/each}
+				</div>
+			{/if}
 			<p class="fine">
-				{sTokens.length} tokens for {[...sentence].length} characters · Qwen3 tokenizer, vocabulary of {fmtNum(
-					main?.vocab
-				)}
+				{sTokens.length} tokens for {[...sentence].length} characters · vocabulary of {fmtNum(main?.vocab)}
 				<Provenance
 					kind="computed"
 					compact
@@ -342,29 +366,15 @@
 					/>
 				{/key}
 			</div>
-			<table class="cmp">
-				<thead><tr><th></th><th>Sequence length</th><th>Vocabulary needed</th></tr></thead>
-				<tbody>
-					<tr class:on={split === 'char'}>
-						<th>Characters</th><td>{splits.char.length}</td><td>≈150 K Unicode characters (or 256 bytes)</td>
-					</tr>
-					<tr class:on={split === 'word'}>
-						<th>Words</th><td>{splits.word.length}</td><td>
-							open-ended: millions, and new words keep appearing
-						</td>
-					</tr>
-					<tr class:on={split === 'subword'}>
-						<th>Sub-words</th><td>{splits.subword.length}</td><td>{fmtNum(main?.vocab)} (fixed)</td>
-					</tr>
-				</tbody>
-			</table>
-			<p class="fine">
+			<div class="bigstat" data-anchor="split-stat">
+				<span><strong>{splits[split].length}</strong> pieces for this sentence</span>
+				<span class="vocab">Vocabulary needed: {vocabText}</span>
 				<Provenance
 					kind="computed"
 					compact
 					method="Counts from splitting the sample sentence; sub-words use the Qwen3 tokenizer; vocabulary from the model config."
 				/>
-			</p>
+			</div>
 		</div>
 	{:else if view === 'try'}
 		<div class="pane" in:fade>
@@ -466,123 +476,150 @@
 				rows={attn.rows}
 			/>
 		</div>
-	{:else if view === 'costs'}
-		<div class="pane charts" in:fade>
-			<div class="row-between">
-				<div class="seg" role="group" aria-label="Weights precision">
-					{#each variants as v (v)}<button
-							type="button"
-							aria-pressed={variant === v}
-							onclick={() => set('variant', v)}
-						>
-							{v.toUpperCase()}
-						</button>{/each}
+	{:else if view === 'attention-long'}
+		<div class="pane" in:fade>
+			{#if LA}
+				<div class="row-between">
+					<div class="seg" role="group" aria-label="Attention head">
+						{#each Object.keys(LA.heads) as h (h)}<button
+								type="button"
+								aria-pressed={longHead === h}
+								onclick={() => set('longHead', h)}
+							>
+								Head {h}
+							</button>{/each}
+					</div>
+					<Provenance
+						kind="measured"
+						method="Softmax attention weights of layer {I.layer} for a window of tokens in the middle of a longer paragraph (Qwen3-1.7B, Transformers, FP32, CPU)."
+						runs={(internalsData as unknown as InternalsFile).runs}
+					/>
 				</div>
+				<AttentionWindow
+					anchor="attn-long"
+					tokens={LA.tokens}
+					rows={longRows}
+					window={LA.window}
+					visible={Math.ceil(longClock.rows)}
+				/>
+			{/if}
+		</div>
+	{:else if view === 'costs'}
+		{@const chart = String(p.chart ?? 'prefill')}
+		<div class="pane" in:fade>
+			<div class="row-between">
+				{#if chart !== 'kv' && chart !== 'hybrid'}
+					<div class="seg" role="group" aria-label="Weights precision">
+						{#each variants as v (v)}<button
+								type="button"
+								aria-pressed={variant === v}
+								onclick={() => set('variant', v)}
+							>
+								{v.toUpperCase()}
+							</button>{/each}
+					</div>
+				{/if}
 				{@render hwNote()}
 			</div>
-			<div class="grid2">
-				<div data-anchor="chart-prefill">
-					<ChartFrame
-						title="Prefill time (time to first token)"
-						series={prefillSeries}
-						xLabel="Prompt tokens"
-						yLabel="ms"
-						xFormat={fmtTokens}
-						yFormat={(v) => fmtMs(v)}
-					>
-						{#snippet badges()}<Provenance
-								kind="measured"
-								method="llama-bench prompt processing of N tokens; median of repetitions; band = interquartile range."
-								{runs}
-							/>{/snippet}
-						<LineChart
-							series={prefillSeries}
-							xLabel="Prompt tokens"
-							yLabel="ms"
-							xLog
-							xFormat={fmtTokens}
-							yFormat={(v) => fmtMs(v)}
-							height={220}
-							ariaLabel="Prefill time versus prompt length"
-						/>
-					</ChartFrame>
-				</div>
-				<div>
-					<ChartFrame
-						title="Decode time per token"
-						series={decodeSeries}
-						xLabel="Tokens already in context"
-						yLabel="ms / token"
-						xFormat={fmtTokens}
-						yFormat={(v) => fmtMs(v)}
-					>
-						{#snippet badges()}<Provenance
-								kind="measured"
-								method="llama-bench generating 128 tokens at depth N."
-								{runs}
-							/><Provenance
-								kind="inferred"
-								method="Least-squares line through the measured points, extended to 2× and 4× the largest measured context."
-								assumptions="Per-token decode cost stays linear in context length (KV reads dominate); ignores cache effects and models that cannot run that long."
-							/>{/snippet}
-						<LineChart
-							series={decodeSeries}
-							xLabel="Tokens already in context"
-							yLabel="ms / token"
-							xLog
-							xFormat={fmtTokens}
-							yFormat={(v) => fmtMs(v)}
-							height={220}
-							ariaLabel="Decode time per token versus context length"
-						/>
-					</ChartFrame>
-				</div>
-			</div>
-			<div data-anchor="chart-kv">
-				<ChartFrame
-					title="KV-cache memory (16-bit)"
-					series={kvSeries}
-					xLabel="Tokens in context"
-					yLabel="bytes"
-					xFormat={fmtTokens}
-					yFormat={(v) => fmtBytes(v, 0)}
-				>
-					{#snippet badges()}<Provenance
-							kind="measured"
-							method="KV buffer size reported by llama.cpp for a context of N tokens (it allocates in blocks of 256 cells)."
-							{runs}
-						/><Provenance
-							kind="computed"
-							method="2 × layers × KV heads × head dimension × 2 bytes × tokens, from each model's published config. Qwen3-1.7B supports 32K natively; beyond that only with RoPE scaling."
-						/>{/snippet}
-					<LineChart
-						series={kvSeries}
-						xLabel="Tokens in context"
-						yLabel="bytes"
-						xLog
-						yLog
-						yBase={2}
-						xFormat={fmtTokens}
-						yFormat={(v) => fmtBytes(v, 0)}
-						height={240}
-						ariaLabel="KV-cache memory versus context length"
-					/>
-				</ChartFrame>
-			</div>
-			{#if isAside || player.mode === 'explore'}
-				<details class="aside" data-anchor="aside" open={isAside && player.mode === 'explore'}>
-					<summary>Aside: how newer models avoid this (Qwen3.5 hybrid attention)</summary>
-					{#if player.mode === 'cinematic'}
-						<p class="fine">Open this aside in Explore mode to compare the measurements.</p>
+			{#key chart}
+				<div in:fade={{ duration: 300 }}>
+					{#if chart === 'prefill'}
+						<div data-anchor="chart-prefill">
+							<ChartFrame
+								title="Prefill time (time to first token)"
+								series={prefillSeries}
+								xLabel="Prompt tokens"
+								yLabel="ms"
+								xFormat={fmtTokens}
+								yFormat={(v) => fmtMs(v)}
+							>
+								{#snippet badges()}<Provenance
+										kind="measured"
+										method="llama-bench prompt processing of N tokens; median of repetitions; band = interquartile range."
+										{runs}
+									/>{/snippet}
+								<LineChart
+									series={prefillSeries}
+									xLabel="Prompt tokens"
+									yLabel="ms"
+									xLog
+									xFormat={fmtTokens}
+									yFormat={(v) => fmtMs(v)}
+									height={340}
+									ariaLabel="Prefill time versus prompt length"
+								/>
+							</ChartFrame>
+						</div>
+					{:else if chart === 'decode'}
+						<div data-anchor="chart-decode">
+							<ChartFrame
+								title="Decode time per token"
+								series={decodeSeries}
+								xLabel="Tokens already in context"
+								yLabel="ms / token"
+								xFormat={fmtTokens}
+								yFormat={(v) => fmtMs(v)}
+							>
+								{#snippet badges()}<Provenance
+										kind="measured"
+										method="llama-bench generating 128 tokens at depth N."
+										{runs}
+									/><Provenance
+										kind="inferred"
+										method="Least-squares line through the measured points, extended to 2× and 4× the largest measured context."
+										assumptions="Per-token decode cost stays linear in context length (KV reads dominate); ignores cache effects and models that cannot run that long."
+									/>{/snippet}
+								<LineChart
+									series={decodeSeries}
+									xLabel="Tokens already in context"
+									yLabel="ms / token"
+									xLog
+									xFormat={fmtTokens}
+									yFormat={(v) => fmtMs(v)}
+									height={340}
+									ariaLabel="Decode time per token versus context length"
+								/>
+							</ChartFrame>
+						</div>
+					{:else if chart === 'kv'}
+						<div data-anchor="chart-kv">
+							<ChartFrame
+								title="KV-cache memory (16-bit)"
+								series={kvSeries}
+								xLabel="Tokens in context"
+								yLabel="bytes"
+								xFormat={fmtTokens}
+								yFormat={(v) => fmtBytes(v, 0)}
+							>
+								{#snippet badges()}<Provenance
+										kind="measured"
+										method="KV buffer size reported by llama.cpp for a context of N tokens (it allocates in blocks of 256 cells)."
+										{runs}
+									/><Provenance
+										kind="computed"
+										method="2 × layers × KV heads × head dimension × 2 bytes × tokens, from each model's published config. Qwen3-1.7B supports 32K natively; beyond that only with RoPE scaling."
+									/>{/snippet}
+								<LineChart
+									series={kvSeries}
+									xLabel="Tokens in context"
+									yLabel="bytes"
+									xLog
+									yLog
+									yBase={2}
+									xFormat={fmtTokens}
+									yFormat={(v) => fmtBytes(v, 0)}
+									height={360}
+									ariaLabel="KV-cache memory versus context length"
+								/>
+							</ChartFrame>
+						</div>
 					{:else}
-						<p>
-							Qwen3.5-2B keeps a KV-cache in only {hybrid?.full_attention_layers ?? 6} of its {hybrid?.layers ??
-								24} layers. The other layers use
-							<em>Gated DeltaNet</em> linear attention with a fixed-size recurrent state that does not grow with
-							context. The trade-off: those layers compress the past into a fixed state instead of keeping every
-							token, so exact long-range recall rests on the few full-attention layers.
-						</p>
-						<div class="grid2">
+						<div class="aside" data-anchor="aside">
+							<p>
+								<strong>Qwen3.5-2B</strong> keeps a KV-cache in only {hybrid?.full_attention_layers ?? 6} of its
+								{hybrid?.layers ?? 24} layers. The others use <em>Gated DeltaNet</em> linear attention with a fixed-size
+								state that does not grow with the context.
+							</p>
 							<ChartFrame
 								title="Memory that grows with context"
 								series={hybridSeries}
@@ -605,38 +642,29 @@
 									yBase={2}
 									xFormat={fmtTokens}
 									yFormat={(v) => fmtBytes(v, 0)}
-									height={200}
+									height={300}
 									ariaLabel="KV and recurrent state memory of Qwen3 vs Qwen3.5"
 								/>
 							</ChartFrame>
-							<ChartFrame
-								title="Decode time per token"
-								series={hybridDecode}
-								xLabel="Tokens in context"
-								yLabel="ms / token"
-								xFormat={fmtTokens}
-								yFormat={(v) => fmtMs(v)}
-							>
-								{#snippet badges()}<Provenance
-										kind="measured"
-										method="llama-bench, 16-bit weights for both models."
-										{runs}
-									/>{/snippet}
-								<LineChart
-									series={hybridDecode}
-									xLabel="Tokens in context"
-									yLabel="ms / token"
-									xLog
-									xFormat={fmtTokens}
-									yFormat={(v) => fmtMs(v)}
-									height={200}
-									ariaLabel="Decode time Qwen3 vs Qwen3.5"
-								/>
-							</ChartFrame>
+							{#if player.mode === 'explore'}
+								<details>
+									<summary>Decode speed of both models</summary>
+									<LineChart
+										series={hybridDecode}
+										xLabel="Tokens in context"
+										yLabel="ms / token"
+										xLog
+										xFormat={fmtTokens}
+										yFormat={(v) => fmtMs(v)}
+										height={280}
+										ariaLabel="Decode time Qwen3 vs Qwen3.5"
+									/>
+								</details>
+							{/if}
 						</div>
 					{/if}
-				</details>
-			{/if}
+				</div>
+			{/key}
 		</div>
 	{:else if view === 'tradeoff'}
 		<div class="pane" in:fade>
@@ -705,7 +733,7 @@
 	}
 	.sentence {
 		margin: 0;
-		font-size: var(--fs-lg);
+		font-size: var(--fs-xl);
 		font-style: italic;
 		color: var(--text-muted);
 	}
@@ -743,32 +771,25 @@
 	.fine.err {
 		color: var(--c-vermillion);
 	}
-	.cmp {
-		border-collapse: collapse;
-		font-size: var(--fs-sm);
-		width: 100%;
-		max-width: 640px;
+	.bigstat {
+		display: grid;
+		gap: 0.35rem;
+		padding: 0.9rem 1.1rem;
+		border-radius: var(--radius);
+		background: var(--surface-2);
+		font-size: var(--fs-lg);
 	}
-	.cmp th,
-	.cmp td {
-		padding: 0.35rem 0.6rem;
-		border-bottom: 1px solid var(--border);
-		text-align: left;
-	}
-	.cmp thead th {
-		font-size: var(--fs-xs);
-		color: var(--text-faint);
-		font-weight: 600;
-	}
-	.cmp tr.on {
-		background: color-mix(in srgb, var(--c-blue) 9%, transparent);
-	}
-	.cmp td:nth-child(2) {
+	.bigstat strong {
+		font-size: 2rem;
 		font-variant-numeric: tabular-nums;
-		font-weight: 600;
+		margin-right: 0.3rem;
+	}
+	.bigstat .vocab {
+		font-size: var(--fs-md);
+		color: var(--text-muted);
 	}
 	.split-row {
-		min-height: 5.5rem;
+		min-height: 8rem;
 	}
 	.ghost {
 		box-shadow: 0 0 0 3px var(--glow);
@@ -866,11 +887,6 @@
 	.hw-note {
 		font-size: var(--fs-xs);
 		color: var(--text-faint);
-	}
-	.grid2 {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 0.75rem;
 	}
 	.aside {
 		padding: 0.6rem 0.85rem;

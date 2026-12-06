@@ -60,13 +60,16 @@
 		anim.phase = 0;
 		const tl = gsap.timeline();
 		for (let i = 1; i <= k + 3; i++)
-			tl.set(anim, { phase: i }, gdur(i <= k ? 0.35 * i : 0.35 * k + 0.7 * (i - k)));
+			tl.set(anim, { phase: i }, gdur(i <= k ? 0.7 * i : 0.7 * k + 1.4 * (i - k)));
 		return () => tl.kill();
 	});
 
 	// ------------------------------------------------------------ drivers
 	const category = $derived(String(p.category));
-	const target = $derived(String(p.target));
+	const targetsAll = $derived([...new Set(rows.map((r) => r.target))]);
+	const target = $derived(
+		targetsAll.includes(String(p.target)) ? String(p.target) : (targetsAll[0] ?? 'qwen3-1.7b')
+	);
 	const modesAll = $derived([...new Set(rows.map((r) => r.mode))]);
 	const mode = $derived(modesAll.includes(String(p.mode)) ? String(p.mode) : (modesAll[0] ?? 'greedy'));
 	const variant = $derived(
@@ -277,8 +280,8 @@
 					</div>
 				{/if}
 			</div>
-			<div class="grid2">
-				<div data-anchor="chart-speed">
+			{#if String(p.chart ?? 'speed') === 'speed'}
+				<div data-anchor="chart-speed" in:fade>
 					<ChartFrame
 						title="Speedup vs. no draft"
 						series={speedSeries}
@@ -298,37 +301,40 @@
 							xLog
 							xTicks={[1, 2, 4, 8, 16]}
 							yFormat={(v) => `${v.toFixed(1)}×`}
-							height={220}
+							height={320}
 							ariaLabel="Speedup versus draft length"
 						/>
 					</ChartFrame>
 				</div>
-				<ChartFrame
-					title="Acceptance rate"
-					series={accSeries}
-					xLabel="Draft tokens k"
-					yLabel="%"
-					yFormat={(v) => fmtPct(v)}
-				>
-					{#snippet badges()}<Provenance
-							kind="measured"
-							method="Accepted / drafted tokens reported by llama-server."
-							{runs}
-						/>{/snippet}
-					<LineChart
+			{:else}
+				<div data-anchor="chart-accept" in:fade>
+					<ChartFrame
+						title="Acceptance rate"
 						series={accSeries}
 						xLabel="Draft tokens k"
-						yLabel="accepted"
-						xLog
-						xTicks={[1, 2, 4, 8, 16]}
-						yMin={0}
-						yMax={1}
+						yLabel="%"
 						yFormat={(v) => fmtPct(v)}
-						height={220}
-						ariaLabel="Acceptance rate versus draft length"
-					/>
-				</ChartFrame>
-			</div>
+					>
+						{#snippet badges()}<Provenance
+								kind="measured"
+								method="Accepted / drafted tokens reported by llama-server."
+								{runs}
+							/>{/snippet}
+						<LineChart
+							series={accSeries}
+							xLabel="Draft tokens k"
+							yLabel="accepted"
+							xLog
+							xTicks={[1, 2, 4, 8, 16]}
+							yMin={0}
+							yMax={1}
+							yFormat={(v) => fmtPct(v)}
+							height={320}
+							ariaLabel="Acceptance rate versus draft length"
+						/>
+					</ChartFrame>
+				</div>
+			{/if}
 			<p class="fine">
 				Baseline for {category} text: {fmtNum(baseline(category), 0)} tokens/s ({be ? backendLabel(be) : ''}, {variant.toUpperCase()}).
 			</p>
@@ -540,10 +546,5 @@
 	.ghost {
 		box-shadow: 0 0 0 3px var(--glow);
 		border-radius: var(--radius-sm);
-	}
-	.grid2 {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 0.75rem;
 	}
 </style>

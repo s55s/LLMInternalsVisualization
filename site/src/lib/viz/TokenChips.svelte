@@ -60,14 +60,14 @@
 	.chips {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 6px;
+		gap: 8px;
 		align-items: flex-start;
 	}
 	.chip {
 		display: inline-grid;
 		justify-items: center;
 		gap: 1px;
-		padding: 0.25rem 0.5rem 0.2rem;
+		padding: 0.35rem 0.65rem 0.25rem;
 		border: 1px solid var(--border-strong);
 		border-radius: 8px;
 		background: var(--surface-2);
@@ -90,10 +90,10 @@
 	}
 	.txt {
 		white-space: pre;
-		font-size: 0.95rem;
+		font-size: 1.15rem;
 	}
 	.sm .txt {
-		font-size: 0.8rem;
+		font-size: 0.95rem;
 	}
 	.sm .chip {
 		padding: 0.15rem 0.35rem;
@@ -103,7 +103,7 @@
 		margin-right: 1px;
 	}
 	.id {
-		font-size: 0.66rem;
+		font-size: 0.78rem;
 		color: var(--text-faint);
 		font-family: var(--font-mono);
 		font-variant-numeric: tabular-nums;

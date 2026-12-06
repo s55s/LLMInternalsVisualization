@@ -36,13 +36,20 @@ for (const route of ROUTES) {
 	});
 }
 
-test('every beat of every section can be reached directly', async ({ page }) => {
+test('every beat of every section can be reached directly', async ({ page }, info) => {
+	test.setTimeout(240_000);
 	const errors = collectErrors(page);
 	for (const route of ROUTES.slice(1, -1)) {
 		await page.goto(route);
 		await hydrated(page);
 		const count = Number((await page.locator('.where .count').textContent())?.split('/')[1]);
-		for (let i = 1; i < count; i++) await page.getByRole('button', { name: 'Next beat' }).click();
+		for (let i = 1; i < count; i++) {
+			await page.getByRole('button', { name: 'Next beat' }).click();
+			if (info.project.name === 'mobile') {
+				const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+				expect(overflow, `${route} step ${i + 1}`).toBeLessThanOrEqual(1);
+			}
+		}
 		await expect(page.locator('.where .count')).toHaveText(`${count}/${count}`);
 	}
 	expect(errors).toEqual([]);

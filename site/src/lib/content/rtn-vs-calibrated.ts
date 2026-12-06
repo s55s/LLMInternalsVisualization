@@ -6,6 +6,17 @@ export const rtnVsCalibrated: SectionScript = {
 	params: { view: 'errors', show: 'rtn', weighted: false },
 	beats: [
 		{
+			id: 'start',
+			title: 'RTN vs. calibrated quantization',
+			card: {
+				kicker: 'Side-quest',
+				title: 'RTN vs. calibrated quantization',
+				text: 'Two ways to choose how to round, and why taking the data into account helps.'
+			},
+			anim: 1.0,
+			minHold: 4500
+		},
+		{
 			id: 'rtn',
 			title: 'Round-to-nearest treats every weight equally',
 			state: { view: 'errors', show: 'rtn', weighted: false },
@@ -14,7 +25,7 @@ export const rtnVsCalibrated: SectionScript = {
 				{
 					id: 'r1',
 					anchor: 'err-rtn',
-					text: '[[rtn|Round-to-nearest]] picks the scale from the block’s largest weight and rounds each weight independently. Here are the resulting errors for one real INT4 block.',
+					text: '[[rtn|Round-to-nearest]] rounds every weight on its own. Here are the rounding errors for one real INT4 block.',
 					provenance: 'computed'
 				}
 			]
@@ -28,8 +39,13 @@ export const rtnVsCalibrated: SectionScript = {
 				{
 					id: 'c1',
 					anchor: 'importance',
-					text: '[[calibration|Calibration]] runs ~100K tokens of text through the model and records how strongly each input channel is activated: the [[imatrix|importance matrix]]. An error on a heavily used channel hurts much more.',
+					text: '[[calibration|Calibration]] runs sample text through the model and records which inputs are used most: the [[imatrix|importance matrix]].',
 					provenance: 'computed'
+				},
+				{
+					id: 'c2',
+					anchor: 'importance',
+					text: 'An error on a heavily used input hurts much more than one on a rarely used input.'
 				}
 			]
 		},
@@ -43,7 +59,7 @@ export const rtnVsCalibrated: SectionScript = {
 				{
 					id: 'w1',
 					anchor: 'err-cal',
-					text: 'The calibrated quantizer searches for the scale that minimizes the **importance-weighted** error. It may accept larger errors on unimportant weights to protect the important ones.',
+					text: 'The calibrated quantizer picks the scale that keeps errors small **where it matters**, even if unimportant weights get worse.',
 					provenance: 'computed'
 				},
 				{
@@ -65,7 +81,7 @@ export const rtnVsCalibrated: SectionScript = {
 					id: 'm1',
 					anchor: 'result',
 					kind: 'key',
-					text: 'Calibration improves quality at no cost in memory or speed. Popular methods such as GPTQ and AWQ build on the same idea with more elaborate error correction.',
+					text: 'Calibration improves quality at no cost in memory or speed. GPTQ and AWQ build on the same idea.',
 					provenance: 'measured'
 				}
 			]
