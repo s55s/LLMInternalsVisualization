@@ -78,7 +78,110 @@
 	const ysR = ref.map((r) => r.xy[1]);
 	const [x0, x1, y0, y1] = [Math.min(...xsR), Math.max(...xsR), Math.min(...ysR), Math.max(...ysR)];
 	const mapX = (v: number) => 60 + ((v - x0) / (x1 - x0 || 1)) * 680;
-	const mapY = (v: number) => 30 + ((v - y0) / (y1 - y0 || 1)) * 330;
+	// narrow screens get a taller frame, so the labels have room (the SVG scales to the column width)
+	let mapW = $state(820);
+	const mapH = $derived(mapW < 560 ? 640 : 400);
+	const mapY = (v: number) => 30 + ((v - y0) / (y1 - y0 || 1)) * (mapH - 70);
+	/*
+	 * Words of one group land almost on the same spot (that is the point of the map), so their labels would print
+	 * on top of each other and over the group's other dots. A label that collides with a dot or an earlier label
+	 * moves to the nearest free line below or above, inside the frame; near the right edge it goes to the left of
+	 * its dot. Each group has its own dot colour and a soft background around its dots and labels, which ties
+	 * moved labels to their group without leader lines. On narrow screens the SVG scales down, so labels and dots
+	 * keep a minimum size on screen (in viewBox units they grow).
+	 */
+	const GROUP_COLORS = [
+		'var(--c-blue)',
+		'var(--c-vermillion)',
+		'var(--c-green)',
+		'var(--c-purple)',
+		'var(--c-orange)'
+	];
+	const groupNames = [...new Set(ref.map((r) => r.group ?? ''))];
+	const groupColor = (g: string | undefined) =>
+		GROUP_COLORS[groupNames.indexOf(g ?? '') % GROUP_COLORS.length];
+	const mapK = $derived(820 / Math.max(1, mapW)); // viewBox units per screen pixel
+	const mapFont = $derived(Math.max(15, 11.5 * mapK));
+	const mapDot = $derived(Math.max(6, 4 * mapK));
+	/** Convex hull of a point set (monotone chain), counter-clockwise. */
+	function convexHull(pts: [number, number][]): [number, number][] {
+		const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+		const cross = (o: number[], a: number[], b: number[]) =>
+			(a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+		const half = (list: [number, number][]) => {
+			const h: [number, number][] = [];
+			for (const q of list) {
+				while (h.length >= 2 && cross(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop();
+				h.push(q);
+			}
+			return h.slice(0, -1);
+		};
+		return [...half(p), ...half([...p].reverse())];
+	}
+	const mapLayout = $derived.by(() => {
+		const lineH = mapFont * 1.25;
+		const charW = mapFont * 0.58;
+		const gap = mapDot + 4;
+		const pad = mapFont * 0.55;
+		const apart = 2 * pad + 4; // distance kept from other groups, so their backgrounds do not overlap
+		type Box = { x0: number; x1: number; y0: number; y1: number; g: string };
+		const boxes: Box[] = ref.map((r) => {
+			const [px, py] = [mapX(r.xy[0]), mapY(r.xy[1])];
+			return { x0: px - mapDot, x1: px + mapDot, y0: py - mapDot, y1: py + mapDot, g: r.group ?? '' };
+		});
+		const hits = (b: Box) =>
+			boxes.some((o) => {
+				const m = o.g === b.g ? 2 : apart;
+				return b.x0 < o.x1 + m && b.x1 > o.x0 - m && b.y0 < o.y1 + m && b.y1 > o.y0 - m;
+			});
+		const labels: Record<number, { dy: number; left: boolean }> = {};
+		for (const r of [...ref].sort((a, b) => a.xy[1] - b.xy[1] || a.xy[0] - b.xy[0])) {
+			const g = r.group ?? '';
+			const px = mapX(r.xy[0]);
+			const py = mapY(r.xy[1]);
+			const w = r.word.length * charW;
+			const box = (left: boolean, ly: number): Box => {
+				const x0 = left ? px - gap - w : px + gap;
+				return { x0, x1: x0 + w, y0: ly - mapFont * 0.75, y1: ly + mapFont * 0.45, g };
+			};
+			const inside = (b: Box) => b.x0 >= 2 && b.x1 <= 818 && b.y0 >= 2 && b.y1 <= mapH - 2;
+			// nearest free spot: same line first, then one, two, … lines below or above; right side before left
+			let pick: { left: boolean; ly: number } | null = null;
+			for (let k = 0; k < 9 && !pick; k++) {
+				const ly = py + Math.ceil(k / 2) * lineH * (k % 2 ? 1 : -1);
+				for (const left of [false, true]) {
+					const b = box(left, ly);
+					if (inside(b) && !hits(b)) {
+						pick = { left, ly };
+						break;
+					}
+				}
+			}
+			pick ??= { left: px + gap + w > 816, ly: py };
+			boxes.push(box(pick.left, pick.ly));
+			labels[r.id] = { dy: pick.ly - py, left: pick.left };
+		}
+		// background: the group's dots and labels wrapped in a rounded convex outline (drawn with a wide round stroke)
+		const halos = groupNames.map((group) => {
+			const corners = boxes
+				.filter((b) => b.g === group)
+				.flatMap((b): [number, number][] => [
+					[b.x0, b.y0],
+					[b.x1, b.y0],
+					[b.x1, b.y1],
+					[b.x0, b.y1]
+				]);
+			const d =
+				'M' +
+				convexHull(corners)
+					.map(([x, y]) => `${x},${y}`)
+					.join('L') +
+				'Z';
+			const last = Math.max(...ref.map((r, i) => ((r.group ?? '') === group ? i : 0)));
+			return { group, d, delay: last * 60 + 250 };
+		});
+		return { labels, halos };
+	});
 
 	// ------------------------------------------------------------ projection (schematic, real input values)
 	const xTok = Math.min(7, toks.length - 1);
@@ -199,7 +302,7 @@
 			/>
 		</div>
 	{:else if view === 'map'}
-		<div class="pane" in:fade data-anchor="emb-map">
+		<div class="pane" in:fade data-anchor="emb-map" bind:clientWidth={mapW}>
 			<div class="cap">
 				<span>{I.embedding_map.reference.length} word embeddings, squashed to 2D</span>
 				<Provenance
@@ -211,16 +314,36 @@
 				/>
 			</div>
 			<svg
-				viewBox="0 0 820 400"
+				viewBox="0 0 820 {mapH}"
 				width="100%"
 				class="map"
 				role="img"
 				aria-label="2D projection of word embeddings"
 			>
+				{#each mapLayout.halos as h (h.group)}
+					<path
+						class="halo"
+						d={h.d}
+						stroke-width={mapFont * 1.1}
+						style="--gc:{groupColor(h.group)}; --d:{h.delay}ms"
+					/>
+				{/each}
 				{#each ref as r, i (r.id)}
-					<g transform="translate({mapX(r.xy[0])} {mapY(r.xy[1])})" style="--d:{i * 60}ms">
-						<circle r="6" />
-						<text x="10" y="5">{r.word}</text>
+					{@const at = mapLayout.labels[r.id] ?? { dy: 0, left: false }}
+					{@const gap = mapDot + 4}
+					<g
+						transform="translate({mapX(r.xy[0])} {mapY(r.xy[1])})"
+						style="--d:{i * 60}ms; --gc:{groupColor(r.group)}"
+					>
+						<circle r={mapDot} />
+						<text
+							x={at.left ? -gap : gap}
+							y={at.dy + mapFont / 3}
+							text-anchor={at.left ? 'end' : 'start'}
+							style:font-size="{mapFont}px"
+						>
+							{r.word}
+						</text>
 					</g>
 				{/each}
 			</svg>
@@ -556,11 +679,26 @@
 		border-radius: var(--radius-sm);
 	}
 	.map circle {
-		fill: var(--c-blue);
+		fill: var(--gc, var(--c-blue));
 	}
 	.map text {
 		font-size: 15px;
 		fill: var(--text);
+	}
+	/* soft background per word group: ties a group's dots and labels together (fill and wide round stroke in one
+	   solid colour, made translucent as a whole so they blend into one shape) */
+	.map .halo {
+		fill: var(--gc);
+		stroke: var(--gc);
+		stroke-linejoin: round;
+		opacity: 0.13;
+		animation: halo-in 500ms var(--ease) both;
+		animation-delay: var(--d);
+	}
+	@keyframes halo-in {
+		from {
+			opacity: 0;
+		}
 	}
 	.map g {
 		animation: rise 450ms var(--ease) both;

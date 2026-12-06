@@ -15,10 +15,15 @@ from ..stats import record
 
 NAME = "internals"
 
-# Reference words for the 2D embedding map (only single-token entries are kept).
-MAP_WORDS = [" cat", " dog", " horse", " bird", " Paris", " London", " Berlin", " Tokyo", " one", " two", " three",
-             " four", " red", " blue", " green", " yellow", " run", " walk", " jump", " swim", " king", " queen",
-             " man", " woman", " computer", " data", " model", " fast", " slow", " quick", " happy", " sad"]
+# Reference words for the 2D embedding map, by group (only single-token entries are kept): few enough to read, and
+# groups that land in clearly separate regions of the 2D projection.
+MAP_GROUPS = {
+    "animals": ["cat", "dog", "horse"],
+    "cities": ["Paris", "London", "Tokyo"],
+    "numbers": ["one", "two", "three"],
+    "colours": ["red", "blue", "green"],
+    "royalty": ["king", "queen", "prince", "princess"],
+}
 
 
 def arch_numbers(model_id: str) -> dict[str, Any]:
@@ -91,18 +96,21 @@ def run(run: Run, cfg: dict[str, Any], backend: str = "cpu") -> None:
     tok_emb = emb[ids[0].numpy()]
 
     # 2D map: PCA fitted on the reference words themselves (a small, readable set), plus explained variance.
-    ref_ids, ref_words = [], []
-    for w in MAP_WORDS:
-        wid = tok(w, add_special_tokens=False).input_ids
-        if len(wid) == 1:
-            ref_ids.append(wid[0])
-            ref_words.append(w.strip())
+    ref_ids, ref_words, ref_groups = [], [], []
+    for group, words in MAP_GROUPS.items():
+        for w in words:
+            wid = tok(" " + w, add_special_tokens=False).input_ids
+            if len(wid) == 1:
+                ref_ids.append(wid[0])
+                ref_words.append(w)
+                ref_groups.append(group)
     B = emb[ref_ids]
     mean = B.mean(axis=0)
     _, sv, vt = np.linalg.svd(B - mean, full_matrices=False)
     explained = (sv ** 2)[:2] / (sv ** 2).sum()
     proj = lambda X: (X - mean) @ vt[:2].T  # noqa: E731
-    map_points = [{"word": w, "id": i, "xy": _r(proj(emb[i][None])[0])} for w, i in zip(ref_words, ref_ids, strict=True)]
+    map_points = [{"word": w, "group": g, "id": i, "xy": _r(proj(emb[i][None])[0])}
+                  for w, g, i in zip(ref_words, ref_groups, ref_ids, strict=True)]
     basis_ids = ref_ids
     sent_xy = proj(tok_emb)
 

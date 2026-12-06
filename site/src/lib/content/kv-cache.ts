@@ -56,7 +56,7 @@ export const kvCache: SectionScript = {
 				{
 					id: 'e2',
 					anchor: 'emb-map',
-					text: 'Squashed to 2D, related words land close together: cities, colours, numbers, animals.',
+					text: 'Squashed to 2D, related words land close together: animals, cities, numbers, colours, royalty.',
 					provenance: 'computed'
 				}
 			]

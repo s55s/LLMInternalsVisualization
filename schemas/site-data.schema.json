@@ -509,6 +509,10 @@
                       "word": {
                         "type": "string"
                       },
+                      "group": {
+                        "type": "string",
+                        "description": "Word group the reference word belongs to (e.g. animals, cities)."
+                      },
                       "id": {
                         "type": "integer"
                       },

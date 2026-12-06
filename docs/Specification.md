@@ -181,7 +181,7 @@ Runs Transformers on CPU (FP32), so results are deterministic. Output feeds the 
 - **Additional preset texts** (for the tokenization explorer): a code line, a German or Hungarian sentence, an emoji/Unicode example, a long number.
 - **Record:**
   - Tokens: IDs, strings and byte spans.
-  - Input embeddings: the full vectors, stored at reduced precision. The site shows the first 64 dimensions plus a 2D PCA projection; the projection basis is computed over a fixed set of about 2,000 common tokens.
+  - Input embeddings: the full vectors, stored at reduced precision. The site shows the first 64 dimensions plus a 2D PCA projection; the projection is fitted on a small fixed set of reference words in five groups (animals, cities, numbers, colours, royalty), so the groups land in clearly separate regions and every label stays readable. Each group has its own dot colour and a soft background around its dots and labels.
   - For one representative layer (configurable, default the middle layer) and two heads: Q, K and V vectors (first 32 dimensions plus norms) and attention weights after the causal mask and softmax. Use eager attention to get the weights.
   - Top-10 next-token probabilities after the sentence prefix at each position.
 - **Size budget:** the exported internals data is ≤ 150 KB gzip.

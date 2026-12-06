@@ -26,6 +26,10 @@ export type InternalsFile = FileBase & {
 			explained_variance: number[];
 			reference: {
 				word: string;
+				/**
+				 * Word group the reference word belongs to (e.g. animals, cities).
+				 */
+				group?: string;
 				id: number;
 				xy: number[];
 			}[];
