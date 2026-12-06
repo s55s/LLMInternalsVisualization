@@ -60,7 +60,7 @@ uv run llmvis-exp export                # write the site's data files
 ## Status
 
 - **Done:** experiment harness (all experiments, tested), data export, the full site (all sections and side-quests, Explore and Cinematic modes, themes, accessibility), tests, and CI and GitHub Pages workflows (not yet run on GitHub).
-- **Data:** the committed numbers come from quick **smoke runs** (one repetition, tiny grids), and the site says so in a banner. The full measurement run on the reference machine (Ryzen 5 9600X, RX 9070 XT) is still to do.
+- **Data:** the committed numbers come from the full measurement run on the reference machine (Ryzen 5 9600X, RX 9070 XT), on both CPU and GPU (Vulkan). The earlier smoke-run results stay in `experiments/results/`; the export always prefers full runs.
 
 ## License
 

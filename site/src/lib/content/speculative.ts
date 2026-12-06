@@ -234,7 +234,7 @@ export const speculative: SectionScript = {
 				},
 				{
 					id: 't2',
-					text: 'How much it buys depends on how predictable the text is.'
+					text: 'How much it buys depends on how predictable the text is, and on how much cheaper the draft is than the target.'
 				}
 			]
 		}

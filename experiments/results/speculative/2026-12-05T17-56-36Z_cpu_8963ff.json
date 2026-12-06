@@ -1,0 +1,7681 @@
+{
+ "schema_version": 1,
+ "experiment": "speculative",
+ "run_id": "2026-12-05T17-56-36Z_cpu_8963ff",
+ "backend": "cpu",
+ "smoke": false,
+ "environment": {
+  "timestamp": "2026-12-05T13:16:46+00:00",
+  "os": {
+   "system": "Windows",
+   "release": "11",
+   "version": "10.0.26300",
+   "machine": "AMD64"
+  },
+  "cpu": {
+   "name": "AMD Ryzen 5 9600X 6-Core Processor",
+   "physical_cores": 6,
+   "logical_cores": 12
+  },
+  "ram_bytes": 33946959872,
+  "power_profile": "balanced",
+  "python": "3.12.11",
+  "torch": {
+   "version": "2.15.0+cpu",
+   "devices": [
+    "cpu"
+   ],
+   "transformers": "5.24.1"
+  },
+  "llama_cpp": {
+   "tag": "b12619",
+   "backends": {
+    "cpu": {
+     "version": "b12619",
+     "devices": []
+    },
+    "vulkan": {
+     "version": "b12619",
+     "devices": [
+      {
+       "id": "Vulkan0",
+       "name": "AMD Radeon RX 9070 XT",
+       "total_mib": 16304,
+       "free_mib": 15419
+      }
+     ]
+    }
+   }
+  },
+  "models": {
+   "qwen3-1.7b": {
+    "repo": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-0.6b": {
+    "repo": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+   },
+   "qwen3-4b": {
+    "repo": "Qwen/Qwen3-4B-Base",
+    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+   },
+   "qwen3.5-2b": {
+    "repo": "Qwen/Qwen3.5-2B-Base",
+    "revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c"
+   }
+  },
+  "gguf": {
+   "qwen3-0.6b/f16": {
+    "bytes": 1198182112,
+    "llama_cpp": "b12619",
+    "sha256": "422ce70a56d3c843a0e8fb80e3faa72a5c969ce7ed99471a3ef989c53a963918",
+    "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+   },
+   "qwen3-0.6b/q8_0": {
+    "bytes": 639446752,
+    "llama_cpp": "b12619",
+    "sha256": "ee7c4dc6e8beeeac412d8c2a2e3b428d3daa37956e0b810fe3f852f21d27c823",
+    "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+   },
+   "qwen3-1.7b/f16": {
+    "bytes": 3447348960,
+    "llama_cpp": "b12619",
+    "sha256": "3803353175dd317a626c50eac8317477eb5f7022035eccea4636a3678e7a9f0c",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q4_0": {
+    "bytes": 1054422752,
+    "llama_cpp": "b12619",
+    "sha256": "c4c805331bc9534446f665efd4df6b37862db7ff95c0a43b4f3fe4f8bd079f1b",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q4_0-imat": {
+    "bytes": 1056782272,
+    "llama_cpp": "b12619",
+    "sha256": "0d0c60db631c788f3508219efee1f1c62f33972a5b79e94df950b45b3b54ba05",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q4_k_m": {
+    "bytes": 1107408608,
+    "llama_cpp": "b12619",
+    "sha256": "fa8dd062605cf41a97a1c790e1f4343dcb2ef5462b34997dd4810a7d9f9b207e",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-1.7b/q8_0": {
+    "bytes": 1834426080,
+    "llama_cpp": "b12619",
+    "sha256": "4a60296a3c3ebad2fc1d0822f548f03fc991ebea0df125163504e23e774dd4fb",
+    "source_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+   },
+   "qwen3-4b/f16": {
+    "bytes": 8051284800,
+    "llama_cpp": "b12619",
+    "sha256": "fc87812444525bd1c829ce76f449387a7bed2ae53f180bdf905b2791d066eb1f",
+    "source_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+   },
+   "qwen3-4b/q8_0": {
+    "bytes": 4280404800,
+    "llama_cpp": "b12619",
+    "sha256": "31a12ff8d8ff3f691b33fa7c5df5ea28104fc8d671803e78c19c7922af034204",
+    "source_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+   },
+   "qwen3.5-2b/f16": {
+    "bytes": 3897385536,
+    "llama_cpp": "b12619",
+    "sha256": "41c808d1f2085bff14d36f9f3b9874000dc352762856bf0908121bfab9c9ffdd",
+    "source_revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c"
+   }
+  }
+ },
+ "parameters": {
+  "flash_attn": "on",
+  "timeout_s": 1800,
+  "protocol": {
+   "warmup": 1,
+   "reps": 3
+  },
+  "pairs": [
+   {
+    "draft": "qwen3-0.6b",
+    "target": "qwen3-1.7b"
+   },
+   {
+    "draft": "qwen3-0.6b",
+    "target": "qwen3-4b"
+   }
+  ],
+  "variants_gpu": [
+   "q8_0",
+   "f16"
+  ],
+  "variants_cpu": [
+   "q8_0"
+  ],
+  "draft_lengths": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "n_predict": 128,
+  "ctx": 4096,
+  "modes": [
+   {
+    "name": "greedy",
+    "temperature": 0.0
+   },
+   {
+    "name": "sampling",
+    "temperature": 0.8,
+    "seed": 1234
+   }
+  ],
+  "prompts": {
+   "predictable": [
+    "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n    if n < 2:\n        return n\n    return",
+    "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Monday, Tuesday, Wednesday,",
+    "<ul>\n  <li>Apple</li>\n  <li>Banana</li>\n  <li>Cherry</li>\n  <li>"
+   ],
+   "medium": [
+    "The Danube is the second-longest river in Europe. It flows through",
+    "Photosynthesis is the process by which green plants convert light energy into",
+    "The Great Wall of China is a series of fortifications that were built"
+   ],
+   "unpredictable": [
+    "The old lighthouse keeper opened the door and saw something that made him",
+    "Write a surprising first line for a novel about a city made of glass:",
+    "My favourite thing about rainy Tuesdays is"
+   ]
+  },
+  "traces": {
+   "draft": "qwen3-0.6b",
+   "target": "qwen3-1.7b",
+   "k": 4,
+   "max_steps": 12,
+   "temperature_sampling": 0.8,
+   "seed": 7
+  },
+  "smoke": false,
+  "part": "traces"
+ },
+ "records": [
+  {
+   "config": {
+    "draft": "qwen3-0.6b",
+    "target": "qwen3-1.7b",
+    "k": 4
+   },
+   "metric": "traces_recorded",
+   "unit": "count",
+   "status": "ok",
+   "samples": [
+    3.0
+   ],
+   "summary": {
+    "median": 3.0,
+    "p25": 3.0,
+    "p75": 3.0,
+    "min": 3.0,
+    "max": 3.0,
+    "n": 1
+   }
+  }
+ ],
+ "artifacts": {
+  "traces": {
+   "draft": "qwen3-0.6b",
+   "target": "qwen3-1.7b",
+   "k": 4,
+   "traces": [
+    {
+     "mode": "greedy",
+     "temperature": 0.0,
+     "category": "predictable",
+     "prompt_index": 0,
+     "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n    if n < 2:\n        return n\n    return",
+     "k": 4,
+     "steps": [
+      {
+       "context_tail": [
+        " if",
+        " n",
+        " <",
+        " ",
+        "2",
+        ":\n",
+        "       ",
+        " return",
+        " n",
+        "\n",
+        "   ",
+        " return"
+       ],
+       "drafts": [
+        {
+         "token": " fibonacci",
+         "id": 75698,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " fibonacci",
+           "id": 75698,
+           "p": 0.97856
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.01245
+          },
+          {
+           "token": " fib",
+           "id": 15801,
+           "p": 0.00347
+          },
+          {
+           "token": "(f",
+           "id": 955,
+           "p": 0.00085
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00068
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " fibonacci",
+           "id": 75698,
+           "p": 0.98536
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00688
+          },
+          {
+           "token": " fib",
+           "id": 15801,
+           "p": 0.00221
+          },
+          {
+           "token": " n",
+           "id": 308,
+           "p": 0.00104
+          },
+          {
+           "token": "(n",
+           "id": 1445,
+           "p": 0.0008
+          }
+         ]
+        },
+        {
+         "token": "(n",
+         "id": 1445,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "(n",
+           "id": 1445,
+           "p": 0.99666
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00055
+          },
+          {
+           "token": "_recursive",
+           "id": 66242,
+           "p": 0.00054
+          },
+          {
+           "token": "((",
+           "id": 1188,
+           "p": 0.00053
+          },
+          {
+           "token": "(",
+           "id": 7,
+           "p": 0.0004
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "(n",
+           "id": 1445,
+           "p": 0.9979
+          },
+          {
+           "token": "((",
+           "id": 1188,
+           "p": 0.00034
+          },
+          {
+           "token": "_recursive",
+           "id": 66242,
+           "p": 0.00022
+          },
+          {
+           "token": "(",
+           "id": 7,
+           "p": 0.00021
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00017
+          }
+         ]
+        },
+        {
+         "token": "-",
+         "id": 12,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " -",
+           "id": 481,
+           "p": 0.63133
+          },
+          {
+           "token": "-",
+           "id": 12,
+           "p": 0.36717
+          },
+          {
+           "token": " –",
+           "id": 1365,
+           "p": 0.00031
+          },
+          {
+           "token": " //",
+           "id": 442,
+           "p": 0.00017
+          },
+          {
+           "token": "=",
+           "id": 28,
+           "p": 0.00015
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "-",
+           "id": 12,
+           "p": 0.55547
+          },
+          {
+           "token": " -",
+           "id": 481,
+           "p": 0.44338
+          },
+          {
+           "token": " –",
+           "id": 1365,
+           "p": 0.0004
+          },
+          {
+           "token": ")",
+           "id": 8,
+           "p": 0.00025
+          },
+          {
+           "token": " +",
+           "id": 488,
+           "p": 5e-05
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 2,
+       "new_token": {
+        "token": " -",
+        "id": 481,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " ",
+        "2",
+        ":\n",
+        "       ",
+        " return",
+        " n",
+        "\n",
+        "   ",
+        " return",
+        " fibonacci",
+        "(n",
+        " -"
+       ],
+       "drafts": [
+        {
+         "token": " ",
+         "id": 220,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.99561
+          },
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.00371
+          },
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.00054
+          },
+          {
+           "token": " l",
+           "id": 326,
+           "p": 2e-05
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 2e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.99448
+          },
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.00497
+          },
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.00046
+          },
+          {
+           "token": " int",
+           "id": 526,
+           "p": 2e-05
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 1e-05
+          }
+         ]
+        },
+        {
+         "token": "1",
+         "id": 16,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.87367
+          },
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.12555
+          },
+          {
+           "token": "3",
+           "id": 18,
+           "p": 0.00038
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00019
+          },
+          {
+           "token": "4",
+           "id": 19,
+           "p": 0.00011
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.91361
+          },
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.08611
+          },
+          {
+           "token": "3",
+           "id": 18,
+           "p": 0.00017
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 8e-05
+          },
+          {
+           "token": "4",
+           "id": 19,
+           "p": 2e-05
+          }
+         ]
+        },
+        {
+         "token": ")",
+         "id": 8,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ")",
+           "id": 8,
+           "p": 0.99904
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.00024
+          },
+          {
+           "token": " )",
+           "id": 873,
+           "p": 0.00021
+          },
+          {
+           "token": ")+",
+           "id": 7257,
+           "p": 0.00016
+          },
+          {
+           "token": " +",
+           "id": 488,
+           "p": 0.00011
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ")",
+           "id": 8,
+           "p": 0.99683
+          },
+          {
+           "token": ")+",
+           "id": 7257,
+           "p": 0.00284
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.00012
+          },
+          {
+           "token": " )",
+           "id": 873,
+           "p": 6e-05
+          },
+          {
+           "token": ")\n",
+           "id": 340,
+           "p": 5e-05
+          }
+         ]
+        },
+        {
+         "token": " +",
+         "id": 488,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " +",
+           "id": 488,
+           "p": 0.99871
+          },
+          {
+           "token": " *",
+           "id": 353,
+           "p": 0.00036
+          },
+          {
+           "token": " -",
+           "id": 481,
+           "p": 0.0003
+          },
+          {
+           "token": "<|endoftext|>",
+           "id": 151643,
+           "p": 0.00021
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00018
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " +",
+           "id": 488,
+           "p": 0.99956
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00013
+          },
+          {
+           "token": " \\\n",
+           "id": 3044,
+           "p": 0.00011
+          },
+          {
+           "token": " \\",
+           "id": 1124,
+           "p": 0.0001
+          },
+          {
+           "token": " -",
+           "id": 481,
+           "p": 3e-05
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " fibonacci",
+        "id": 75698,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        " n",
+        "\n",
+        "   ",
+        " return",
+        " fibonacci",
+        "(n",
+        " -",
+        " ",
+        "1",
+        ")",
+        " +",
+        " fibonacci"
+       ],
+       "drafts": [
+        {
+         "token": "(n",
+         "id": 1445,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "(n",
+           "id": 1445,
+           "p": 0.99822
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00102
+          },
+          {
+           "token": "(",
+           "id": 7,
+           "p": 0.00027
+          },
+          {
+           "token": "((",
+           "id": 1188,
+           "p": 0.0001
+          },
+          {
+           "token": "(\n",
+           "id": 1006,
+           "p": 8e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "(n",
+           "id": 1445,
+           "p": 0.99892
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.0008
+          },
+          {
+           "token": "(",
+           "id": 7,
+           "p": 0.00011
+          },
+          {
+           "token": "(\n",
+           "id": 1006,
+           "p": 3e-05
+          },
+          {
+           "token": "((",
+           "id": 1188,
+           "p": 3e-05
+          }
+         ]
+        },
+        {
+         "token": " -",
+         "id": 481,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " -",
+           "id": 481,
+           "p": 0.99831
+          },
+          {
+           "token": "-",
+           "id": 12,
+           "p": 0.00132
+          },
+          {
+           "token": " +",
+           "id": 488,
+           "p": 0.00016
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 3e-05
+          },
+          {
+           "token": " –",
+           "id": 1365,
+           "p": 3e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " -",
+           "id": 481,
+           "p": 0.99607
+          },
+          {
+           "token": "-",
+           "id": 12,
+           "p": 0.00382
+          },
+          {
+           "token": " +",
+           "id": 488,
+           "p": 3e-05
+          },
+          {
+           "token": " –",
+           "id": 1365,
+           "p": 2e-05
+          },
+          {
+           "token": ")",
+           "id": 8,
+           "p": 1e-05
+          }
+         ]
+        },
+        {
+         "token": " ",
+         "id": 220,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.99718
+          },
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.00266
+          },
+          {
+           "token": "<|endoftext|>",
+           "id": 151643,
+           "p": 8e-05
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 1e-05
+          },
+          {
+           "token": " n",
+           "id": 308,
+           "p": 1e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.99842
+          },
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.00155
+          },
+          {
+           "token": " n",
+           "id": 308,
+           "p": 0.0
+          },
+          {
+           "token": " _",
+           "id": 716,
+           "p": 0.0
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.0
+          }
+         ]
+        },
+        {
+         "token": "2",
+         "id": 17,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.99977
+          },
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.00017
+          },
+          {
+           "token": "3",
+           "id": 18,
+           "p": 3e-05
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 2e-05
+          },
+          {
+           "token": "0",
+           "id": 15,
+           "p": 0.0
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "2",
+           "id": 17,
+           "p": 0.99961
+          },
+          {
+           "token": "3",
+           "id": 18,
+           "p": 0.00017
+          },
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.00016
+          },
+          {
+           "token": "0",
+           "id": 15,
+           "p": 3e-05
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 2e-05
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": ")",
+        "id": 8,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        "(n",
+        " -",
+        " ",
+        "1",
+        ")",
+        " +",
+        " fibonacci",
+        "(n",
+        " -",
+        " ",
+        "2",
+        ")"
+       ],
+       "drafts": [
+        {
+         "token": "\n",
+         "id": 198,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "<|endoftext|>",
+           "id": 151643,
+           "p": 0.67873
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.30267
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00606
+          },
+          {
+           "token": " #",
+           "id": 671,
+           "p": 0.00118
+          },
+          {
+           "token": " \n\n",
+           "id": 4710,
+           "p": 0.00118
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.68808
+          },
+          {
+           "token": "<|endoftext|>",
+           "id": 151643,
+           "p": 0.29147
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00545
+          },
+          {
+           "token": " \n\n",
+           "id": 4710,
+           "p": 0.00357
+          },
+          {
+           "token": " \n\n\n",
+           "id": 14731,
+           "p": 0.00169
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": "<|endoftext|>",
+        "id": 151643,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " -",
+        " ",
+        "1",
+        ")",
+        " +",
+        " fibonacci",
+        "(n",
+        " -",
+        " ",
+        "2",
+        ")",
+        "<|endoftext|>"
+       ],
+       "drafts": [
+        {
+         "token": "#",
+         "id": 2,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "#",
+           "id": 2,
+           "p": 0.24154
+          },
+          {
+           "token": "import",
+           "id": 474,
+           "p": 0.1373
+          },
+          {
+           "token": "from",
+           "id": 1499,
+           "p": 0.09246
+          },
+          {
+           "token": "def",
+           "id": 750,
+           "p": 0.08746
+          },
+          {
+           "token": "#!/",
+           "id": 8701,
+           "p": 0.06464
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "#",
+           "id": 2,
+           "p": 0.25401
+          },
+          {
+           "token": "import",
+           "id": 474,
+           "p": 0.14579
+          },
+          {
+           "token": "from",
+           "id": 1499,
+           "p": 0.08999
+          },
+          {
+           "token": "def",
+           "id": 750,
+           "p": 0.08822
+          },
+          {
+           "token": "#!/",
+           "id": 8701,
+           "p": 0.06904
+          }
+         ]
+        },
+        {
+         "token": " ",
+         "id": 220,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Write",
+           "id": 9645,
+           "p": 0.06458
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.03034
+          },
+          {
+           "token": " This",
+           "id": 1096,
+           "p": 0.01757
+          },
+          {
+           "token": " The",
+           "id": 576,
+           "p": 0.01551
+          },
+          {
+           "token": " Your",
+           "id": 4615,
+           "p": 0.01082
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.02594
+          },
+          {
+           "token": "1",
+           "id": 16,
+           "p": 0.01434
+          },
+          {
+           "token": " Write",
+           "id": 9645,
+           "p": 0.01359
+          },
+          {
+           "token": "fib",
+           "id": 75326,
+           "p": 0.00872
+          },
+          {
+           "token": " def",
+           "id": 707,
+           "p": 0.00846
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 1,
+       "new_token": {
+        "token": " Write",
+        "id": 9645,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        "1",
+        ")",
+        " +",
+        " fibonacci",
+        "(n",
+        " -",
+        " ",
+        "2",
+        ")",
+        "<|endoftext|>",
+        "#",
+        " Write"
+       ],
+       "drafts": [
+        {
+         "token": " a",
+         "id": 264,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.46457
+          },
+          {
+           "token": " your",
+           "id": 697,
+           "p": 0.37153
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.06118
+          },
+          {
+           "token": " code",
+           "id": 2038,
+           "p": 0.0201
+          },
+          {
+           "token": " an",
+           "id": 458,
+           "p": 0.01483
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.65355
+          },
+          {
+           "token": " your",
+           "id": 697,
+           "p": 0.20088
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.03014
+          },
+          {
+           "token": " code",
+           "id": 2038,
+           "p": 0.02075
+          },
+          {
+           "token": " an",
+           "id": 458,
+           "p": 0.01923
+          }
+         ]
+        },
+        {
+         "token": " function",
+         "id": 729,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " function",
+           "id": 729,
+           "p": 0.38062
+          },
+          {
+           "token": " recursive",
+           "id": 30819,
+           "p": 0.28718
+          },
+          {
+           "token": " program",
+           "id": 2025,
+           "p": 0.0975
+          },
+          {
+           "token": " Python",
+           "id": 13027,
+           "p": 0.07183
+          },
+          {
+           "token": " python",
+           "id": 10135,
+           "p": 0.01419
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " function",
+           "id": 729,
+           "p": 0.46379
+          },
+          {
+           "token": " program",
+           "id": 2025,
+           "p": 0.15429
+          },
+          {
+           "token": " Python",
+           "id": 13027,
+           "p": 0.11472
+          },
+          {
+           "token": " recursive",
+           "id": 30819,
+           "p": 0.09532
+          },
+          {
+           "token": " python",
+           "id": 10135,
+           "p": 0.02515
+          }
+         ]
+        },
+        {
+         "token": " that",
+         "id": 429,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " that",
+           "id": 429,
+           "p": 0.41989
+          },
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.18698
+          },
+          {
+           "token": " called",
+           "id": 2598,
+           "p": 0.17272
+          },
+          {
+           "token": " named",
+           "id": 6941,
+           "p": 0.04131
+          },
+          {
+           "token": " is",
+           "id": 374,
+           "p": 0.01588
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " that",
+           "id": 429,
+           "p": 0.4299
+          },
+          {
+           "token": " called",
+           "id": 2598,
+           "p": 0.18148
+          },
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.15688
+          },
+          {
+           "token": " named",
+           "id": 6941,
+           "p": 0.04834
+          },
+          {
+           "token": " fib",
+           "id": 15801,
+           "p": 0.02851
+          }
+         ]
+        },
+        {
+         "token": " returns",
+         "id": 4675,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " takes",
+           "id": 4990,
+           "p": 0.37656
+          },
+          {
+           "token": " returns",
+           "id": 4675,
+           "p": 0.18018
+          },
+          {
+           "token": " computes",
+           "id": 57203,
+           "p": 0.0682
+          },
+          {
+           "token": " calculates",
+           "id": 47417,
+           "p": 0.06177
+          },
+          {
+           "token": " prints",
+           "id": 23473,
+           "p": 0.03111
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " returns",
+           "id": 4675,
+           "p": 0.27451
+          },
+          {
+           "token": " takes",
+           "id": 4990,
+           "p": 0.26307
+          },
+          {
+           "token": " calculates",
+           "id": 47417,
+           "p": 0.06133
+          },
+          {
+           "token": " computes",
+           "id": 57203,
+           "p": 0.05016
+          },
+          {
+           "token": " accepts",
+           "id": 26344,
+           "p": 0.04858
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 3,
+       "new_token": {
+        "token": " takes",
+        "id": 4990,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        "(n",
+        " -",
+        " ",
+        "2",
+        ")",
+        "<|endoftext|>",
+        "#",
+        " Write",
+        " a",
+        " function",
+        " that",
+        " takes"
+       ],
+       "drafts": [
+        {
+         "token": " a",
+         "id": 264,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.46296
+          },
+          {
+           "token": " an",
+           "id": 458,
+           "p": 0.21304
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.19933
+          },
+          {
+           "token": " two",
+           "id": 1378,
+           "p": 0.04916
+          },
+          {
+           "token": " one",
+           "id": 825,
+           "p": 0.02507
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.47004
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.18047
+          },
+          {
+           "token": " an",
+           "id": 458,
+           "p": 0.16424
+          },
+          {
+           "token": " two",
+           "id": 1378,
+           "p": 0.0638
+          },
+          {
+           "token": " as",
+           "id": 438,
+           "p": 0.02135
+          }
+         ]
+        },
+        {
+         "token": " list",
+         "id": 1140,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " string",
+           "id": 914,
+           "p": 0.30731
+          },
+          {
+           "token": " list",
+           "id": 1140,
+           "p": 0.24669
+          },
+          {
+           "token": " number",
+           "id": 1372,
+           "p": 0.13808
+          },
+          {
+           "token": " positive",
+           "id": 6785,
+           "p": 0.12346
+          },
+          {
+           "token": " single",
+           "id": 3175,
+           "p": 0.03912
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " list",
+           "id": 1140,
+           "p": 0.35755
+          },
+          {
+           "token": " string",
+           "id": 914,
+           "p": 0.18512
+          },
+          {
+           "token": " number",
+           "id": 1372,
+           "p": 0.1643
+          },
+          {
+           "token": " positive",
+           "id": 6785,
+           "p": 0.09275
+          },
+          {
+           "token": " non",
+           "id": 2477,
+           "p": 0.02877
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 1,
+       "new_token": {
+        "token": " string",
+        "id": 914,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " ",
+        "2",
+        ")",
+        "<|endoftext|>",
+        "#",
+        " Write",
+        " a",
+        " function",
+        " that",
+        " takes",
+        " a",
+        " string"
+       ],
+       "drafts": [
+        {
+         "token": " as",
+         "id": 438,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " as",
+           "id": 438,
+           "p": 0.3784
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.37699
+          },
+          {
+           "token": " of",
+           "id": 315,
+           "p": 0.05476
+          },
+          {
+           "token": " s",
+           "id": 274,
+           "p": 0.03509
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.03334
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " as",
+           "id": 438,
+           "p": 0.38706
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.29635
+          },
+          {
+           "token": " of",
+           "id": 315,
+           "p": 0.11623
+          },
+          {
+           "token": " s",
+           "id": 274,
+           "p": 0.03967
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.0204
+          }
+         ]
+        },
+        {
+         "token": " input",
+         "id": 1946,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " input",
+           "id": 1946,
+           "p": 0.53086
+          },
+          {
+           "token": " an",
+           "id": 458,
+           "p": 0.22015
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.19469
+          },
+          {
+           "token": " its",
+           "id": 1181,
+           "p": 0.03611
+          },
+          {
+           "token": " argument",
+           "id": 5693,
+           "p": 0.00986
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " input",
+           "id": 1946,
+           "p": 0.54673
+          },
+          {
+           "token": " an",
+           "id": 458,
+           "p": 0.24936
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.08271
+          },
+          {
+           "token": " its",
+           "id": 1181,
+           "p": 0.04462
+          },
+          {
+           "token": " argument",
+           "id": 5693,
+           "p": 0.03287
+          }
+         ]
+        },
+        {
+         "token": " and",
+         "id": 323,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.89882
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.03357
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.02772
+          },
+          {
+           "token": " \n",
+           "id": 715,
+           "p": 0.00726
+          },
+          {
+           "token": " argument",
+           "id": 5693,
+           "p": 0.00648
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.79905
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.05717
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.04995
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.02873
+          },
+          {
+           "token": " \n",
+           "id": 715,
+           "p": 0.01397
+          }
+         ]
+        },
+        {
+         "token": " returns",
+         "id": 4675,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " returns",
+           "id": 4675,
+           "p": 0.75075
+          },
+          {
+           "token": " revers",
+           "id": 17431,
+           "p": 0.04024
+          },
+          {
+           "token": " outputs",
+           "id": 16275,
+           "p": 0.03252
+          },
+          {
+           "token": " checks",
+           "id": 12341,
+           "p": 0.02831
+          },
+          {
+           "token": " reverse",
+           "id": 9931,
+           "p": 0.02344
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " returns",
+           "id": 4675,
+           "p": 0.85795
+          },
+          {
+           "token": " prints",
+           "id": 23473,
+           "p": 0.02659
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.01504
+          },
+          {
+           "token": " counts",
+           "id": 14579,
+           "p": 0.01082
+          },
+          {
+           "token": " revers",
+           "id": 17431,
+           "p": 0.00948
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " the",
+        "id": 279,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        " Write",
+        " a",
+        " function",
+        " that",
+        " takes",
+        " a",
+        " string",
+        " as",
+        " input",
+        " and",
+        " returns",
+        " the"
+       ],
+       "drafts": [
+        {
+         "token": " string",
+         "id": 914,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " number",
+           "id": 1372,
+           "p": 0.40183
+          },
+          {
+           "token": " string",
+           "id": 914,
+           "p": 0.22225
+          },
+          {
+           "token": " reverse",
+           "id": 9931,
+           "p": 0.06132
+          },
+          {
+           "token": " longest",
+           "id": 22032,
+           "p": 0.04583
+          },
+          {
+           "token": " length",
+           "id": 3084,
+           "p": 0.04415
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " string",
+           "id": 914,
+           "p": 0.18908
+          },
+          {
+           "token": " number",
+           "id": 1372,
+           "p": 0.17843
+          },
+          {
+           "token": " length",
+           "id": 3084,
+           "p": 0.14352
+          },
+          {
+           "token": " first",
+           "id": 1156,
+           "p": 0.09729
+          },
+          {
+           "token": " longest",
+           "id": 22032,
+           "p": 0.0474
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": " number",
+        "id": 1372,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " a",
+        " function",
+        " that",
+        " takes",
+        " a",
+        " string",
+        " as",
+        " input",
+        " and",
+        " returns",
+        " the",
+        " number"
+       ],
+       "drafts": [
+        {
+         "token": " of",
+         "id": 315,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " of",
+           "id": 315,
+           "p": 0.96007
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.03059
+          },
+          {
+           "token": " \n",
+           "id": 715,
+           "p": 0.00558
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00111
+          },
+          {
+           "token": " #",
+           "id": 671,
+           "p": 0.00026
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " of",
+           "id": 315,
+           "p": 0.98103
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00829
+          },
+          {
+           "token": " \n",
+           "id": 715,
+           "p": 0.00402
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.00167
+          },
+          {
+           "token": " if",
+           "id": 421,
+           "p": 0.00031
+          }
+         ]
+        },
+        {
+         "token": " vowels",
+         "id": 78456,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " vowels",
+           "id": 78456,
+           "p": 0.33756
+          },
+          {
+           "token": " words",
+           "id": 4244,
+           "p": 0.19691
+          },
+          {
+           "token": " unique",
+           "id": 4911,
+           "p": 0.13921
+          },
+          {
+           "token": " times",
+           "id": 3039,
+           "p": 0.09192
+          },
+          {
+           "token": " characters",
+           "id": 5766,
+           "p": 0.04861
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " vowels",
+           "id": 78456,
+           "p": 0.38989
+          },
+          {
+           "token": " times",
+           "id": 3039,
+           "p": 0.17446
+          },
+          {
+           "token": " occurrences",
+           "id": 56015,
+           "p": 0.06261
+          },
+          {
+           "token": " uppercase",
+           "id": 39482,
+           "p": 0.05441
+          },
+          {
+           "token": " words",
+           "id": 4244,
+           "p": 0.04232
+          }
+         ]
+        },
+        {
+         "token": " in",
+         "id": 304,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.84874
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.06998
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.02643
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.01528
+          },
+          {
+           "token": " present",
+           "id": 3042,
+           "p": 0.00924
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.77471
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.04189
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.04072
+          },
+          {
+           "token": " present",
+           "id": 3042,
+           "p": 0.03334
+          },
+          {
+           "token": " it",
+           "id": 432,
+           "p": 0.01869
+          }
+         ]
+        },
+        {
+         "token": " the",
+         "id": 279,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.82209
+          },
+          {
+           "token": " it",
+           "id": 432,
+           "p": 0.08898
+          },
+          {
+           "token": " that",
+           "id": 429,
+           "p": 0.08548
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00176
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.00034
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.73039
+          },
+          {
+           "token": " it",
+           "id": 432,
+           "p": 0.13817
+          },
+          {
+           "token": " that",
+           "id": 429,
+           "p": 0.1212
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.0025
+          },
+          {
+           "token": " string",
+           "id": 914,
+           "p": 0.00152
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " string",
+        "id": 914,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        " string",
+        " as",
+        " input",
+        " and",
+        " returns",
+        " the",
+        " number",
+        " of",
+        " vowels",
+        " in",
+        " the",
+        " string"
+       ],
+       "drafts": [
+        {
+         "token": ".",
+         "id": 13,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.3675
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.32443
+          },
+          {
+           "token": ".\n\n",
+           "id": 382,
+           "p": 0.15413
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.04104
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.0327
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.29169
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.29032
+          },
+          {
+           "token": ".\n\n",
+           "id": 382,
+           "p": 0.18114
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.08637
+          },
+          {
+           "token": "\n\n",
+           "id": 271,
+           "p": 0.0495
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": ".\n",
+        "id": 624,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " as",
+        " input",
+        " and",
+        " returns",
+        " the",
+        " number",
+        " of",
+        " vowels",
+        " in",
+        " the",
+        " string",
+        ".\n"
+       ],
+       "drafts": [
+        {
+         "token": "def",
+         "id": 750,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "def",
+           "id": 750,
+           "p": 0.69886
+          },
+          {
+           "token": "#",
+           "id": 2,
+           "p": 0.18282
+          },
+          {
+           "token": "   ",
+           "id": 262,
+           "p": 0.0369
+          },
+          {
+           "token": "v",
+           "id": 85,
+           "p": 0.01789
+          },
+          {
+           "token": "#\n",
+           "id": 4956,
+           "p": 0.00816
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "def",
+           "id": 750,
+           "p": 0.71756
+          },
+          {
+           "token": "#",
+           "id": 2,
+           "p": 0.11707
+          },
+          {
+           "token": "   ",
+           "id": 262,
+           "p": 0.03627
+          },
+          {
+           "token": "string",
+           "id": 917,
+           "p": 0.0246
+          },
+          {
+           "token": "str",
+           "id": 495,
+           "p": 0.01165
+          }
+         ]
+        },
+        {
+         "token": " count",
+         "id": 1760,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " count",
+           "id": 1760,
+           "p": 0.89494
+          },
+          {
+           "token": " num",
+           "id": 1629,
+           "p": 0.03962
+          },
+          {
+           "token": " vowel",
+           "id": 76181,
+           "p": 0.03297
+          },
+          {
+           "token": " vowels",
+           "id": 78456,
+           "p": 0.01402
+          },
+          {
+           "token": " get",
+           "id": 633,
+           "p": 0.00442
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " count",
+           "id": 1760,
+           "p": 0.68635
+          },
+          {
+           "token": " vowel",
+           "id": 76181,
+           "p": 0.17596
+          },
+          {
+           "token": " vowels",
+           "id": 78456,
+           "p": 0.04301
+          },
+          {
+           "token": " num",
+           "id": 1629,
+           "p": 0.0163
+          },
+          {
+           "token": " get",
+           "id": 633,
+           "p": 0.01586
+          }
+         ]
+        },
+        {
+         "token": "_v",
+         "id": 2273,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "_v",
+           "id": 2273,
+           "p": 0.97272
+          },
+          {
+           "token": "V",
+           "id": 53,
+           "p": 0.02412
+          },
+          {
+           "token": "v",
+           "id": 85,
+           "p": 0.0018
+          },
+          {
+           "token": "_letters",
+           "id": 67330,
+           "p": 0.00035
+          },
+          {
+           "token": "(v",
+           "id": 3747,
+           "p": 0.00016
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "_v",
+           "id": 2273,
+           "p": 0.93122
+          },
+          {
+           "token": "V",
+           "id": 53,
+           "p": 0.0581
+          },
+          {
+           "token": "v",
+           "id": 85,
+           "p": 0.00746
+          },
+          {
+           "token": "_e",
+           "id": 2204,
+           "p": 0.00077
+          },
+          {
+           "token": "_letters",
+           "id": 67330,
+           "p": 0.00037
+          }
+         ]
+        },
+        {
+         "token": "ow",
+         "id": 363,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "ow",
+           "id": 363,
+           "p": 0.99696
+          },
+          {
+           "token": "owel",
+           "id": 67057,
+           "p": 0.00277
+          },
+          {
+           "token": "ows",
+           "id": 4241,
+           "p": 8e-05
+          },
+          {
+           "token": "ov",
+           "id": 859,
+           "p": 7e-05
+          },
+          {
+           "token": "o",
+           "id": 78,
+           "p": 3e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "ow",
+           "id": 363,
+           "p": 0.99582
+          },
+          {
+           "token": "owel",
+           "id": 67057,
+           "p": 0.00354
+          },
+          {
+           "token": "ov",
+           "id": 859,
+           "p": 0.00051
+          },
+          {
+           "token": "oc",
+           "id": 509,
+           "p": 3e-05
+          },
+          {
+           "token": "ows",
+           "id": 4241,
+           "p": 3e-05
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": "els",
+        "id": 2010,
+        "kind": "bonus"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "greedy",
+     "temperature": 0.0,
+     "category": "predictable",
+     "prompt_index": 2,
+     "prompt": "<ul>\n  <li>Apple</li>\n  <li>Banana</li>\n  <li>Cherry</li>\n  <li>",
+     "k": 4,
+     "steps": [
+      {
+       "context_tail": [
+        " <",
+        "li",
+        ">",
+        "Ch",
+        "erry",
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">"
+       ],
+       "drafts": [
+        {
+         "token": "Dragon",
+         "id": 57822,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "Dragon",
+           "id": 57822,
+           "p": 0.28449
+          },
+          {
+           "token": "Orange",
+           "id": 41969,
+           "p": 0.22044
+          },
+          {
+           "token": "Apr",
+           "id": 20722,
+           "p": 0.08218
+          },
+          {
+           "token": "Apple",
+           "id": 26567,
+           "p": 0.04061
+          },
+          {
+           "token": "Str",
+           "id": 2580,
+           "p": 0.03386
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "Dragon",
+           "id": 57822,
+           "p": 0.198
+          },
+          {
+           "token": "Apple",
+           "id": 26567,
+           "p": 0.07291
+          },
+          {
+           "token": "Co",
+           "id": 7339,
+           "p": 0.06897
+          },
+          {
+           "token": "Fig",
+           "id": 28935,
+           "p": 0.03344
+          },
+          {
+           "token": "Apr",
+           "id": 20722,
+           "p": 0.03273
+          }
+         ]
+        },
+        {
+         "token": " fruit",
+         "id": 13779,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " Fruit",
+           "id": 43087,
+           "p": 0.47766
+          },
+          {
+           "token": "fruit",
+           "id": 35598,
+           "p": 0.37998
+          },
+          {
+           "token": " fruit",
+           "id": 13779,
+           "p": 0.06762
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.03484
+          },
+          {
+           "token": "F",
+           "id": 37,
+           "p": 0.0132
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " fruit",
+           "id": 13779,
+           "p": 0.31769
+          },
+          {
+           "token": "fruit",
+           "id": 35598,
+           "p": 0.27947
+          },
+          {
+           "token": " Fruit",
+           "id": 43087,
+           "p": 0.2458
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.10338
+          },
+          {
+           "token": "fly",
+           "id": 21642,
+           "p": 0.01284
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 1,
+       "new_token": {
+        "token": " Fruit",
+        "id": 43087,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        ">",
+        "Ch",
+        "erry",
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">",
+        "Dragon",
+        " Fruit"
+       ],
+       "drafts": [
+        {
+         "token": "</",
+         "id": 522,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.98857
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00259
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00211
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00176
+          },
+          {
+           "token": "!</",
+           "id": 18685,
+           "p": 0.00033
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.97794
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.01023
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.0022
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00173
+          },
+          {
+           "token": " <",
+           "id": 366,
+           "p": 0.00049
+          }
+         ]
+        },
+        {
+         "token": "li",
+         "id": 742,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99984
+          },
+          {
+           "token": "a",
+           "id": 64,
+           "p": 3e-05
+          },
+          {
+           "token": "i",
+           "id": 72,
+           "p": 3e-05
+          },
+          {
+           "token": ">\n",
+           "id": 397,
+           "p": 2e-05
+          },
+          {
+           "token": "l",
+           "id": 75,
+           "p": 1e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99982
+          },
+          {
+           "token": "i",
+           "id": 72,
+           "p": 4e-05
+          },
+          {
+           "token": "a",
+           "id": 64,
+           "p": 2e-05
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 1e-05
+          },
+          {
+           "token": "<li",
+           "id": 8812,
+           "p": 1e-05
+          }
+         ]
+        },
+        {
+         "token": ">\n",
+         "id": 397,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ">\n",
+           "id": 397,
+           "p": 0.92138
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.07351
+          },
+          {
+           "token": ">\n\n",
+           "id": 1339,
+           "p": 0.00425
+          },
+          {
+           "token": ">\n\n\n",
+           "id": 10370,
+           "p": 0.00024
+          },
+          {
+           "token": "><",
+           "id": 1784,
+           "p": 0.00017
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ">\n",
+           "id": 397,
+           "p": 0.94513
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.04989
+          },
+          {
+           "token": ">\n\n",
+           "id": 1339,
+           "p": 0.00418
+          },
+          {
+           "token": ">\n\n\n",
+           "id": 10370,
+           "p": 0.00023
+          },
+          {
+           "token": "><",
+           "id": 1784,
+           "p": 0.00015
+          }
+         ]
+        },
+        {
+         "token": " ",
+         "id": 220,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.61089
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.38173
+          },
+          {
+           "token": "  \n",
+           "id": 2303,
+           "p": 0.00174
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00116
+          },
+          {
+           "token": "  ",
+           "id": 256,
+           "p": 0.00101
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.79584
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.19705
+          },
+          {
+           "token": "  \n",
+           "id": 2303,
+           "p": 0.00268
+          },
+          {
+           "token": "  ",
+           "id": 256,
+           "p": 0.00083
+          },
+          {
+           "token": "   ",
+           "id": 262,
+           "p": 0.00055
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " <",
+        "id": 366,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">",
+        "Dragon",
+        " Fruit",
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <"
+       ],
+       "drafts": [
+        {
+         "token": "li",
+         "id": 742,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99731
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 0.00148
+          },
+          {
+           "token": "ol",
+           "id": 337,
+           "p": 0.00027
+          },
+          {
+           "token": "div",
+           "id": 611,
+           "p": 0.00023
+          },
+          {
+           "token": "br",
+           "id": 1323,
+           "p": 0.0001
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99926
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 0.00025
+          },
+          {
+           "token": "a",
+           "id": 64,
+           "p": 7e-05
+          },
+          {
+           "token": "p",
+           "id": 79,
+           "p": 6e-05
+          },
+          {
+           "token": "br",
+           "id": 1323,
+           "p": 6e-05
+          }
+         ]
+        },
+        {
+         "token": ">",
+         "id": 29,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ">E",
+           "id": 59384,
+           "p": 0.64887
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.27409
+          },
+          {
+           "token": ">G",
+           "id": 70294,
+           "p": 0.02972
+          },
+          {
+           "token": ">P",
+           "id": 29478,
+           "p": 0.01644
+          },
+          {
+           "token": ">M",
+           "id": 37432,
+           "p": 0.00849
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.41977
+          },
+          {
+           "token": ">E",
+           "id": 59384,
+           "p": 0.2452
+          },
+          {
+           "token": ">F",
+           "id": 46460,
+           "p": 0.08309
+          },
+          {
+           "token": ">G",
+           "id": 70294,
+           "p": 0.05427
+          },
+          {
+           "token": ">D",
+           "id": 36495,
+           "p": 0.03993
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 1,
+       "new_token": {
+        "token": ">E",
+        "id": 59384,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " <",
+        "li",
+        ">",
+        "Dragon",
+        " Fruit",
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">E"
+       ],
+       "drafts": [
+        {
+         "token": "lder",
+         "id": 76869,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "lder",
+           "id": 76869,
+           "p": 0.81106
+          },
+          {
+           "token": "gg",
+           "id": 14398,
+           "p": 0.1405
+          },
+          {
+           "token": "le",
+           "id": 273,
+           "p": 0.00878
+          },
+          {
+           "token": "g",
+           "id": 70,
+           "p": 0.00728
+          },
+          {
+           "token": "ric",
+           "id": 2216,
+           "p": 0.00336
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "lder",
+           "id": 76869,
+           "p": 0.80928
+          },
+          {
+           "token": "gg",
+           "id": 14398,
+           "p": 0.12274
+          },
+          {
+           "token": "clair",
+           "id": 48172,
+           "p": 0.00703
+          },
+          {
+           "token": "ve",
+           "id": 586,
+           "p": 0.00391
+          },
+          {
+           "token": "g",
+           "id": 70,
+           "p": 0.00383
+          }
+         ]
+        },
+        {
+         "token": "berry",
+         "id": 15357,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "berry",
+           "id": 15357,
+           "p": 0.78755
+          },
+          {
+           "token": " Berry",
+           "id": 43585,
+           "p": 0.10624
+          },
+          {
+           "token": "berries",
+           "id": 35889,
+           "p": 0.02653
+          },
+          {
+           "token": "flower",
+           "id": 38753,
+           "p": 0.01578
+          },
+          {
+           "token": " Flower",
+           "id": 42686,
+           "p": 0.01414
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "berry",
+           "id": 15357,
+           "p": 0.96555
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.00927
+          },
+          {
+           "token": "flower",
+           "id": 38753,
+           "p": 0.00808
+          },
+          {
+           "token": "berries",
+           "id": 35889,
+           "p": 0.00698
+          },
+          {
+           "token": " Fruit",
+           "id": 43087,
+           "p": 0.00228
+          }
+         ]
+        },
+        {
+         "token": "</",
+         "id": 522,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.98974
+          },
+          {
+           "token": " Fruit",
+           "id": 43087,
+           "p": 0.00197
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00122
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00118
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.0004
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.98183
+          },
+          {
+           "token": " Fruit",
+           "id": 43087,
+           "p": 0.00406
+          },
+          {
+           "token": "\n",
+           "id": 198,
+           "p": 0.00141
+          },
+          {
+           "token": " Apple",
+           "id": 8162,
+           "p": 0.00128
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00096
+          }
+         ]
+        },
+        {
+         "token": "li",
+         "id": 742,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99989
+          },
+          {
+           "token": "a",
+           "id": 64,
+           "p": 1e-05
+          },
+          {
+           "token": "i",
+           "id": 72,
+           "p": 1e-05
+          },
+          {
+           "token": ">\n",
+           "id": 397,
+           "p": 1e-05
+          },
+          {
+           "token": "l",
+           "id": 75,
+           "p": 1e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99996
+          },
+          {
+           "token": "i",
+           "id": 72,
+           "p": 1e-05
+          },
+          {
+           "token": "a",
+           "id": 64,
+           "p": 1e-05
+          },
+          {
+           "token": "LI",
+           "id": 18537,
+           "p": 0.0
+          },
+          {
+           "token": "<li",
+           "id": 8812,
+           "p": 0.0
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": ">\n",
+        "id": 397,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">E",
+        "lder",
+        "berry",
+        "</",
+        "li",
+        ">\n"
+       ],
+       "drafts": [
+        {
+         "token": " ",
+         "id": 220,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.74822
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.24722
+          },
+          {
+           "token": "  \n",
+           "id": 2303,
+           "p": 0.00125
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00062
+          },
+          {
+           "token": "  ",
+           "id": 256,
+           "p": 0.00061
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.8469
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.1476
+          },
+          {
+           "token": "  \n",
+           "id": 2303,
+           "p": 0.00167
+          },
+          {
+           "token": "  ",
+           "id": 256,
+           "p": 0.00057
+          },
+          {
+           "token": "<li",
+           "id": 8812,
+           "p": 0.00044
+          }
+         ]
+        },
+        {
+         "token": " <",
+         "id": 366,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " <",
+           "id": 366,
+           "p": 0.99597
+          },
+          {
+           "token": " <!--",
+           "id": 3500,
+           "p": 0.00196
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00078
+          },
+          {
+           "token": " ...\n",
+           "id": 12236,
+           "p": 0.0004
+          },
+          {
+           "token": " <?",
+           "id": 3169,
+           "p": 0.00016
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " <",
+           "id": 366,
+           "p": 0.99761
+          },
+          {
+           "token": " <!--",
+           "id": 3500,
+           "p": 0.001
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.001
+          },
+          {
+           "token": " <?",
+           "id": 3169,
+           "p": 0.00013
+          },
+          {
+           "token": " <!--<",
+           "id": 51291,
+           "p": 4e-05
+          }
+         ]
+        },
+        {
+         "token": "li",
+         "id": 742,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99933
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 0.00021
+          },
+          {
+           "token": "div",
+           "id": 611,
+           "p": 9e-05
+          },
+          {
+           "token": "br",
+           "id": 1323,
+           "p": 6e-05
+          },
+          {
+           "token": "p",
+           "id": 79,
+           "p": 5e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99933
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 0.00016
+          },
+          {
+           "token": "br",
+           "id": 1323,
+           "p": 9e-05
+          },
+          {
+           "token": "a",
+           "id": 64,
+           "p": 6e-05
+          },
+          {
+           "token": "p",
+           "id": 79,
+           "p": 5e-05
+          }
+         ]
+        },
+        {
+         "token": ">",
+         "id": 29,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ">F",
+           "id": 46460,
+           "p": 0.58297
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.29658
+          },
+          {
+           "token": ">G",
+           "id": 70294,
+           "p": 0.06845
+          },
+          {
+           "token": ">P",
+           "id": 29478,
+           "p": 0.02514
+          },
+          {
+           "token": ">E",
+           "id": 59384,
+           "p": 0.00782
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.41386
+          },
+          {
+           "token": ">F",
+           "id": 46460,
+           "p": 0.27143
+          },
+          {
+           "token": ">G",
+           "id": 70294,
+           "p": 0.14331
+          },
+          {
+           "token": ">E",
+           "id": 59384,
+           "p": 0.04989
+          },
+          {
+           "token": ">P",
+           "id": 29478,
+           "p": 0.02239
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 3,
+       "new_token": {
+        "token": ">F",
+        "id": 46460,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " <",
+        "li",
+        ">E",
+        "lder",
+        "berry",
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">F"
+       ],
+       "drafts": [
+        {
+         "token": "ruit",
+         "id": 21026,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "ruit",
+           "id": 21026,
+           "p": 0.21257
+          },
+          {
+           "token": "ig",
+           "id": 343,
+           "p": 0.12116
+          },
+          {
+           "token": "igs",
+           "id": 14462,
+           "p": 0.08353
+          },
+          {
+           "token": "ir",
+           "id": 404,
+           "p": 0.06511
+          },
+          {
+           "token": "uchsia",
+           "id": 73391,
+           "p": 0.04394
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "ruit",
+           "id": 21026,
+           "p": 0.59337
+          },
+          {
+           "token": "le",
+           "id": 273,
+           "p": 0.04082
+          },
+          {
+           "token": "rag",
+           "id": 4101,
+           "p": 0.04061
+          },
+          {
+           "token": "igs",
+           "id": 14462,
+           "p": 0.02843
+          },
+          {
+           "token": "enn",
+           "id": 2667,
+           "p": 0.02265
+          }
+         ]
+        },
+        {
+         "token": "</",
+         "id": 522,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.34452
+          },
+          {
+           "token": " Salad",
+           "id": 63546,
+           "p": 0.21754
+          },
+          {
+           "token": " Juice",
+           "id": 65751,
+           "p": 0.03242
+          },
+          {
+           "token": "cake",
+           "id": 47384,
+           "p": 0.02677
+          },
+          {
+           "token": " Basket",
+           "id": 33117,
+           "p": 0.01929
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.32221
+          },
+          {
+           "token": "cake",
+           "id": 47384,
+           "p": 0.11264
+          },
+          {
+           "token": " Salad",
+           "id": 63546,
+           "p": 0.05457
+          },
+          {
+           "token": " Fly",
+           "id": 20182,
+           "p": 0.05268
+          },
+          {
+           "token": " Lo",
+           "id": 6485,
+           "p": 0.04659
+          }
+         ]
+        },
+        {
+         "token": "li",
+         "id": 742,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99994
+          },
+          {
+           "token": "i",
+           "id": 72,
+           "p": 1e-05
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 1e-05
+          },
+          {
+           "token": "a",
+           "id": 64,
+           "p": 1e-05
+          },
+          {
+           "token": "l",
+           "id": 75,
+           "p": 0.0
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99994
+          },
+          {
+           "token": "i",
+           "id": 72,
+           "p": 2e-05
+          },
+          {
+           "token": "a",
+           "id": 64,
+           "p": 1e-05
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 1e-05
+          },
+          {
+           "token": "l",
+           "id": 75,
+           "p": 0.0
+          }
+         ]
+        },
+        {
+         "token": ">\n",
+         "id": 397,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ">\n",
+           "id": 397,
+           "p": 0.95588
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.04026
+          },
+          {
+           "token": ">\n\n",
+           "id": 1339,
+           "p": 0.00305
+          },
+          {
+           "token": ">\n\n\n",
+           "id": 10370,
+           "p": 0.0002
+          },
+          {
+           "token": "><!--",
+           "id": 13301,
+           "p": 0.00016
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ">\n",
+           "id": 397,
+           "p": 0.97946
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.01711
+          },
+          {
+           "token": ">\n\n",
+           "id": 1339,
+           "p": 0.00277
+          },
+          {
+           "token": "></",
+           "id": 1472,
+           "p": 0.00016
+          },
+          {
+           "token": "><",
+           "id": 1784,
+           "p": 0.00015
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " ",
+        "id": 220,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">F",
+        "ruit",
+        "</",
+        "li",
+        ">\n",
+        " "
+       ],
+       "drafts": [
+        {
+         "token": " <",
+         "id": 366,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " <",
+           "id": 366,
+           "p": 0.99552
+          },
+          {
+           "token": " <!--",
+           "id": 3500,
+           "p": 0.00259
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00081
+          },
+          {
+           "token": " ...\n",
+           "id": 12236,
+           "p": 0.00022
+          },
+          {
+           "token": " <?",
+           "id": 3169,
+           "p": 0.00018
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " <",
+           "id": 366,
+           "p": 0.99724
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00137
+          },
+          {
+           "token": " <!--",
+           "id": 3500,
+           "p": 0.001
+          },
+          {
+           "token": " <?",
+           "id": 3169,
+           "p": 0.00016
+          },
+          {
+           "token": " <!--<",
+           "id": 51291,
+           "p": 4e-05
+          }
+         ]
+        },
+        {
+         "token": "li",
+         "id": 742,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99817
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 0.00097
+          },
+          {
+           "token": "div",
+           "id": 611,
+           "p": 0.00019
+          },
+          {
+           "token": "ol",
+           "id": 337,
+           "p": 0.00011
+          },
+          {
+           "token": "br",
+           "id": 1323,
+           "p": 9e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99908
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 0.00035
+          },
+          {
+           "token": "br",
+           "id": 1323,
+           "p": 0.00011
+          },
+          {
+           "token": "p",
+           "id": 79,
+           "p": 7e-05
+          },
+          {
+           "token": "ol",
+           "id": 337,
+           "p": 6e-05
+          }
+         ]
+        },
+        {
+         "token": ">G",
+         "id": 70294,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ">G",
+           "id": 70294,
+           "p": 0.80836
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.15478
+          },
+          {
+           "token": ">P",
+           "id": 29478,
+           "p": 0.01242
+          },
+          {
+           "token": ">F",
+           "id": 46460,
+           "p": 0.0054
+          },
+          {
+           "token": ">M",
+           "id": 37432,
+           "p": 0.00379
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ">G",
+           "id": 70294,
+           "p": 0.37425
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.32005
+          },
+          {
+           "token": ">F",
+           "id": 46460,
+           "p": 0.09623
+          },
+          {
+           "token": ">L",
+           "id": 55600,
+           "p": 0.03868
+          },
+          {
+           "token": ">P",
+           "id": 29478,
+           "p": 0.03374
+          }
+         ]
+        },
+        {
+         "token": "rape",
+         "id": 19842,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "rape",
+           "id": 19842,
+           "p": 0.79984
+          },
+          {
+           "token": "rap",
+           "id": 4611,
+           "p": 0.15215
+          },
+          {
+           "token": "inger",
+           "id": 5137,
+           "p": 0.01867
+          },
+          {
+           "token": "ala",
+           "id": 6053,
+           "p": 0.00419
+          },
+          {
+           "token": "ram",
+           "id": 2396,
+           "p": 0.00276
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "rape",
+           "id": 19842,
+           "p": 0.70945
+          },
+          {
+           "token": "rap",
+           "id": 4611,
+           "p": 0.15863
+          },
+          {
+           "token": "inger",
+           "id": 5137,
+           "p": 0.01623
+          },
+          {
+           "token": "arden",
+           "id": 8341,
+           "p": 0.01245
+          },
+          {
+           "token": "an",
+           "id": 276,
+           "p": 0.01181
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": "</",
+        "id": 522,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        "li",
+        ">F",
+        "ruit",
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">G",
+        "rape",
+        "</"
+       ],
+       "drafts": [
+        {
+         "token": "li",
+         "id": 742,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99999
+          },
+          {
+           "token": "Li",
+           "id": 45421,
+           "p": 0.0
+          },
+          {
+           "token": "span",
+           "id": 1480,
+           "p": 0.0
+          },
+          {
+           "token": "i",
+           "id": 72,
+           "p": 0.0
+          },
+          {
+           "token": "LI",
+           "id": 18537,
+           "p": 0.0
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99999
+          },
+          {
+           "token": "i",
+           "id": 72,
+           "p": 0.0
+          },
+          {
+           "token": "<li",
+           "id": 8812,
+           "p": 0.0
+          },
+          {
+           "token": "LI",
+           "id": 18537,
+           "p": 0.0
+          },
+          {
+           "token": " li",
+           "id": 898,
+           "p": 0.0
+          }
+         ]
+        },
+        {
+         "token": ">\n",
+         "id": 397,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ">\n",
+           "id": 397,
+           "p": 0.97937
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.01913
+          },
+          {
+           "token": ">\n\n",
+           "id": 1339,
+           "p": 0.00124
+          },
+          {
+           "token": ">\n\n\n",
+           "id": 10370,
+           "p": 6e-05
+          },
+          {
+           "token": "><",
+           "id": 1784,
+           "p": 5e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ">\n",
+           "id": 397,
+           "p": 0.99158
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.00695
+          },
+          {
+           "token": ">\n\n",
+           "id": 1339,
+           "p": 0.0012
+          },
+          {
+           "token": ">\n\n\n",
+           "id": 10370,
+           "p": 6e-05
+          },
+          {
+           "token": "><",
+           "id": 1784,
+           "p": 6e-05
+          }
+         ]
+        },
+        {
+         "token": " ",
+         "id": 220,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.90851
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.08953
+          },
+          {
+           "token": "  \n",
+           "id": 2303,
+           "p": 0.00049
+          },
+          {
+           "token": "  ",
+           "id": 256,
+           "p": 0.00031
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00027
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.92948
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.06725
+          },
+          {
+           "token": "  \n",
+           "id": 2303,
+           "p": 0.00089
+          },
+          {
+           "token": "  ",
+           "id": 256,
+           "p": 0.00043
+          },
+          {
+           "token": "   ",
+           "id": 262,
+           "p": 0.0003
+          }
+         ]
+        },
+        {
+         "token": " <",
+         "id": 366,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " <",
+           "id": 366,
+           "p": 0.99884
+          },
+          {
+           "token": " <!--",
+           "id": 3500,
+           "p": 0.00053
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00026
+          },
+          {
+           "token": " ...\n",
+           "id": 12236,
+           "p": 0.0001
+          },
+          {
+           "token": " <?",
+           "id": 3169,
+           "p": 4e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " <",
+           "id": 366,
+           "p": 0.99882
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00056
+          },
+          {
+           "token": " <!--",
+           "id": 3500,
+           "p": 0.00046
+          },
+          {
+           "token": " <?",
+           "id": 3169,
+           "p": 5e-05
+          },
+          {
+           "token": " <!--<",
+           "id": 51291,
+           "p": 3e-05
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": "li",
+        "id": 742,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">G",
+        "rape",
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li"
+       ],
+       "drafts": [
+        {
+         "token": ">",
+         "id": 29,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ">H",
+           "id": 60500,
+           "p": 0.80835
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.15913
+          },
+          {
+           "token": ">P",
+           "id": 29478,
+           "p": 0.00833
+          },
+          {
+           "token": ">K",
+           "id": 53300,
+           "p": 0.00701
+          },
+          {
+           "token": ">G",
+           "id": 70294,
+           "p": 0.00601
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.31381
+          },
+          {
+           "token": ">H",
+           "id": 60500,
+           "p": 0.2872
+          },
+          {
+           "token": ">G",
+           "id": 70294,
+           "p": 0.08105
+          },
+          {
+           "token": ">L",
+           "id": 55600,
+           "p": 0.07476
+          },
+          {
+           "token": ">K",
+           "id": 53300,
+           "p": 0.05079
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": ">H",
+        "id": 60500,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " ",
+        " <",
+        "li",
+        ">G",
+        "rape",
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">H"
+       ],
+       "drafts": [
+        {
+         "token": "oney",
+         "id": 2534,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "oney",
+           "id": 2534,
+           "p": 0.83709
+          },
+          {
+           "token": "ib",
+           "id": 579,
+           "p": 0.03488
+          },
+          {
+           "token": "uckle",
+           "id": 55975,
+           "p": 0.02152
+          },
+          {
+           "token": "one",
+           "id": 603,
+           "p": 0.01551
+          },
+          {
+           "token": "aban",
+           "id": 38165,
+           "p": 0.01095
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "oney",
+           "id": 2534,
+           "p": 0.67643
+          },
+          {
+           "token": "olly",
+           "id": 8618,
+           "p": 0.04313
+          },
+          {
+           "token": "az",
+           "id": 1370,
+           "p": 0.03761
+          },
+          {
+           "token": "ib",
+           "id": 579,
+           "p": 0.02938
+          },
+          {
+           "token": "aw",
+           "id": 672,
+           "p": 0.02692
+          }
+         ]
+        },
+        {
+         "token": "d",
+         "id": 67,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "d",
+           "id": 67,
+           "p": 0.91386
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.04278
+          },
+          {
+           "token": "berry",
+           "id": 15357,
+           "p": 0.00794
+          },
+          {
+           "token": " Dew",
+           "id": 49300,
+           "p": 0.00709
+          },
+          {
+           "token": " Apple",
+           "id": 8162,
+           "p": 0.00528
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "d",
+           "id": 67,
+           "p": 0.42884
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.4239
+          },
+          {
+           "token": "cr",
+           "id": 5082,
+           "p": 0.02619
+          },
+          {
+           "token": "comb",
+           "id": 21873,
+           "p": 0.01441
+          },
+          {
+           "token": " Apple",
+           "id": 8162,
+           "p": 0.00607
+          }
+         ]
+        },
+        {
+         "token": "ew",
+         "id": 365,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "ew",
+           "id": 365,
+           "p": 0.99962
+          },
+          {
+           "token": "ri",
+           "id": 461,
+           "p": 0.0001
+          },
+          {
+           "token": "ews",
+           "id": 27744,
+           "p": 6e-05
+          },
+          {
+           "token": "ome",
+           "id": 635,
+           "p": 4e-05
+          },
+          {
+           "token": "ell",
+           "id": 613,
+           "p": 3e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "ew",
+           "id": 365,
+           "p": 0.99129
+          },
+          {
+           "token": "ews",
+           "id": 27744,
+           "p": 0.00427
+          },
+          {
+           "token": "rops",
+           "id": 3702,
+           "p": 0.00147
+          },
+          {
+           "token": "ri",
+           "id": 461,
+           "p": 0.0014
+          },
+          {
+           "token": "ive",
+           "id": 533,
+           "p": 0.00012
+          }
+         ]
+        },
+        {
+         "token": "</",
+         "id": 522,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.92698
+          },
+          {
+           "token": " Mel",
+           "id": 10978,
+           "p": 0.05974
+          },
+          {
+           "token": " mel",
+           "id": 10581,
+           "p": 0.003
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.001
+          },
+          {
+           "token": " M",
+           "id": 386,
+           "p": 0.00091
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.95242
+          },
+          {
+           "token": " Mel",
+           "id": 10978,
+           "p": 0.02327
+          },
+          {
+           "token": " mel",
+           "id": 10581,
+           "p": 0.00331
+          },
+          {
+           "token": "<br",
+           "id": 9480,
+           "p": 0.00206
+          },
+          {
+           "token": " Apple",
+           "id": 8162,
+           "p": 0.00176
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": "li",
+        "id": 742,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">H",
+        "oney",
+        "d",
+        "ew",
+        "</",
+        "li"
+       ],
+       "drafts": [
+        {
+         "token": ">\n",
+         "id": 397,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": ">\n",
+           "id": 397,
+           "p": 0.98028
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.01872
+          },
+          {
+           "token": ">\n\n",
+           "id": 1339,
+           "p": 0.00083
+          },
+          {
+           "token": ">\n\n\n",
+           "id": 10370,
+           "p": 4e-05
+          },
+          {
+           "token": "><",
+           "id": 1784,
+           "p": 3e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ">\n",
+           "id": 397,
+           "p": 0.99306
+          },
+          {
+           "token": ">",
+           "id": 29,
+           "p": 0.00563
+          },
+          {
+           "token": ">\n\n",
+           "id": 1339,
+           "p": 0.00109
+          },
+          {
+           "token": ">\n\n\n",
+           "id": 10370,
+           "p": 5e-05
+          },
+          {
+           "token": "><",
+           "id": 1784,
+           "p": 4e-05
+          }
+         ]
+        },
+        {
+         "token": " ",
+         "id": 220,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.92716
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.07108
+          },
+          {
+           "token": "  \n",
+           "id": 2303,
+           "p": 0.00047
+          },
+          {
+           "token": "  ",
+           "id": 256,
+           "p": 0.00025
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00023
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.9407
+          },
+          {
+           "token": "</",
+           "id": 522,
+           "p": 0.05685
+          },
+          {
+           "token": "  \n",
+           "id": 2303,
+           "p": 0.00059
+          },
+          {
+           "token": "<li",
+           "id": 8812,
+           "p": 0.0003
+          },
+          {
+           "token": "  ",
+           "id": 256,
+           "p": 0.00026
+          }
+         ]
+        },
+        {
+         "token": " <",
+         "id": 366,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": " <",
+           "id": 366,
+           "p": 0.99904
+          },
+          {
+           "token": " <!--",
+           "id": 3500,
+           "p": 0.00045
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00024
+          },
+          {
+           "token": " ...\n",
+           "id": 12236,
+           "p": 7e-05
+          },
+          {
+           "token": " <?",
+           "id": 3169,
+           "p": 4e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " <",
+           "id": 366,
+           "p": 0.99876
+          },
+          {
+           "token": " </",
+           "id": 690,
+           "p": 0.00063
+          },
+          {
+           "token": " <!--",
+           "id": 3500,
+           "p": 0.00045
+          },
+          {
+           "token": " <?",
+           "id": 3169,
+           "p": 5e-05
+          },
+          {
+           "token": " <!--<",
+           "id": 51291,
+           "p": 2e-05
+          }
+         ]
+        },
+        {
+         "token": "li",
+         "id": 742,
+         "accepted": true,
+         "p_target": 1.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99986
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 4e-05
+          },
+          {
+           "token": "div",
+           "id": 611,
+           "p": 2e-05
+          },
+          {
+           "token": "p",
+           "id": 79,
+           "p": 1e-05
+          },
+          {
+           "token": "br",
+           "id": 1323,
+           "p": 1e-05
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "li",
+           "id": 742,
+           "p": 0.99966
+          },
+          {
+           "token": "ul",
+           "id": 360,
+           "p": 8e-05
+          },
+          {
+           "token": "br",
+           "id": 1323,
+           "p": 5e-05
+          },
+          {
+           "token": "p",
+           "id": 79,
+           "p": 2e-05
+          },
+          {
+           "token": "a",
+           "id": 64,
+           "p": 2e-05
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": ">",
+        "id": 29,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        "li",
+        ">H",
+        "oney",
+        "d",
+        "ew",
+        "</",
+        "li",
+        ">\n",
+        " ",
+        " <",
+        "li",
+        ">"
+       ],
+       "drafts": [
+        {
+         "token": "Jack",
+         "id": 32631,
+         "accepted": false,
+         "p_target": 0.0,
+         "q_draft": 1.0,
+         "r": null,
+         "target_top": [
+          {
+           "token": "Ice",
+           "id": 51330,
+           "p": 0.26097
+          },
+          {
+           "token": "Jack",
+           "id": 32631,
+           "p": 0.25269
+          },
+          {
+           "token": "Im",
+           "id": 1427,
+           "p": 0.22421
+          },
+          {
+           "token": "Indian",
+           "id": 47564,
+           "p": 0.05066
+          },
+          {
+           "token": "Ind",
+           "id": 1425,
+           "p": 0.04348
+          }
+         ],
+         "draft_top": [
+          {
+           "token": "Jack",
+           "id": 32631,
+           "p": 0.56382
+          },
+          {
+           "token": "Ice",
+           "id": 51330,
+           "p": 0.11637
+          },
+          {
+           "token": "Orange",
+           "id": 41969,
+           "p": 0.04015
+          },
+          {
+           "token": "Ip",
+           "id": 23378,
+           "p": 0.01659
+          },
+          {
+           "token": "Jer",
+           "id": 43957,
+           "p": 0.01544
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": "Ice",
+        "id": 51330,
+        "kind": "correction"
+       }
+      }
+     ]
+    },
+    {
+     "mode": "sampling",
+     "temperature": 0.8,
+     "category": "medium",
+     "prompt_index": 0,
+     "prompt": "The Danube is the second-longest river in Europe. It flows through",
+     "k": 4,
+     "steps": [
+      {
+       "context_tail": [
+        " is",
+        " the",
+        " second",
+        "-long",
+        "est",
+        " river",
+        " in",
+        " Europe",
+        ".",
+        " It",
+        " flows",
+        " through"
+       ],
+       "drafts": [
+        {
+         "token": " sixteen",
+         "id": 58039,
+         "accepted": false,
+         "p_target": 0.00041,
+         "q_draft": 0.0008,
+         "r": 0.90003,
+         "target_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.27039
+          },
+          {
+           "token": " Germany",
+           "id": 9856,
+           "p": 0.10098
+          },
+          {
+           "token": " ten",
+           "id": 5779,
+           "p": 0.09454
+          },
+          {
+           "token": " eight",
+           "id": 8063,
+           "p": 0.05459
+          },
+          {
+           "token": " nine",
+           "id": 11627,
+           "p": 0.05155
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.30037
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.10714
+          },
+          {
+           "token": " six",
+           "id": 4743,
+           "p": 0.06536
+          },
+          {
+           "token": " nine",
+           "id": 11627,
+           "p": 0.04767
+          },
+          {
+           "token": " several",
+           "id": 3807,
+           "p": 0.04108
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": " ten",
+        "id": 5779,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " the",
+        " second",
+        "-long",
+        "est",
+        " river",
+        " in",
+        " Europe",
+        ".",
+        " It",
+        " flows",
+        " through",
+        " ten"
+       ],
+       "drafts": [
+        {
+         "token": " countries",
+         "id": 5837,
+         "accepted": true,
+         "p_target": 0.91962,
+         "q_draft": 0.9111,
+         "r": 0.92098,
+         "target_top": [
+          {
+           "token": " countries",
+           "id": 5837,
+           "p": 0.82891
+          },
+          {
+           "token": " European",
+           "id": 7513,
+           "p": 0.07669
+          },
+          {
+           "token": " nations",
+           "id": 16675,
+           "p": 0.02454
+          },
+          {
+           "token": " different",
+           "id": 2155,
+           "p": 0.02042
+          },
+          {
+           "token": " of",
+           "id": 315,
+           "p": 0.01449
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " countries",
+           "id": 5837,
+           "p": 0.81
+          },
+          {
+           "token": " European",
+           "id": 7513,
+           "p": 0.07986
+          },
+          {
+           "token": " nations",
+           "id": 16675,
+           "p": 0.02608
+          },
+          {
+           "token": " states",
+           "id": 5302,
+           "p": 0.02547
+          },
+          {
+           "token": " different",
+           "id": 2155,
+           "p": 0.00644
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": false,
+         "p_target": 0.28647,
+         "q_draft": 0.40047,
+         "r": 0.98194,
+         "target_top": [
+          {
+           "token": ":",
+           "id": 25,
+           "p": 0.29348
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.23884
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.1057
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.09197
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.05564
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.3004
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.14314
+          },
+          {
+           "token": ":",
+           "id": 25,
+           "p": 0.11182
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.09963
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.0899
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 1,
+       "new_token": {
+        "token": ":",
+        "id": 25,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        "-long",
+        "est",
+        " river",
+        " in",
+        " Europe",
+        ".",
+        " It",
+        " flows",
+        " through",
+        " ten",
+        " countries",
+        ":"
+       ],
+       "drafts": [
+        {
+         "token": " Serbia",
+         "id": 58714,
+         "accepted": false,
+         "p_target": 0.00082,
+         "q_draft": 0.0238,
+         "r": 0.41369,
+         "target_top": [
+          {
+           "token": " Germany",
+           "id": 9856,
+           "p": 0.37655
+          },
+          {
+           "token": " Austria",
+           "id": 34898,
+           "p": 0.21049
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.12579
+          },
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.12339
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.01647
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.18239
+          },
+          {
+           "token": " Austria",
+           "id": 34898,
+           "p": 0.17177
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.08572
+          },
+          {
+           "token": " Germany",
+           "id": 9856,
+           "p": 0.07891
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.04485
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": " Germany",
+        "id": 9856,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        "est",
+        " river",
+        " in",
+        " Europe",
+        ".",
+        " It",
+        " flows",
+        " through",
+        " ten",
+        " countries",
+        ":",
+        " Germany"
+       ],
+       "drafts": [
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.94215,
+         "q_draft": 0.94099,
+         "r": 0.19531,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.88938
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.08987
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.0056
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00368
+          },
+          {
+           "token": " [",
+           "id": 508,
+           "p": 0.0012
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.88001
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.08577
+          },
+          {
+           "token": " in",
+           "id": 304,
+           "p": 0.00715
+          },
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.00511
+          },
+          {
+           "token": ";",
+           "id": 26,
+           "p": 0.00445
+          }
+         ]
+        },
+        {
+         "token": " Austria",
+         "id": 34898,
+         "accepted": true,
+         "p_target": 0.98923,
+         "q_draft": 0.68964,
+         "r": 0.43544,
+         "target_top": [
+          {
+           "token": " Austria",
+           "id": 34898,
+           "p": 0.96121
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.01202
+          },
+          {
+           "token": " Slovakia",
+           "id": 80685,
+           "p": 0.00584
+          },
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.00491
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.00405
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Austria",
+           "id": 34898,
+           "p": 0.55344
+          },
+          {
+           "token": " Poland",
+           "id": 27602,
+           "p": 0.09255
+          },
+          {
+           "token": " Slovakia",
+           "id": 80685,
+           "p": 0.09247
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.08964
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.05796
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99675,
+         "q_draft": 0.99513,
+         "r": 0.29804,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98617
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00711
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00316
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.00068
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.00059
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.97956
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00691
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00568
+          },
+          {
+           "token": "-H",
+           "id": 11278,
+           "p": 0.00308
+          },
+          {
+           "token": ",\n",
+           "id": 345,
+           "p": 0.00061
+          }
+         ]
+        },
+        {
+         "token": " Slovakia",
+         "id": 80685,
+         "accepted": true,
+         "p_target": 0.92862,
+         "q_draft": 0.62813,
+         "r": 0.45477,
+         "target_top": [
+          {
+           "token": " Slovakia",
+           "id": 80685,
+           "p": 0.85086
+          },
+          {
+           "token": " Switzerland",
+           "id": 29121,
+           "p": 0.06387
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.03746
+          },
+          {
+           "token": " Czech",
+           "id": 33150,
+           "p": 0.01642
+          },
+          {
+           "token": " Slovenia",
+           "id": 78217,
+           "p": 0.00916
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Slovakia",
+           "id": 80685,
+           "p": 0.54055
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.30039
+          },
+          {
+           "token": " Croatia",
+           "id": 57211,
+           "p": 0.02434
+          },
+          {
+           "token": " Czech",
+           "id": 33150,
+           "p": 0.02367
+          },
+          {
+           "token": " Slovenia",
+           "id": 78217,
+           "p": 0.01847
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": ",",
+        "id": 11,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        " It",
+        " flows",
+        " through",
+        " ten",
+        " countries",
+        ":",
+        " Germany",
+        ",",
+        " Austria",
+        ",",
+        " Slovakia",
+        ","
+       ],
+       "drafts": [
+        {
+         "token": " Hungary",
+         "id": 42776,
+         "accepted": true,
+         "p_target": 0.91032,
+         "q_draft": 0.86164,
+         "r": 0.78393,
+         "target_top": [
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.81749
+          },
+          {
+           "token": " Czech",
+           "id": 33150,
+           "p": 0.05221
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.04111
+          },
+          {
+           "token": " Croatia",
+           "id": 57211,
+           "p": 0.03702
+          },
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.02233
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.73728
+          },
+          {
+           "token": " Czech",
+           "id": 33150,
+           "p": 0.07346
+          },
+          {
+           "token": " Croatia",
+           "id": 57211,
+           "p": 0.04873
+          },
+          {
+           "token": " Slovenia",
+           "id": 78217,
+           "p": 0.02876
+          },
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.02728
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99823,
+         "q_draft": 0.9954,
+         "r": 0.36854,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.99123
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.0037
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00274
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.0004
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00022
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.9817
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00898
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00502
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.00047
+          },
+          {
+           "token": ",\n",
+           "id": 345,
+           "p": 0.00044
+          }
+         ]
+        },
+        {
+         "token": " Romania",
+         "id": 46049,
+         "accepted": true,
+         "p_target": 0.06632,
+         "q_draft": 0.46446,
+         "r": 0.13312,
+         "target_top": [
+          {
+           "token": " Croatia",
+           "id": 57211,
+           "p": 0.79199
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.09989
+          },
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.04281
+          },
+          {
+           "token": " Serbia",
+           "id": 58714,
+           "p": 0.03779
+          },
+          {
+           "token": " Czech",
+           "id": 33150,
+           "p": 0.01286
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.41421
+          },
+          {
+           "token": " Croatia",
+           "id": 57211,
+           "p": 0.36574
+          },
+          {
+           "token": " Serbia",
+           "id": 58714,
+           "p": 0.07733
+          },
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.07298
+          },
+          {
+           "token": " Bulgaria",
+           "id": 58719,
+           "p": 0.02088
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99668,
+         "q_draft": 0.99706,
+         "r": 0.172,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98693
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00867
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00177
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.00065
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00043
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98603
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00466
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00356
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.00226
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00047
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " Croatia",
+        "id": 57211,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        ":",
+        " Germany",
+        ",",
+        " Austria",
+        ",",
+        " Slovakia",
+        ",",
+        " Hungary",
+        ",",
+        " Romania",
+        ",",
+        " Croatia"
+       ],
+       "drafts": [
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99898,
+         "q_draft": 0.99596,
+         "r": 0.11511,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.99458
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00272
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00151
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.00028
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00011
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98335
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00728
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00549
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00039
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.00032
+          }
+         ]
+        },
+        {
+         "token": " Serbia",
+         "id": 58714,
+         "accepted": true,
+         "p_target": 0.97833,
+         "q_draft": 0.89986,
+         "r": 0.64964,
+         "target_top": [
+          {
+           "token": " Serbia",
+           "id": 58714,
+           "p": 0.93708
+          },
+          {
+           "token": " Slovenia",
+           "id": 78217,
+           "p": 0.02113
+          },
+          {
+           "token": " Bulgaria",
+           "id": 58719,
+           "p": 0.01869
+          },
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.00933
+          },
+          {
+           "token": " Czech",
+           "id": 33150,
+           "p": 0.00267
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Serbia",
+           "id": 58714,
+           "p": 0.82599
+          },
+          {
+           "token": " Slovenia",
+           "id": 78217,
+           "p": 0.0816
+          },
+          {
+           "token": " Bulgaria",
+           "id": 58719,
+           "p": 0.07524
+          },
+          {
+           "token": " Bosnia",
+           "id": 76328,
+           "p": 0.0119
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00111
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99275,
+         "q_draft": 0.98955,
+         "r": 0.23987,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.97622
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.01598
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00365
+          },
+          {
+           "token": ",B",
+           "id": 8161,
+           "p": 0.0008
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.00066
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.97016
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.02391
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00176
+          },
+          {
+           "token": "/C",
+           "id": 11295,
+           "p": 0.00037
+          },
+          {
+           "token": "/",
+           "id": 14,
+           "p": 0.00032
+          }
+         ]
+        },
+        {
+         "token": " Bosnia",
+         "id": 76328,
+         "accepted": false,
+         "p_target": 0.0031,
+         "q_draft": 0.02475,
+         "r": 0.84523,
+         "target_top": [
+          {
+           "token": " Bulgaria",
+           "id": 58719,
+           "p": 0.83124
+          },
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.05676
+          },
+          {
+           "token": " Slovenia",
+           "id": 78217,
+           "p": 0.03573
+          },
+          {
+           "token": " Mold",
+           "id": 54163,
+           "p": 0.01978
+          },
+          {
+           "token": " Poland",
+           "id": 27602,
+           "p": 0.01117
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Bulgaria",
+           "id": 58719,
+           "p": 0.82976
+          },
+          {
+           "token": " Mont",
+           "id": 9795,
+           "p": 0.06605
+          },
+          {
+           "token": " Bosnia",
+           "id": 76328,
+           "p": 0.04632
+          },
+          {
+           "token": " Slovenia",
+           "id": 78217,
+           "p": 0.04018
+          },
+          {
+           "token": " North",
+           "id": 4787,
+           "p": 0.00363
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 3,
+       "new_token": {
+        "token": " Bulgaria",
+        "id": 58719,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        ",",
+        " Slovakia",
+        ",",
+        " Hungary",
+        ",",
+        " Romania",
+        ",",
+        " Croatia",
+        ",",
+        " Serbia",
+        ",",
+        " Bulgaria"
+       ],
+       "drafts": [
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.99739,
+         "q_draft": 0.99784,
+         "r": 0.75265,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98985
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00768
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00099
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.00043
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00028
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.98981
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00486
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00269
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00034
+          },
+          {
+           "token": ";",
+           "id": 26,
+           "p": 0.00033
+          }
+         ]
+        },
+        {
+         "token": " North",
+         "id": 4787,
+         "accepted": false,
+         "p_target": 0.00014,
+         "q_draft": 0.19468,
+         "r": 0.12105,
+         "target_top": [
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.5199
+          },
+          {
+           "token": " Mold",
+           "id": 54163,
+           "p": 0.26644
+          },
+          {
+           "token": " Czech",
+           "id": 33150,
+           "p": 0.05123
+          },
+          {
+           "token": " Poland",
+           "id": 27602,
+           "p": 0.05015
+          },
+          {
+           "token": " Slovenia",
+           "id": 78217,
+           "p": 0.03091
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Mold",
+           "id": 54163,
+           "p": 0.38309
+          },
+          {
+           "token": " Mont",
+           "id": 9795,
+           "p": 0.22669
+          },
+          {
+           "token": " North",
+           "id": 4787,
+           "p": 0.19247
+          },
+          {
+           "token": " Macedonia",
+           "id": 76409,
+           "p": 0.04549
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.02316
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 1,
+       "new_token": {
+        "token": " Czech",
+        "id": 33150,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        ",",
+        " Hungary",
+        ",",
+        " Romania",
+        ",",
+        " Croatia",
+        ",",
+        " Serbia",
+        ",",
+        " Bulgaria",
+        ",",
+        " Czech"
+       ],
+       "drafts": [
+        {
+         "token": " Republic",
+         "id": 5429,
+         "accepted": true,
+         "p_target": 0.94638,
+         "q_draft": 0.99595,
+         "r": 0.20254,
+         "target_top": [
+          {
+           "token": " Republic",
+           "id": 5429,
+           "p": 0.88747
+          },
+          {
+           "token": "ia",
+           "id": 685,
+           "p": 0.06559
+          },
+          {
+           "token": "os",
+           "id": 436,
+           "p": 0.0268
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.00595
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.00496
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Republic",
+           "id": 5429,
+           "p": 0.98274
+          },
+          {
+           "token": "ia",
+           "id": 685,
+           "p": 0.00735
+          },
+          {
+           "token": " republic",
+           "id": 34444,
+           "p": 0.00342
+          },
+          {
+           "token": "os",
+           "id": 436,
+           "p": 0.00206
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.0011
+          }
+         ]
+        },
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.57261,
+         "q_draft": 0.66372,
+         "r": 0.0218,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.55572
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.43889
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.00275
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00064
+          },
+          {
+           "token": "and",
+           "id": 437,
+           "p": 0.00026
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.62673
+          },
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.36061
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.0087
+          },
+          {
+           "token": " ,",
+           "id": 1154,
+           "p": 0.00072
+          },
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.00072
+          }
+         ]
+        },
+        {
+         "token": " and",
+         "id": 323,
+         "accepted": true,
+         "p_target": 0.94084,
+         "q_draft": 0.98231,
+         "r": 0.35467,
+         "target_top": [
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.8594
+          },
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.03894
+          },
+          {
+           "token": " Poland",
+           "id": 27602,
+           "p": 0.03012
+          },
+          {
+           "token": " Slovakia",
+           "id": 80685,
+           "p": 0.02892
+          },
+          {
+           "token": " Slovenia",
+           "id": 78217,
+           "p": 0.01154
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " and",
+           "id": 323,
+           "p": 0.93778
+          },
+          {
+           "token": " Poland",
+           "id": 27602,
+           "p": 0.01735
+          },
+          {
+           "token": " Mold",
+           "id": 54163,
+           "p": 0.00895
+          },
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.00513
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.00505
+          }
+         ]
+        },
+        {
+         "token": " Hungary",
+         "id": 42776,
+         "accepted": false,
+         "p_target": 0.00107,
+         "q_draft": 0.11483,
+         "r": 0.32958,
+         "target_top": [
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.57663
+          },
+          {
+           "token": " Mold",
+           "id": 54163,
+           "p": 0.215
+          },
+          {
+           "token": " Poland",
+           "id": 27602,
+           "p": 0.13175
+          },
+          {
+           "token": " Slovenia",
+           "id": 78217,
+           "p": 0.02945
+          },
+          {
+           "token": " Turkey",
+           "id": 17009,
+           "p": 0.01064
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " Ukraine",
+           "id": 18753,
+           "p": 0.20707
+          },
+          {
+           "token": " Romania",
+           "id": 46049,
+           "p": 0.14601
+          },
+          {
+           "token": " Mold",
+           "id": 54163,
+           "p": 0.13833
+          },
+          {
+           "token": " Hungary",
+           "id": 42776,
+           "p": 0.10898
+          },
+          {
+           "token": " Poland",
+           "id": 27602,
+           "p": 0.09608
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 3,
+       "new_token": {
+        "token": " Ukraine",
+        "id": 18753,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        ",",
+        " Croatia",
+        ",",
+        " Serbia",
+        ",",
+        " Bulgaria",
+        ",",
+        " Czech",
+        " Republic",
+        ",",
+        " and",
+        " Ukraine"
+       ],
+       "drafts": [
+        {
+         "token": ".",
+         "id": 13,
+         "accepted": true,
+         "p_target": 0.91255,
+         "q_draft": 0.90169,
+         "r": 0.79438,
+         "target_top": [
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.82152
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.06882
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.04604
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.02025
+          },
+          {
+           "token": ".\n\n",
+           "id": 382,
+           "p": 0.01724
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ".",
+           "id": 13,
+           "p": 0.79551
+          },
+          {
+           "token": ".\n",
+           "id": 624,
+           "p": 0.05102
+          },
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.04819
+          },
+          {
+           "token": " (",
+           "id": 320,
+           "p": 0.03761
+          },
+          {
+           "token": ".\n\n",
+           "id": 382,
+           "p": 0.03065
+          }
+         ]
+        },
+        {
+         "token": " On",
+         "id": 1913,
+         "accepted": true,
+         "p_target": 0.00573,
+         "q_draft": 0.00223,
+         "r": 0.08574,
+         "target_top": [
+          {
+           "token": " The",
+           "id": 576,
+           "p": 0.32863
+          },
+          {
+           "token": " It",
+           "id": 1084,
+           "p": 0.17967
+          },
+          {
+           "token": " Its",
+           "id": 11445,
+           "p": 0.08643
+          },
+          {
+           "token": " In",
+           "id": 758,
+           "p": 0.04822
+          },
+          {
+           "token": " At",
+           "id": 2411,
+           "p": 0.0216
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " The",
+           "id": 576,
+           "p": 0.30492
+          },
+          {
+           "token": " It",
+           "id": 1084,
+           "p": 0.26453
+          },
+          {
+           "token": " Its",
+           "id": 11445,
+           "p": 0.08493
+          },
+          {
+           "token": " In",
+           "id": 758,
+           "p": 0.0366
+          },
+          {
+           "token": " At",
+           "id": 2411,
+           "p": 0.01214
+          }
+         ]
+        },
+        {
+         "token": " average",
+         "id": 5461,
+         "accepted": false,
+         "p_target": 0.19498,
+         "q_draft": 0.28817,
+         "r": 0.91771,
+         "target_top": [
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.23565
+          },
+          {
+           "token": " its",
+           "id": 1181,
+           "p": 0.18687
+          },
+          {
+           "token": " average",
+           "id": 5461,
+           "p": 0.1603
+          },
+          {
+           "token": " this",
+           "id": 419,
+           "p": 0.05112
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.04732
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.29796
+          },
+          {
+           "token": " average",
+           "id": 5461,
+           "p": 0.24584
+          },
+          {
+           "token": " its",
+           "id": 1181,
+           "p": 0.19771
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.04868
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.02996
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 2,
+       "new_token": {
+        "token": " this",
+        "id": 419,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        " Serbia",
+        ",",
+        " Bulgaria",
+        ",",
+        " Czech",
+        " Republic",
+        ",",
+        " and",
+        " Ukraine",
+        ".",
+        " On",
+        " this"
+       ],
+       "drafts": [
+        {
+         "token": " map",
+         "id": 2415,
+         "accepted": false,
+         "p_target": 0.09098,
+         "q_draft": 0.38328,
+         "r": 0.77437,
+         "target_top": [
+          {
+           "token": " page",
+           "id": 2150,
+           "p": 0.11878
+          },
+          {
+           "token": " route",
+           "id": 6021,
+           "p": 0.09887
+          },
+          {
+           "token": " trip",
+           "id": 8411,
+           "p": 0.0811
+          },
+          {
+           "token": " map",
+           "id": 2415,
+           "p": 0.06865
+          },
+          {
+           "token": " river",
+           "id": 14796,
+           "p": 0.05205
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " page",
+           "id": 2150,
+           "p": 0.36705
+          },
+          {
+           "token": " map",
+           "id": 2415,
+           "p": 0.30846
+          },
+          {
+           "token": " river",
+           "id": 14796,
+           "p": 0.04453
+          },
+          {
+           "token": " site",
+           "id": 2747,
+           "p": 0.02507
+          },
+          {
+           "token": " planet",
+           "id": 11580,
+           "p": 0.02395
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 0,
+       "new_token": {
+        "token": " route",
+        "id": 6021,
+        "kind": "correction"
+       }
+      },
+      {
+       "context_tail": [
+        ",",
+        " Bulgaria",
+        ",",
+        " Czech",
+        " Republic",
+        ",",
+        " and",
+        " Ukraine",
+        ".",
+        " On",
+        " this",
+        " route"
+       ],
+       "drafts": [
+        {
+         "token": ",",
+         "id": 11,
+         "accepted": true,
+         "p_target": 0.93116,
+         "q_draft": 0.73759,
+         "r": 0.43968,
+         "target_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.81593
+          },
+          {
+           "token": " it",
+           "id": 432,
+           "p": 0.04359
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.02619
+          },
+          {
+           "token": " there",
+           "id": 1052,
+           "p": 0.01717
+          },
+          {
+           "token": " are",
+           "id": 525,
+           "p": 0.00867
+          }
+         ],
+         "draft_top": [
+          {
+           "token": ",",
+           "id": 11,
+           "p": 0.60007
+          },
+          {
+           "token": " it",
+           "id": 432,
+           "p": 0.15526
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.09724
+          },
+          {
+           "token": " through",
+           "id": 1526,
+           "p": 0.02115
+          },
+          {
+           "token": " you",
+           "id": 498,
+           "p": 0.01215
+          }
+         ]
+        },
+        {
+         "token": " it",
+         "id": 432,
+         "accepted": true,
+         "p_target": 0.23378,
+         "q_draft": 0.48871,
+         "r": 0.27056,
+         "target_top": [
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.23289
+          },
+          {
+           "token": " it",
+           "id": 432,
+           "p": 0.17013
+          },
+          {
+           "token": " there",
+           "id": 1052,
+           "p": 0.12932
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.03991
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.03905
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " it",
+           "id": 432,
+           "p": 0.36471
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.27388
+          },
+          {
+           "token": " you",
+           "id": 498,
+           "p": 0.06046
+          },
+          {
+           "token": " there",
+           "id": 1052,
+           "p": 0.02134
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.02014
+          }
+         ]
+        },
+        {
+         "token": " brings",
+         "id": 12434,
+         "accepted": true,
+         "p_target": 0.00012,
+         "q_draft": 0.00035,
+         "r": 0.30964,
+         "target_top": [
+          {
+           "token": " is",
+           "id": 374,
+           "p": 0.22002
+          },
+          {
+           "token": " passes",
+           "id": 16211,
+           "p": 0.17027
+          },
+          {
+           "token": " has",
+           "id": 702,
+           "p": 0.10044
+          },
+          {
+           "token": " forms",
+           "id": 7586,
+           "p": 0.0703
+          },
+          {
+           "token": " flows",
+           "id": 27455,
+           "p": 0.06882
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " passes",
+           "id": 16211,
+           "p": 0.20166
+          },
+          {
+           "token": " is",
+           "id": 374,
+           "p": 0.20154
+          },
+          {
+           "token": " forms",
+           "id": 7586,
+           "p": 0.06942
+          },
+          {
+           "token": " has",
+           "id": 702,
+           "p": 0.05189
+          },
+          {
+           "token": " crosses",
+           "id": 49435,
+           "p": 0.04717
+          }
+         ]
+        },
+        {
+         "token": " with",
+         "id": 448,
+         "accepted": true,
+         "p_target": 0.2747,
+         "q_draft": 0.09934,
+         "r": 0.51732,
+         "target_top": [
+          {
+           "token": " with",
+           "id": 448,
+           "p": 0.17659
+          },
+          {
+           "token": " together",
+           "id": 3786,
+           "p": 0.16667
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.07347
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.05695
+          },
+          {
+           "token": " to",
+           "id": 311,
+           "p": 0.02783
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.13361
+          },
+          {
+           "token": " with",
+           "id": 448,
+           "p": 0.07338
+          },
+          {
+           "token": " about",
+           "id": 911,
+           "p": 0.07043
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.05694
+          },
+          {
+           "token": " water",
+           "id": 3015,
+           "p": 0.05254
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 4,
+       "new_token": {
+        "token": " it",
+        "id": 432,
+        "kind": "bonus"
+       }
+      },
+      {
+       "context_tail": [
+        ",",
+        " and",
+        " Ukraine",
+        ".",
+        " On",
+        " this",
+        " route",
+        ",",
+        " it",
+        " brings",
+        " with",
+        " it"
+       ],
+       "drafts": [
+        {
+         "token": " the",
+         "id": 279,
+         "accepted": true,
+         "p_target": 0.23074,
+         "q_draft": 0.33484,
+         "r": 0.01169,
+         "target_top": [
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.24887
+          },
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.15652
+          },
+          {
+           "token": " many",
+           "id": 1657,
+           "p": 0.04869
+          },
+          {
+           "token": " an",
+           "id": 458,
+           "p": 0.02483
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.02189
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " the",
+           "id": 279,
+           "p": 0.21274
+          },
+          {
+           "token": " a",
+           "id": 264,
+           "p": 0.15282
+          },
+          {
+           "token": " ",
+           "id": 220,
+           "p": 0.08675
+          },
+          {
+           "token": " more",
+           "id": 803,
+           "p": 0.03665
+          },
+          {
+           "token": " some",
+           "id": 1045,
+           "p": 0.03273
+          }
+         ]
+        },
+        {
+         "token": " And",
+         "id": 1597,
+         "accepted": false,
+         "p_target": 1e-05,
+         "q_draft": 0.00013,
+         "r": 0.36994,
+         "target_top": [
+          {
+           "token": " largest",
+           "id": 7772,
+           "p": 0.06281
+          },
+          {
+           "token": " cities",
+           "id": 9720,
+           "p": 0.0564
+          },
+          {
+           "token": " names",
+           "id": 5036,
+           "p": 0.0347
+          },
+          {
+           "token": " capital",
+           "id": 6722,
+           "p": 0.03139
+          },
+          {
+           "token": " most",
+           "id": 1429,
+           "p": 0.02795
+          }
+         ],
+         "draft_top": [
+          {
+           "token": " largest",
+           "id": 7772,
+           "p": 0.09735
+          },
+          {
+           "token": " most",
+           "id": 1429,
+           "p": 0.08695
+          },
+          {
+           "token": " highest",
+           "id": 8426,
+           "p": 0.02711
+          },
+          {
+           "token": " world",
+           "id": 1879,
+           "p": 0.02369
+          },
+          {
+           "token": " greatest",
+           "id": 12196,
+           "p": 0.01843
+          }
+         ]
+        }
+       ],
+       "n_drafted": 4,
+       "n_accepted": 1,
+       "new_token": {
+        "token": " capitals",
+        "id": 92999,
+        "kind": "correction"
+       }
+      }
+     ]
+    }
+   ],
+   "scenarios": {
+    "partial": {
+     "trace": 1,
+     "step": 0
+    },
+    "all_accepted": {
+     "trace": 0,
+     "step": 7
+    },
+    "first_rejected": {
+     "trace": 0,
+     "step": 8
+    },
+    "probabilistic_accept": {
+     "trace": 2,
+     "step": 11
+    }
+   },
+   "missing_scenarios": [],
+   "validation": [
+    {
+     "category": "predictable",
+     "prompt": 0,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "predictable",
+     "prompt": 1,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "predictable",
+     "prompt": 2,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "medium",
+     "prompt": 0,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "medium",
+     "prompt": 1,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "medium",
+     "prompt": 2,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "unpredictable",
+     "prompt": 0,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "unpredictable",
+     "prompt": 1,
+     "identical_to_target_greedy": true
+    },
+    {
+     "category": "unpredictable",
+     "prompt": 2,
+     "identical_to_target_greedy": true
+    }
+   ],
+   "provenance": "measured"
+  },
+  "duration_s": 532.8
+ }
+}

@@ -190,7 +190,7 @@ export const quantization: SectionScript = {
 				{
 					id: 'm1b',
 					anchor: 'chart-prefill',
-					text: 'Prefill is limited by arithmetic, not memory, so it gains less, and the unpacking can even slow it down.',
+					text: 'Prefill is limited by arithmetic, not memory. On the GPU it gains nothing, and the unpacking even slows it down. This CPU computes faster with small integers than with 16-bit numbers, so there prefill speeds up too.',
 					provenance: 'measured'
 				}
 			]
