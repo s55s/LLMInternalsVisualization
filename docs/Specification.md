@@ -529,7 +529,7 @@ Picks up directly from the tokenized sample sentence.
   - Bottom: the **player bar**, fixed, with safe-area insets. The top bar holds the menu, title, mode switch, theme toggle and settings.
   - Text and visual elements are large: 17 px body text, about 19 px captions, 13–15 px chart text. Touch targets are ≥ 44px.
   - Each beat shows only the controls it needs in Cinematic mode; Explore mode shows all of them.
-- **Player bar:** previous beat, play/pause, next beat, a beat scrubber with section markers, the current speed (opens the speed menu), mode (Explore/Cinematic) and the side-quest indicator.
+- **Player bar:** previous beat, play/pause (in Explore mode it turns into a replay button once the beat has finished), next beat, a beat scrubber with section markers, the current speed (opens the speed menu), mode (Explore/Cinematic) and the side-quest indicator.
 - **Settings panel** (one click from anywhere):
   - theme (system / light / dark);
   - motion (full / reduced);

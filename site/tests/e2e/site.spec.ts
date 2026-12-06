@@ -60,6 +60,15 @@ test('deep link opens the requested beat', async ({ page }) => {
 	await expect(page.locator('.where .beat')).toContainText('How big does the cache get?');
 });
 
+test('a finished beat in Explore mode offers a replay', async ({ page }) => {
+	await page.goto('/quantization/#start');
+	await hydrated(page);
+	const play = page.locator('.playerbar button.play');
+	await expect(play).toHaveAttribute('aria-label', 'Replay', { timeout: 15000 });
+	await play.click();
+	await expect(play).toHaveAttribute('aria-label', 'Pause');
+});
+
 test('a note picked in Explore mode is not overridden by the note schedule', async ({ page }) => {
 	await page.goto('/quantization/#interval');
 	await hydrated(page);

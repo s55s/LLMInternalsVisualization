@@ -2,6 +2,7 @@
 	const PATHS = {
 		play: 'M8 5.5v13l11-6.5z',
 		pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
+		replay: 'M12 5V2L7 6.5 12 11V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z',
 		prev: 'M7 6h2v12H7zM20 6v12l-9-6z',
 		next: 'M15 6h2v12h-2zM4 6l9 6-9 6z',
 		settings:

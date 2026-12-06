@@ -8,6 +8,8 @@
 	let speedOpen = $state(false);
 	let custom = $state(settings.speed);
 	const isPreset = $derived((SPEED_PRESETS as readonly number[]).includes(settings.speed));
+	/** Explore mode: the beat has played to its end, so the play button replays it from the start. */
+	const ended = $derived(player.mode === 'explore' && !player.playing && player.progress >= 1);
 
 	function onScrub(e: Event) {
 		player.goto(Number((e.currentTarget as HTMLInputElement).value));
@@ -28,10 +30,10 @@
 		<button
 			class="play"
 			type="button"
-			aria-label={player.playing ? 'Pause' : 'Play'}
+			aria-label={player.playing ? 'Pause' : ended ? 'Replay' : 'Play'}
 			onclick={() => player.toggle()}
 		>
-			<Icon name={player.playing ? 'pause' : 'play'} size={22} />
+			<Icon name={player.playing ? 'pause' : ended ? 'replay' : 'play'} size={22} />
 		</button>
 		<button class="icon-btn" type="button" aria-label="Next beat" onclick={() => player.next()}>
 			<Icon name="next" />
