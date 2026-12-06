@@ -518,7 +518,7 @@ Picks up directly from the tokenized sample sentence.
 - **Section title cards:** every part and side-quest opens with a card (kicker such as "Part 2 of 5", title, one line on what it covers, and a short "Previously" line closing the last topic).
 - **Side-quests** show a light-blue "Back to <section>" button above the figure (and in the player bar).
 - **Interactive figures only change themselves:** e.g. hovering an attention-map row shows a tooltip next to that row; rows are not buttons.
-- **Calculations are animated step by step** with real values where they exist: the Q/K/V projection (vector × matrix, schematic weights, labelled as such), attention (dot products → softmax → weighted sum of values), the KV-cache formula (factor by factor with a running product), and INT4 dequantize-and-multiply.
+- **Calculations are animated step by step** with real values where they exist: the Q/K/V projection (vector × matrix laid out as on paper, with the matrix top right, the input row bottom left and the result in their junction; schematic weights, labelled as such), attention (dot products → softmax → weighted sum of values), the KV-cache formula (factor by factor with a running product), and INT4 dequantize-and-multiply.
 
 ### 8.8 Global UI
 

@@ -1,7 +1,8 @@
 <!--
-  Vector × matrix, laid out as on paper:  x (1 × n)  ·  W (n × n)  =  q (1 × n).
-  Phase 1 (slow, element by element): for the first output, each x[i] is paired with W[i,0]; the products
-  appear one by one below and add up to q[0].
+  Vector × matrix, laid out as on paper (Falk's scheme): W (n × n) at the top right, x (1 × n) as a row at the
+  bottom left, and the result q (1 × n) in the junction: below W and on x's row, so q[j] sits under column j.
+  Phase 1 (slow, element by element): for the first output, each x[i] is paired with W[i,0]; the products are
+  listed to the right and add up to q[0].
   Phase 2 (quick): the remaining columns are swept, each producing one more number of q.
   Input values are real (first dimensions of a token embedding); the weight block is illustrative.
 -->
@@ -41,13 +42,34 @@
 
 	const c = 36;
 	const gx = 40; // x row start
-	const wx = $derived(gx + n * c + 60); // matrix start
-	const qx = $derived(wx + n * c + 60); // output start
-	const wy = 50;
-	const midY = $derived(wy + (n * c) / 2 - c / 2);
-	const W = $derived(qx + n * c + 40);
-	const H = $derived(wy + n * c + 120);
+	const wx = $derived(gx + n * c + 64); // matrix (and result row) start
+	const wy = 50; // matrix top
+	const qy = $derived(wy + n * c + 26); // x and result row
+	const ex = $derived(wx + n * c + 56); // worked sum, to the right of the matrix
+	const W = $derived(ex + 250);
+	const H = $derived(qy + c + 52);
 	const f = (v: number) => (v >= 0 ? '' : '−') + Math.abs(v).toFixed(2);
+	/** Lines of the worked sum for the current output number, written top to bottom as on paper. */
+	const sumLines = $derived.by(() => {
+		if (slow) {
+			const shown = Math.min(term + 1, n);
+			const lines = Array.from({ length: shown }, (_, i) => ({
+				text: `${i > 0 ? '+ ' : '  '}${f(x[i])} · ${f(Wm[i][0])}`,
+				cur: i === term
+			}));
+			const sofar = x.slice(0, shown).reduce((s2, xi, i) => s2 + xi * Wm[i][0], 0);
+			return { lines, result: term >= n ? `= ${f(y[0])}` : `(so far ${f(sofar)})`, done: term >= n };
+		}
+		return {
+			lines: [
+				{ text: `  x[0]·${mat}[0,${col}]`, cur: false },
+				{ text: '+ …', cur: false },
+				{ text: `+ x[${n - 1}]·${mat}[${n - 1},${col}]`, cur: false }
+			],
+			result: `= ${f(y[col])}`,
+			done: true
+		};
+	});
 </script>
 
 <div class="mv" data-anchor={anchor}>
@@ -55,31 +77,37 @@
 		viewBox="0 0 {W} {H}"
 		width="100%"
 		role="img"
-		aria-label="Schematic: row vector x times matrix {mat} gives row vector {out}"
+		aria-label="Schematic: row vector x times matrix {mat} gives row vector {out}, laid out as on paper"
 	>
-		<!-- labels -->
-		<text class="lab" x={gx + (n * c) / 2} y={midY - 18} text-anchor="middle">x (1 × {n})</text>
+		<!-- the formula, and labels -->
+		<text class="lab" x={gx} y={wy - 16}>
+			x · {mat} = <tspan style="fill:{color}">{out}</tspan>
+		</text>
 		<text class="lab" x={wx + (n * c) / 2} y={wy - 16} text-anchor="middle">{mat} ({n} × {n}, learned)</text>
-		<text class="lab" x={qx + (n * c) / 2} y={midY - 18} text-anchor="middle" style="fill:{color}">
+		<text class="lab" x={gx + (n * c) / 2} y={qy + c + 38} text-anchor="middle">x (1 × {n})</text>
+		<text class="lab" x={wx + (n * c) / 2} y={qy + c + 38} text-anchor="middle" style="fill:{color}">
 			{out} (1 × {n})
 		</text>
-		<text class="op" x={wx - 30} y={midY + c * 0.72} text-anchor="middle">×</text>
-		<text class="op" x={qx - 30} y={midY + c * 0.68} text-anchor="middle">=</text>
 
-		<!-- x as a row -->
-		{#each x as v, i (i)}
+		<!-- the junction: x's row and the current column of W meet at the output number being computed -->
+		{#if progress < 1}
 			<rect
-				class="cell"
-				class:hot={(slow && i === term) || (!slow && progress < 1)}
-				x={gx + i * c + 2}
-				y={midY}
-				width={c - 4}
-				height={c - 4}
-				rx="5"
-				style="fill:{divFill(v, amaxX)}"
+				class="band"
+				x={wx + col * c - 1}
+				y={wy - 3}
+				width={c + 2}
+				height={qy + c + 3 - (wy - 3)}
+				rx="7"
 			/>
-			<text class="idx" x={gx + i * c + c / 2} y={midY + c + 14} text-anchor="middle">{i}</text>
-		{/each}
+			<rect
+				class="band"
+				x={gx - 3}
+				y={qy - 3}
+				width={wx + (col + 1) * c + 3 - (gx - 3)}
+				height={c + 6}
+				rx="7"
+			/>
+		{/if}
 
 		<!-- W -->
 		{#each Wm as row, i (i)}
@@ -99,51 +127,51 @@
 			{/each}
 		{/each}
 
-		<!-- pairing connector during the element-by-element phase -->
+		<!-- pairing connector during the element-by-element phase: x[i] goes with row i of W -->
 		{#if slow && term < n}
-			<path
-				class="conn"
-				d="M{gx + term * c + c / 2},{midY - 2} C{gx + term * c + c / 2},{wy - 30} {wx - 40},{wy +
-					term * c +
-					c / 2} {wx + 2},{wy + term * c + c / 2}"
-			/>
+			{@const sx = gx + term * c + c / 2}
+			{@const ty = wy + term * c + c / 2}
+			<path class="conn" d="M{sx},{qy - 4} Q{sx},{ty} {wx - 26},{ty}" />
 		{/if}
 
-		<!-- output row -->
+		<!-- x as a row -->
+		{#each x as v, i (i)}
+			<rect
+				class="cell"
+				class:hot={(slow && i === term) || (!slow && progress < 1)}
+				x={gx + i * c + 2}
+				y={qy + 2}
+				width={c - 4}
+				height={c - 4}
+				rx="5"
+				style="fill:{divFill(v, amaxX)}"
+			/>
+			<text class="idx" x={gx + i * c + c / 2} y={qy + c + 14} text-anchor="middle">{i}</text>
+		{/each}
+
+		<!-- output row, in the junction below W -->
 		{#each y as v, j (j)}
 			<rect
 				class="cello"
 				class:hot={j === col && progress < 1 && (!slow || term >= n)}
-				x={qx + j * c + 2}
-				y={midY}
+				x={wx + j * c + 2}
+				y={qy + 2}
 				width={c - 4}
 				height={c - 4}
 				rx="5"
 				style="fill:{j < filled ? divFill(v, amaxY) : 'var(--surface-2)'}; stroke:{color}"
 			/>
+			<text class="idx" x={wx + j * c + c / 2} y={qy + c + 14} text-anchor="middle">{j}</text>
 		{/each}
 
-		<!-- worked sum for the current output number -->
-		<g transform="translate({gx} {wy + n * c + 46})">
-			<text class="eq">
-				<tspan class="lhs" style="fill:{color}">{out}[{col}]</tspan><tspan> = </tspan>
-				{#if slow}
-					{@const last = Math.min(term, n - 1)}
-					{@const from = Math.max(0, last - 3)}
-					{#if from > 0}<tspan class="dim">… + </tspan>{/if}
-					{#each Array(last - from + 1) as _, k (k)}<tspan class:cur={from + k === term}>
-							{k > 0 ? ' + ' : ''}{f(x[from + k])}·{f(Wm[from + k][0])}
-						</tspan>{/each}
-					<tspan class="res">
-						{term >= n
-							? ` = ${f(y[0])}`
-							: `   (so far ${f(x.slice(0, last + 1).reduce((s2, xi, i) => s2 + xi * Wm[i][0], 0))})`}
-					</tspan>
-				{:else}
-					<tspan>x[0]·{mat}[0,{col}] + … + x[{n - 1}]·{mat}[{n - 1},{col}]</tspan><tspan class="res">
-						= {f(y[col])}
-					</tspan>
-				{/if}
+		<!-- worked sum for the current output number, one term per line -->
+		<g class="eq" transform="translate({ex} {wy + 6})">
+			<text y="0"><tspan class="lhs" style="fill:{color}">{out}[{col}]</tspan> =</text>
+			{#each sumLines.lines as l, k (k)}
+				<text y={26 + k * 24} class:cur={l.cur} xml:space="preserve">{l.text}</text>
+			{/each}
+			<text y={26 + sumLines.lines.length * 24 + 6} class="res" class:dim={!sumLines.done}>
+				{sumLines.result}
 			</text>
 		</g>
 	</svg>
@@ -178,9 +206,8 @@
 		fill: var(--text-faint);
 		font-family: var(--font-mono);
 	}
-	.op {
-		font-size: 34px;
-		fill: var(--text-faint);
+	.band {
+		fill: color-mix(in srgb, var(--text) 7%, transparent);
 	}
 	.cell,
 	.cello {
@@ -209,7 +236,7 @@
 		stroke-width: 1.5;
 		stroke-dasharray: 4 3;
 	}
-	.eq {
+	.eq text {
 		font-family: var(--font-mono);
 		font-size: 15px;
 		fill: var(--text);
@@ -222,6 +249,7 @@
 	}
 	.eq .dim {
 		fill: var(--text-faint);
+		font-weight: 400;
 	}
 	.eq .lhs {
 		font-weight: 700;
