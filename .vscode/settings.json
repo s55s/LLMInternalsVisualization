@@ -1,4 +1,7 @@
 {
+	// Tasks and debug launches (F5) run in cmd.exe on Windows: there npm is npm.cmd, which PowerShell's
+	// execution policy does not block (the default policy blocks npm.ps1).
+	"terminal.integrated.automationProfile.windows": { "path": "cmd.exe" },
 	"python.analysis.extraPaths": ["${workspaceFolder}/experiments"],
 	"python.testing.pytestEnabled": true,
 	"python.testing.cwd": "${workspaceFolder}/experiments",
