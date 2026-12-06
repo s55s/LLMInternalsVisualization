@@ -50,6 +50,14 @@ export type InternalsFile = FileBase & {
 		presets_text: {
 			[k: string]: string;
 		};
+		long_attention?: {
+			text: string;
+			tokens: Token[];
+			window: number[];
+			heads: {
+				[k: string]: Matrix;
+			};
+		} | null;
 	};
 	architectures: {
 		[k: string]: Architecture;
