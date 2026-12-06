@@ -10,7 +10,11 @@
 			"problemMatcher": {
 				"owner": "vite",
 				"pattern": { "regexp": "^x{1000}$" },
-				"background": { "activesBegin": ".", "beginsPattern": "VITE v|vite v|> vite", "endsPattern": "Local:|ready in" }
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "run\\.mjs vite dev",
+					"endsPattern": "ready in"
+				}
 			},
 			"presentation": { "reveal": "silent", "panel": "dedicated" }
 		},
