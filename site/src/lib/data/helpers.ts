@@ -58,6 +58,7 @@ export function fmtBytes(b: number | null | undefined, digits = 1): string {
 
 export function fmtMs(ms: number | null | undefined): string {
 	if (ms == null || !Number.isFinite(ms)) return '–';
+	if (ms === 0) return '0';
 	if (ms >= 1000) return `${(ms / 1000).toFixed(ms >= 10000 ? 0 : 1)} s`;
 	if (ms >= 10) return `${ms.toFixed(0)} ms`;
 	return `${ms.toFixed(1)} ms`;

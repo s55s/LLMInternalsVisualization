@@ -529,7 +529,7 @@
 								title="Prefill time (time to first token)"
 								series={prefillSeries}
 								xLabel="Prompt tokens"
-								yLabel="ms"
+								yLabel="time"
 								xFormat={fmtTokens}
 								yFormat={(v) => fmtMs(v)}
 							>
@@ -541,7 +541,7 @@
 								<LineChart
 									series={prefillSeries}
 									xLabel="Prompt tokens"
-									yLabel="ms"
+									yLabel="time"
 									xLog
 									xFormat={fmtTokens}
 									yFormat={(v) => fmtMs(v)}
