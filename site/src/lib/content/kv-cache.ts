@@ -3,83 +3,204 @@ import type { SectionScript } from '$lib/player/types';
 export const kvCache: SectionScript = {
 	id: 'kv-cache',
 	title: 'KV-cache',
-	params: { view: 'embed', cacheMode: 'none', nCtx: 4096, batch: 1, cacheType: 'f16', promptSel: 128 },
+	params: {
+		view: 'embed',
+		which: 'q',
+		phase: 'scores',
+		cacheMode: 'none',
+		nCtx: 4096,
+		batch: 1,
+		cacheType: 'f16',
+		promptSel: 128
+	},
 	beats: [
+		{
+			id: 'start',
+			title: 'KV-cache',
+			card: {
+				kicker: 'Part 2 of 5',
+				title: 'KV-cache',
+				text: 'From token IDs to vectors, how attention works, and why storing keys and values saves so much work.',
+				recap: 'Context length: every token of context costs time and memory.'
+			},
+			anim: 1.0,
+			minHold: 4500
+		},
 		{
 			id: 'embeddings',
 			title: 'From token IDs to vectors',
 			state: { view: 'embed' },
-			anim: 1.8,
+			anim: 3.4,
 			notes: [
 				{
 					id: 'e1',
 					anchor: 'emb-matrix',
-					text: 'Each token ID selects one row of the **embedding matrix**: a list of 2,048 numbers, the token’s [[embedding]]. Shown here: the first 64 numbers of each row, real values from Qwen3-1.7B.',
-					provenance: 'measured'
+					text: 'Each token ID selects one row of a big table, the **embedding matrix**.',
+					at: 0.1
 				},
+				{
+					id: 'e1b',
+					anchor: 'emb-matrix',
+					text: 'That row, 2,048 numbers long, is the token’s [[embedding]]. Colours show the real values: blue negative, orange positive.',
+					provenance: 'measured'
+				}
+			],
+			label: 'Embedding rows appearing one by one for the tokens of the sample sentence.'
+		},
+		{
+			id: 'embedding-map',
+			title: 'Similar words, similar vectors',
+			state: { view: 'map' },
+			anim: 2.2,
+			notes: [
 				{
 					id: 'e2',
 					anchor: 'emb-map',
-					at: 0.75,
-					text: 'Squashed to 2D, related words sit close together: cities, colours, numbers, animals and verbs each form their own group. Meaning is encoded as direction in this space.'
+					text: 'Squashed to 2D, related words land close together: cities, colours, numbers, animals.',
+					provenance: 'computed'
 				}
-			],
-			label: 'Embedding vectors of the sample sentence as colored strips, and a 2D map of word embeddings.'
+			]
 		},
 		{
 			id: 'layers',
 			title: 'Into the layers',
 			state: { view: 'layers' },
-			anim: 1.6,
+			anim: 2.0,
 			notes: [
 				{
 					id: 'l1',
 					anchor: 'stack',
-					text: 'The vectors flow through 28 identical **layers**. Each layer has an attention block, where tokens exchange information, and a feed-forward block, where each token is processed on its own.'
+					text: 'The vectors flow through 28 identical **layers**.'
 				},
 				{
-					id: 'l2',
-					at: 0.7,
-					text: 'The KV-cache lives inside every attention block, so its size is multiplied by the number of layers.'
+					id: 'l1b',
+					anchor: 'stack',
+					text: 'In each layer’s attention block, tokens exchange information. That is where the KV-cache lives, once per layer.'
+				}
+			]
+		},
+		{
+			id: 'projection',
+			title: 'A projection is a matrix multiplication',
+			state: { view: 'matvec' },
+			anim: 9.4,
+			notes: [
+				{
+					id: 'q1',
+					anchor: 'matvec',
+					text: 'Each output number pairs every element of $x$ with one column of a learned matrix, multiplies the pairs and adds them up.',
+					at: 0.1
+				},
+				{
+					id: 'q1b',
+					anchor: 'matvec',
+					text: 'Doing that for every column turns the vector $x$ into a new vector $q$.'
 				}
 			]
 		},
 		{
 			id: 'qkv',
 			title: 'Query, key and value',
-			state: { view: 'qkv' },
-			anim: 1.8,
+			state: { view: 'qkv3' },
+			anim: 2.0,
 			notes: [
 				{
-					id: 'q1',
+					id: 'q2',
 					anchor: 'qkv',
-					text: 'In each attention block, every token vector $x$ is multiplied by three learned matrices: $q = x W_Q$, $k = x W_K$, $v = x W_V$. A [[query]] asks “what am I looking for?”, a [[key]] says “what do I contain?”, a [[value]] is “what I pass on”.'
+					text: 'Three different matrices give three vectors per token: a [[query]], a [[key]] and a [[value]].'
 				},
 				{
-					id: 'q2',
-					at: 0.75,
-					text: 'Qwen3 uses [[gqa|grouped-query attention]]: 16 query heads share 8 key/value heads, which halves the cache. Positions enter by rotating $q$ and $k$ ([[rope|RoPE]]).',
-					provenance: 'computed'
+					id: 'q3',
+					text: 'Query: “what am I looking for?” Key: “what do I contain?” Value: “what I pass on”.'
 				}
 			]
 		},
 		{
-			id: 'attention',
-			title: 'Attention: scores, softmax, mix',
-			state: { view: 'attend' },
-			anim: 2.6,
+			id: 'heads',
+			title: 'Several heads at once',
+			state: { view: 'heads' },
+			anim: 2.8,
+			notes: [
+				{
+					id: 'q4',
+					anchor: 'heads',
+					text: 'Each vector is cut into **heads**: smaller pieces that each run their own attention, in parallel.',
+					provenance: 'computed'
+				},
+				{
+					id: 'q5',
+					anchor: 'heads',
+					text: 'Qwen3 has 16 query heads but only 8 key/value heads: pairs of query heads share one ([[gqa|grouped-query attention]]).'
+				},
+				{ id: 'q6', text: 'Fewer key/value heads means a smaller cache: half the size here.' }
+			]
+		},
+		{
+			id: 'qkv-real',
+			title: 'The real vectors',
+			state: { view: 'qkv-real', which: 'q' },
+			anim: 1.0,
+			minHold: 6500,
+			controls: ['which'],
+			ghost: [
+				{ at: 2.6, set: { which: 'k' }, control: 'which' },
+				{ at: 5.0, set: { which: 'v' }, control: 'which' }
+			],
+			notes: [
+				{
+					id: 'r1',
+					anchor: 'qkv-real',
+					text: 'Here they are for our sentence: queries, then keys, then values, one row per token.',
+					provenance: 'measured'
+				}
+			]
+		},
+		{
+			id: 'attn-scores',
+			title: 'Attention, step 1: compare',
+			state: { view: 'attend', phase: 'scores' },
+			anim: 4.4,
 			notes: [
 				{
 					id: 'a1',
-					anchor: 'scores',
-					text: 'The newest token’s query is compared with the key of every earlier token: score $= q \\cdot k / \\sqrt{d}$. Softmax turns the scores into weights that sum to 1.'
+					anchor: 'attend',
+					text: 'The newest token’s query is compared with every key, one by one: a [[attention|dot product]] gives a score.',
+					at: 0.05
 				},
+				{ id: 'a1b', anchor: 'attend', text: 'A high score means “this earlier token is relevant to me”.' }
+			]
+		},
+		{
+			id: 'attn-softmax',
+			title: 'Attention, step 2: softmax',
+			state: { view: 'attend', phase: 'softmax' },
+			anim: 4.4,
+			notes: [
 				{
 					id: 'a2',
-					anchor: 'mix',
-					at: 0.7,
-					text: 'The output is the weighted mix of the values. Weights shown are the real ones from layer 14; scores are their logarithms (softmax is invariant to a shift).',
+					anchor: 'attend',
+					text: 'Softmax turns the scores into weights: all positive, adding up to 100%. Big scores get most of the weight.',
+					at: 0.1,
 					provenance: 'measured'
+				}
+			]
+		},
+		{
+			id: 'attn-mix',
+			title: 'Attention, step 3: mix the values',
+			state: { view: 'attend', phase: 'mix' },
+			anim: 4.4,
+			notes: [
+				{
+					id: 'a3',
+					anchor: 'attend',
+					text: 'Each value vector is scaled by its weight and added up. The result is what this token “learned” from its context.',
+					at: 0.1
+				},
+				{
+					id: 'a3b',
+					kind: 'key',
+					text: 'To do this, the model needs the key and value of **every** earlier token.'
 				}
 			]
 		},
@@ -87,18 +208,18 @@ export const kvCache: SectionScript = {
 			id: 'no-cache',
 			title: 'Generating without a cache',
 			state: { view: 'gen', cacheMode: 'none' },
-			anim: 4.2,
+			anim: 4.8,
 			notes: [
 				{
 					id: 'n1',
 					anchor: 'kv-table',
-					text: 'To generate the next token, the model needs the keys and values of **all** earlier tokens. Without a cache it recomputes all of them, at every step and in every layer.'
+					text: 'Without a cache, every new token recomputes the keys and values of all earlier tokens, in every layer.',
+					at: 0.1
 				},
 				{
 					id: 'n2',
 					anchor: 'counter',
-					at: 0.8,
-					text: 'The work piles up: generating $n$ tokens recomputes about $n^2/2$ key/value rows.'
+					text: 'The work piles up: generating $n$ tokens recomputes about $n^2/2$ rows.'
 				}
 			]
 		},
@@ -106,13 +227,12 @@ export const kvCache: SectionScript = {
 			id: 'insight',
 			title: 'The past never changes',
 			state: { view: 'gen', cacheMode: 'insight' },
-			anim: 1.2,
-			minHold: 3000,
+			anim: 1.0,
 			notes: [
 				{
 					id: 'i1',
 					kind: 'key',
-					text: 'Because of the causal mask, the key and value of a token never change once computed: later tokens cannot influence earlier ones. So compute them once and **store** them.'
+					text: 'Because of the causal mask, a token’s key and value never change once computed. So compute them once and **store** them.'
 				}
 			]
 		},
@@ -120,40 +240,42 @@ export const kvCache: SectionScript = {
 			id: 'with-cache',
 			title: 'With a KV-cache',
 			state: { view: 'gen', cacheMode: 'cache' },
-			anim: 4.2,
+			anim: 4.8,
 			notes: [
 				{
 					id: 'c1',
 					anchor: 'kv-table',
-					text: 'With a [[kv-cache|KV-cache]], each step computes $q$, $k$, $v$ for the **new token only**, appends $k$ and $v$ to the cache and attends over everything stored.'
+					text: 'With a [[kv-cache|KV-cache]], each step computes the new token only and appends its key and value.',
+					at: 0.1
 				},
-				{
-					id: 'c2',
-					anchor: 'counter',
-					at: 0.8,
-					text: 'One new row per step instead of all of them: the work per token stays almost constant.'
-				}
+				{ id: 'c2', anchor: 'counter', text: 'One new row per step instead of all of them.' }
 			]
 		},
 		{
 			id: 'measured',
-			title: 'Measured: with vs. without cache',
+			title: 'Measured: time per token',
 			state: { view: 'measured' },
-			anim: 1.2,
-			minHold: 5000,
+			anim: 1.4,
 			controls: ['promptSel'],
 			notes: [
 				{
 					id: 'm1',
 					anchor: 'chart-latency',
-					text: 'Time per generated token, measured with an explicit generation loop. Without a cache the time per token climbs with every step; with the cache it stays nearly flat.',
+					text: 'Without a cache, each token takes longer than the last. With the cache, the time per token stays nearly flat.',
 					provenance: 'measured'
-				},
+				}
+			]
+		},
+		{
+			id: 'measured-memory',
+			title: 'Measured: what the cache costs',
+			state: { view: 'memory' },
+			anim: 1.4,
+			notes: [
 				{
 					id: 'm2',
 					anchor: 'chart-mem',
-					at: 0.7,
-					text: 'The price is memory: the cache holds two vectors per token, per KV head, per layer.',
+					text: 'The price is memory, and it grows with every token in the context.',
 					provenance: 'measured'
 				}
 			]
@@ -162,25 +284,43 @@ export const kvCache: SectionScript = {
 			id: 'formula',
 			title: 'How big does the cache get?',
 			state: { view: 'formula' },
-			anim: 2.4,
+			anim: 5.0,
 			minHold: 4000,
 			controls: ['nCtx', 'batch', 'cacheType'],
 			ghost: [
-				{ at: 2.6, set: { nCtx: 32768 }, control: 'nCtx' },
-				{ at: 4.0, set: { batch: 8 }, control: 'batch' },
-				{ at: 5.4, set: { cacheType: 'q8_0' }, control: 'cacheType' }
+				{ at: 7.0, set: { nCtx: 32768 }, control: 'nCtx' },
+				{ at: 9.5, set: { batch: 8 }, control: 'batch' }
 			],
 			notes: [
 				{
 					id: 'f1',
 					anchor: 'formula',
-					text: 'KV bytes $= 2 \\times L \\times H_{kv} \\times d \\times b \\times T \\times B$: keys and values, for every layer, KV head, dimension, byte, token and sequence in the batch.',
+					text: 'Multiply it out: keys and values, for every layer, KV head and number, in bytes, for every token.',
+					at: 0.05,
 					provenance: 'computed'
 				},
 				{
 					id: 'f2',
-					at: 0.7,
-					text: 'Long contexts and many simultaneous users multiply. For a 70B model the cache can outgrow the weights, which is why the next section shrinks the numbers themselves.'
+					anchor: 'formula',
+					text: 'Longer contexts and more simultaneous users multiply the total.'
+				}
+			]
+		},
+		{
+			id: 'bigger-models',
+			title: 'Bigger models, bigger caches',
+			state: { view: 'refs' },
+			anim: 1.6,
+			notes: [
+				{
+					id: 'b1',
+					anchor: 'refs',
+					text: 'Larger models have more layers, so their cache per token is larger too.',
+					provenance: 'computed'
+				},
+				{
+					id: 'b2',
+					text: 'For a 70B model the cache can outgrow the weights. Next: making every number smaller.'
 				}
 			]
 		},
@@ -188,14 +328,13 @@ export const kvCache: SectionScript = {
 			id: 'tradeoff',
 			title: 'Trade-off: KV-cache',
 			state: { view: 'tradeoff' },
-			anim: 1.0,
-			minHold: 4000,
+			anim: 1.2,
 			notes: [
 				{
 					id: 't1',
 					anchor: 'tradeoff',
 					kind: 'key',
-					text: 'The KV-cache trades memory for latency: a little extra memory removes almost all recomputation. Every serious inference engine uses it.',
+					text: 'The KV-cache trades a little memory for a lot less work. Every serious inference engine uses it.',
 					provenance: 'measured'
 				}
 			]

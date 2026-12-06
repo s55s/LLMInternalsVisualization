@@ -4,7 +4,6 @@
 	import TradeoffChart, { type TradeoffSeries } from '$lib/charts/TradeoffChart.svelte';
 	import type { ChartSeries } from '$lib/charts/types';
 	import Provenance from '$lib/components/Provenance.svelte';
-	import Rich from '$lib/components/Rich.svelte';
 	import contextData from '$lib/data/context_length.json';
 	import {
 		BYTES_PER_ELEMENT,
@@ -22,7 +21,13 @@
 	import type { ContextLengthFile, InternalsFile, KvCacheFile } from '$lib/data/types';
 	import { gdur } from '$lib/player/motion';
 	import { player } from '$lib/player/player.svelte';
+	import AttentionStepper from '$lib/viz/AttentionStepper.svelte';
+	import { showToken } from '$lib/viz/color';
+	import FormulaBuild from '$lib/viz/FormulaBuild.svelte';
 	import Heatmap from '$lib/viz/Heatmap.svelte';
+	import LayerStack from '$lib/viz/LayerStack.svelte';
+	import MatVec from '$lib/viz/MatVec.svelte';
+	import QkvSplit from '$lib/viz/QkvSplit.svelte';
 	import { gsap } from 'gsap';
 	import { fade } from 'svelte/transition';
 
@@ -36,39 +41,59 @@
 	const toks = I.tokens.map((t) => t.text);
 	const head = String(I.heads[0]);
 	const Q = I.qkv[head];
-	function show(t: string) {
-		return t.startsWith(' ') ? '·' + t.slice(1) : t;
-	}
+	const set = (k: string, v: unknown) => player.userInteracted({ [k]: v });
 
-	// ------------------------------------------------------------ embedding map
+	// One animation clock per step; durations follow playback speed through GSAP.
+	const DUR: Record<string, number> = {
+		embed: 3.2,
+		matvec: 9,
+		heads: 2.4,
+		attend: 4,
+		gen: 4.5,
+		formula: 4.5
+	};
+	const clock = $state({ t: 1 });
+	$effect(() => {
+		void p.phase;
+		void p.cacheMode;
+		const d = DUR[view];
+		if (!d) {
+			clock.t = 1;
+			return;
+		}
+		if (view === 'gen' && p.cacheMode === 'insight') {
+			clock.t = 1;
+			return;
+		}
+		clock.t = 0;
+		const tw = gsap.to(clock, { t: 1, duration: gdur(d), delay: gdur(0.4), ease: 'none' });
+		return () => tw.kill();
+	});
+
+	// ------------------------------------------------------------ embedding lookup + map
+	const EMB_ROWS = 10;
+	const embShown = $derived(Math.ceil(clock.t * EMB_ROWS));
 	const ref = I.embedding_map.reference;
 	const xsR = ref.map((r) => r.xy[0]);
 	const ysR = ref.map((r) => r.xy[1]);
 	const [x0, x1, y0, y1] = [Math.min(...xsR), Math.max(...xsR), Math.min(...ysR), Math.max(...ysR)];
-	const mapX = (v: number) => 30 + ((v - x0) / (x1 - x0 || 1)) * 340;
-	const mapY = (v: number) => 20 + ((v - y0) / (y1 - y0 || 1)) * 200;
+	const mapX = (v: number) => 60 + ((v - x0) / (x1 - x0 || 1)) * 680;
+	const mapY = (v: number) => 30 + ((v - y0) / (y1 - y0 || 1)) * 330;
 
-	// ------------------------------------------------------------ attention for the last token
+	// ------------------------------------------------------------ projection (schematic, real input values)
+	const xTok = Math.min(7, toks.length - 1);
+	const xVec = I.embedding.values[xTok].slice(0, 8);
+	const which = $derived(String(p.which ?? 'q') as 'q' | 'k' | 'v');
+
+	// ------------------------------------------------------------ attention of the last token
 	const last = toks.length - 1;
-	const wRow = Q.attention[last].slice(0, last + 1);
-	const scores = wRow.map((w) => Math.log(Math.max(w, 1e-9)));
-	const sMin = Math.min(...scores);
-	const sMax = Math.max(...scores);
+	const phase = $derived(String(p.phase ?? 'scores') as 'scores' | 'softmax' | 'mix');
 
 	// ------------------------------------------------------------ cache animation
-	const GEN_START = 8; // tokens already in context when generation starts (illustrative)
-	const anim = $state({ step: 0 });
+	const GEN_START = 8;
 	const STEPS = 6;
-	$effect(() => {
-		if (view !== 'gen') return;
-		const mode = String(p.cacheMode);
-		anim.step = mode === 'insight' ? STEPS : 0;
-		if (mode === 'insight') return;
-		const tw = gsap.to(anim, { step: STEPS, duration: gdur(3.6), ease: 'none', snap: { step: 1 } });
-		return () => tw.kill();
-	});
-	const step = $derived(Math.round(anim.step));
 	const cacheMode = $derived(String(p.cacheMode));
+	const step = $derived(cacheMode === 'insight' ? STEPS : Math.round(clock.t * STEPS));
 	const nRows = $derived(GEN_START + step);
 	const computedNoCache = $derived(
 		Array.from({ length: step }, (_, i) => GEN_START + i + 1).reduce((a, b) => a + b, GEN_START)
@@ -102,16 +127,32 @@
 			.filter((q) => q.use_cache && q.cache_bytes != null)
 			.map((q) => ({ prompt: q.prompt_len, cache: q.cache_bytes ?? 0 }))
 	);
+	const memMax = $derived(Math.max(1, ...memRows.map((m) => m.cache)));
 
 	// ------------------------------------------------------------ formula
 	const nCtx = $derived(Number(p.nCtx));
 	const batch = $derived(Number(p.batch));
 	const cacheType = $derived(String(p.cacheType));
-	const total = $derived(arch ? kvBytes(arch, nCtx, batch, cacheType) : 0);
 	const ctxOptions = [1024, 4096, 8192, 16384, 32768, 131072];
+	const terms = $derived([
+		{ value: 2, label: 'K and V' },
+		{ value: arch?.layers ?? 28, label: 'layers' },
+		{ value: arch?.kv_heads ?? 8, label: 'KV heads' },
+		{ value: arch?.head_dim ?? 128, label: 'numbers per head' },
+		{
+			value: BYTES_PER_ELEMENT[cacheType] ?? 2,
+			label: `bytes each (${cacheType})`,
+			text: cacheType === 'f16' ? '2' : (BYTES_PER_ELEMENT[cacheType] ?? 2).toFixed(2)
+		},
+		{ value: nCtx, label: 'tokens', highlight: true },
+		{ value: batch, label: 'sequences', highlight: true }
+	]);
 	const gpuBackend = backendsOf(CTX).find((b) => b !== 'cpu') ?? backendsOf(CTX)[0];
 	const decTokens = gpuBackend ? (CTX.backends[gpuBackend]?.decode_tokens ?? 0) : 0;
 	const measuredKv = contextSeries(CTX, gpuBackend ?? null, 'qwen3-1.7b', 'f16').filter((q) => q.kv_bytes);
+	const refMax = $derived(
+		Math.max(1, ...REFERENCE_MODELS.map((r) => kvBytes(r.arch, nCtx, batch, cacheType)))
+	);
 
 	// ------------------------------------------------------------ trade-off
 	const tradeoff = $derived(
@@ -130,129 +171,122 @@
 				}))
 		}))
 	);
-	const set = (k: string, v: unknown) => player.userInteracted({ [k]: v });
 	const runs = KV.runs;
 </script>
 
 <div class="kv">
 	{#if view === 'embed'}
-		<div class="pane two" in:fade>
-			<div>
-				<div class="cap">
-					<strong>Embedding rows (first 64 of 2,048 numbers)</strong><Provenance
-						kind="measured"
-						method="Rows of the input embedding matrix of Qwen3-1.7B for each token of the sample sentence."
-						runs={IF.runs}
-					/>
-				</div>
-				<Heatmap
-					anchor="emb-matrix"
-					rows={I.embedding.values}
-					labels={toks}
-					absmax={I.embedding.absmax}
-					ariaLabel="Embedding values for each token"
-					cell={6}
-					cellH={15}
+		<div class="pane" in:fade>
+			<div class="cap">
+				<span>
+					Each token ID picks one row of the embedding matrix (first 64 of {fmtNum(arch?.hidden)} numbers shown)
+				</span>
+				<Provenance
+					kind="measured"
+					method="Rows of the input embedding matrix of Qwen3-1.7B for the tokens of the sample sentence."
+					runs={IF.runs}
 				/>
 			</div>
-			<div data-anchor="emb-map">
-				<div class="cap">
-					<strong>2D map of word embeddings</strong><Provenance
-						kind="computed"
-						method="Real embedding vectors of these {I.embedding_map
-							.basis_tokens} words projected onto their top-2 principal components. The 2D view keeps only {Math.round(
-							(I.embedding_map.explained_variance[0] + I.embedding_map.explained_variance[1]) * 100
-						)}% of the variation."
-					/>
-				</div>
-				<svg
-					viewBox="0 0 400 240"
-					width="100%"
-					class="map"
-					role="img"
-					aria-label="2D projection of word embeddings"
-				>
-					{#each ref as r (r.id)}
-						<g transform="translate({mapX(r.xy[0])} {mapY(r.xy[1])})">
-							<circle r="3.5" />
-							<text x="6" y="4">{r.word}</text>
-						</g>
-					{/each}
-				</svg>
+			<Heatmap
+				anchor="emb-matrix"
+				rows={I.embedding.values.slice(0, EMB_ROWS)}
+				labels={toks.slice(0, EMB_ROWS).map((t, i) => `${showToken(t)}  #${I.tokens[i].id}`)}
+				visible={embShown}
+				ariaLabel="Embedding values for each token"
+				cell={11}
+				cellH={30}
+				labelWidth={190}
+			/>
+		</div>
+	{:else if view === 'map'}
+		<div class="pane" in:fade data-anchor="emb-map">
+			<div class="cap">
+				<span>{I.embedding_map.reference.length} word embeddings, squashed to 2D</span>
+				<Provenance
+					kind="computed"
+					method="Real embedding vectors of these {I.embedding_map
+						.basis_tokens} words projected onto their top-2 principal components. The 2D view keeps only {Math.round(
+						(I.embedding_map.explained_variance[0] + I.embedding_map.explained_variance[1]) * 100
+					)}% of the variation."
+				/>
 			</div>
+			<svg
+				viewBox="0 0 820 400"
+				width="100%"
+				class="map"
+				role="img"
+				aria-label="2D projection of word embeddings"
+			>
+				{#each ref as r, i (r.id)}
+					<g transform="translate({mapX(r.xy[0])} {mapY(r.xy[1])})" style="--d:{i * 60}ms">
+						<circle r="6" />
+						<text x="10" y="5">{r.word}</text>
+					</g>
+				{/each}
+			</svg>
 		</div>
 	{:else if view === 'layers'}
 		<div class="pane" in:fade>
-			<div class="stack" data-anchor="stack">
-				{#each Array(arch?.layers ?? 28) as _, i (i)}
-					<div class="layer" class:zoom={i === I.layer} style="--i:{i}">
-						{#if i === I.layer}
-							<span class="lname">Layer {i}</span>
-							<span class="block att">
-								Attention <small>tokens exchange information · KV-cache lives here</small>
-							</span>
-							<span class="block ffn">Feed-forward <small>each token on its own</small></span>
-						{/if}
-					</div>
-				{/each}
-			</div>
+			<LayerStack anchor="stack" layers={arch?.layers ?? 28} zoom={I.layer} />
+		</div>
+	{:else if view === 'matvec'}
+		<div class="pane" in:fade>
+			<div class="cap"><span>One projection: token vector × learned matrix</span></div>
+			<MatVec anchor="matvec" x={xVec} out="q" mat="W_Q" color="var(--query)" progress={clock.t} />
+		</div>
+	{:else if view === 'qkv3'}
+		<div class="pane" in:fade>
+			<QkvSplit
+				anchor="qkv"
+				mode="proj"
+				heads={arch?.heads ?? 16}
+				kvHeads={arch?.kv_heads ?? 8}
+				headDim={arch?.head_dim ?? 128}
+				hidden={arch?.hidden ?? 2048}
+			/>
+		</div>
+	{:else if view === 'heads'}
+		<div class="pane" in:fade>
+			<QkvSplit
+				anchor="heads"
+				mode="heads"
+				heads={arch?.heads ?? 16}
+				kvHeads={arch?.kv_heads ?? 8}
+				headDim={arch?.head_dim ?? 128}
+				hidden={arch?.hidden ?? 2048}
+				progress={clock.t}
+			/>
 			<p class="fine">
-				{arch?.layers} layers, hidden size {fmtNum(arch?.hidden)}, {arch?.heads} query heads, {arch?.kv_heads} KV
-				heads of dimension {arch?.head_dim}
-				<Provenance kind="computed" compact method="From the model's config.json." />
+				Head counts and sizes from the model configuration
+				<Provenance
+					kind="computed"
+					compact
+					method="num_attention_heads, num_key_value_heads and head_dim in config.json."
+				/>
 			</p>
 		</div>
-	{:else if view === 'qkv'}
-		<div class="pane" in:fade data-anchor="qkv">
-			<div class="shapes">
-				<div class="mat"><span class="nm">x</span><span class="dim">1 × {fmtNum(arch?.hidden)}</span></div>
-				<span class="op">×</span>
-				<div class="mats">
-					<div class="mat q">
-						<span class="nm">W<sub>Q</sub></span><span class="dim">
-							{fmtNum(arch?.hidden)} × {(arch?.heads ?? 16) * (arch?.head_dim ?? 128)}
-						</span>
-					</div>
-					<div class="mat k">
-						<span class="nm">W<sub>K</sub></span><span class="dim">
-							{fmtNum(arch?.hidden)} × {(arch?.kv_heads ?? 8) * (arch?.head_dim ?? 128)}
-						</span>
-					</div>
-					<div class="mat v">
-						<span class="nm">W<sub>V</sub></span><span class="dim">
-							{fmtNum(arch?.hidden)} × {(arch?.kv_heads ?? 8) * (arch?.head_dim ?? 128)}
-						</span>
-					</div>
-				</div>
-				<span class="op">=</span>
-				<div class="mats">
-					<div class="mat q">
-						<span class="nm">q</span><span class="dim">{arch?.heads} heads × {arch?.head_dim}</span>
-					</div>
-					<div class="mat k">
-						<span class="nm">k</span><span class="dim">{arch?.kv_heads} heads × {arch?.head_dim}</span>
-					</div>
-					<div class="mat v">
-						<span class="nm">v</span><span class="dim">{arch?.kv_heads} heads × {arch?.head_dim}</span>
-					</div>
-				</div>
+	{:else if view === 'qkv-real'}
+		<div class="pane" in:fade>
+			<div class="seg" role="group" aria-label="Vector" class:ghost={player.ghostControl === 'which'}>
+				<button type="button" aria-pressed={which === 'q'} onclick={() => set('which', 'q')}>Queries</button>
+				<button type="button" aria-pressed={which === 'k'} onclick={() => set('which', 'k')}>Keys</button>
+				<button type="button" aria-pressed={which === 'v'} onclick={() => set('which', 'v')}>Values</button>
 			</div>
-			<div class="three">
-				<div>
-					<div class="cap"><span class="tag q">Query</span> head {head}</div>
-					<Heatmap rows={Q.q} labels={toks} ariaLabel="Query vectors" cell={5} cellH={12} labelWidth={84} />
+			{#key which}
+				<div in:fade>
+					<Heatmap
+						anchor="qkv-real"
+						rows={Q[which].slice(0, 12)}
+						labels={toks.slice(0, 12)}
+						ariaLabel="{which} vectors"
+						cell={18}
+						cellH={30}
+						labelWidth={150}
+					/>
 				</div>
-				<div>
-					<div class="cap"><span class="tag k">Key</span> KV head {Q.kv_head}</div>
-					<Heatmap rows={Q.k} labels={toks} ariaLabel="Key vectors" cell={5} cellH={12} labelWidth={84} />
-				</div>
-				<div>
-					<div class="cap"><span class="tag v">Value</span> KV head {Q.kv_head}</div>
-					<Heatmap rows={Q.v} labels={toks} ariaLabel="Value vectors" cell={5} cellH={12} labelWidth={84} />
-				</div>
-			</div>
+			{/key}
 			<p class="fine">
-				First {I.qkv_dims} of {arch?.head_dim} dimensions, layer {I.layer}
+				First {I.qkv_dims} of {arch?.head_dim} numbers of one head in layer {I.layer}
 				<Provenance
 					kind="measured"
 					compact
@@ -263,32 +297,22 @@
 		</div>
 	{:else if view === 'attend'}
 		<div class="pane" in:fade>
-			<p class="cap">
-				Query: the newest token <span class="mono">“{show(toks[last])}”</span> · head {head}, layer {I.layer}
-			</p>
-			<div class="att-rows">
-				<div class="ah">
-					<span>Key token</span><span data-anchor="scores">Score (log-weight)</span><span>
-						Softmax weight
-					</span>
-				</div>
-				{#each wRow as w, j (j)}
-					<div class="ar" style="--d:{j * 50}ms">
-						<span class="mono tk">{show(toks[j])}</span>
-						<span class="sb">
-							<span style="width:{((scores[j] - sMin) / (sMax - sMin || 1)) * 100}%"></span>
-						</span>
-						<span class="wb" data-anchor="mix">
-							<span style="width:{w * 100}%"></span><em>{(w * 100).toFixed(1)}%</em>
-						</span>
-					</div>
-				{/each}
-			</div>
+			<AttentionStepper
+				anchor="attend"
+				tokens={toks}
+				q={Q.q[last]}
+				keys={Q.k.slice(0, last + 1)}
+				values={Q.v.slice(0, last + 1)}
+				weights={Q.attention[last].slice(0, last + 1)}
+				{phase}
+				progress={clock.t}
+			/>
 			<p class="fine">
-				Output = Σ weight × value. <Provenance
+				Real vectors and weights, head {head}, layer {I.layer}
+				<Provenance
 					kind="measured"
 					compact
-					method="Real softmax weights; scores are their natural logarithms (exact up to a constant shift)."
+					method="Query/key/value vectors (first {I.qkv_dims} numbers) and softmax weights read out of Qwen3-1.7B."
 					runs={IF.runs}
 				/>
 			</p>
@@ -304,13 +328,14 @@
 							: 'KV-cache: append one row per step'}
 				</span>
 				<span class="counter" data-anchor="counter">
-					K/V rows computed so far: <strong class:bad={cacheMode === 'none'}>
+					rows computed: <strong class:bad={cacheMode === 'none'}>
 						{cacheMode === 'none' ? computedNoCache : computedCache}
 					</strong>
 					{#if cacheMode === 'cache'}<span class="vs">(without cache: {computedNoCache})</span>{/if}
 				</span>
 			</div>
 			<div class="kvt" data-anchor="kv-table">
+				<div class="kvh"><span></span><span>key</span><span>value</span><span></span></div>
 				{#each Array(GEN_START + STEPS) as _, r (r)}
 					{@const exists = r < nRows}
 					{@const isNew = r === nRows - 1 && step > 0}
@@ -322,7 +347,7 @@
 						class:recompute
 						class:cached={cacheMode !== 'none' && exists && !isNew}
 					>
-						<span class="mono tk">{exists ? show(toks[r] ?? '') : ''}</span>
+						<span class="mono tk">{exists ? showToken(toks[r] ?? '') : ''}</span>
 						<span class="vec k"></span>
 						<span class="vec v"></span>
 						<span class="st">
@@ -331,9 +356,6 @@
 					</div>
 				{/each}
 			</div>
-			<p class="fine">
-				One layer and one KV head shown; the same happens in all {arch?.layers} layers × {arch?.kv_heads} KV heads.
-			</p>
 		</div>
 	{:else if view === 'measured'}
 		<div class="pane" in:fade>
@@ -365,94 +387,95 @@
 							xLabel="Generated token #"
 							yLabel="ms per token"
 							yFormat={(v) => fmtMs(v)}
-							height={230}
+							height={320}
 							ariaLabel="Per-token latency with and without KV cache"
 						/>
 					</ChartFrame>
 				</div>
-				<div class="memrows" data-anchor="chart-mem">
-					<strong>Cache size after generating {D.gen_tokens} tokens</strong>
-					{#each memRows as m (m.prompt)}
-						<div class="mr">
-							<span>{m.prompt}-token prompt</span><span
-								class="bar"
-								style="width:{(m.cache / Math.max(...memRows.map((x) => x.cache))) * 100}%"
-							></span><span class="mono">{fmtBytes(m.cache)}</span>
-						</div>
-					{/each}
-				</div>
-				{#if dev === 'cpu'}<p class="fine">
-						GPU measurements need a PyTorch build with GPU support on the measuring machine; this run used the
-						CPU.
-					</p>{/if}
 			{:else}
 				<p class="fine">No KV-cache measurements available.</p>
 			{/if}
 		</div>
+	{:else if view === 'memory'}
+		<div class="pane" in:fade data-anchor="chart-mem">
+			<div class="cap">
+				<span>KV-cache size after generating {D?.gen_tokens} tokens</span>
+				<Provenance
+					kind="measured"
+					method="Bytes held by the cache tensors at the end of generation."
+					{runs}
+				/>
+			</div>
+			{#each memRows as m (m.prompt)}
+				<div class="mr">
+					<span>{m.prompt}-token prompt</span>
+					<span class="bar"><span style="width:{(m.cache / memMax) * 100}%"></span></span>
+					<span class="mono">{fmtBytes(m.cache)}</span>
+				</div>
+			{/each}
+			<p class="fine">Two vectors per token, for every KV head of every layer.</p>
+		</div>
 	{:else if view === 'formula'}
 		<div class="pane" in:fade>
-			<div class="formula" data-anchor="formula">
-				<span class="term"><b>2</b><small>K and V</small></span><span class="x">×</span>
-				<span class="term"><b>{arch?.layers}</b><small>layers</small></span><span class="x">×</span>
-				<span class="term"><b>{arch?.kv_heads}</b><small>KV heads</small></span><span class="x">×</span>
-				<span class="term"><b>{arch?.head_dim}</b><small>dims</small></span><span class="x">×</span>
-				<span class="term">
-					<b>{BYTES_PER_ELEMENT[cacheType]?.toFixed(cacheType === 'f16' ? 0 : 3)}</b><small>
-						bytes ({cacheType})
-					</small>
-				</span><span class="x">×</span>
-				<span class="term hl"><b>{fmtNum(nCtx)}</b><small>tokens</small></span><span class="x">×</span>
-				<span class="term hl"><b>{batch}</b><small>sequences</small></span><span class="x">=</span>
-				<span class="term res"><b>{fmtBytes(total)}</b><small>KV-cache</small></span>
-			</div>
-			<div class="sliders">
-				<label class:ghost={player.ghostControl === 'nCtx'}>
-					Context: <strong>{fmtTokens(nCtx)}</strong>
-					<input
-						type="range"
-						min="0"
-						max={ctxOptions.length - 1}
-						value={Math.max(0, ctxOptions.indexOf(nCtx))}
-						oninput={(e) => set('nCtx', ctxOptions[Number(e.currentTarget.value)])}
-					/>
-				</label>
-				<label class:ghost={player.ghostControl === 'batch'}>
-					Batch: <strong>{batch}</strong>
-					<input
-						type="range"
-						min="1"
-						max="64"
-						value={batch}
-						oninput={(e) => set('batch', Number(e.currentTarget.value))}
-					/>
-				</label>
-				<div
-					class="seg"
-					role="group"
-					aria-label="Cache precision"
-					class:ghost={player.ghostControl === 'cacheType'}
-				>
-					{#each ['f16', 'q8_0', 'q4_0'] as t (t)}<button
-							type="button"
-							aria-pressed={cacheType === t}
-							onclick={() => set('cacheType', t)}
-						>
-							{t.toUpperCase()}
-						</button>{/each}
+			<FormulaBuild
+				anchor="formula"
+				{terms}
+				progress={clock.t}
+				format={(v) => (v < 1024 * 1024 ? `${fmtNum(v, 0)} bytes` : fmtBytes(v))}
+				resultLabel="KV-cache"
+			/>
+			{#if clock.t >= 1}
+				<div class="sliders" in:fade>
+					<label class:ghost={player.ghostControl === 'nCtx'}>
+						Context: <strong>{fmtTokens(nCtx)}</strong>
+						<input
+							type="range"
+							min="0"
+							max={ctxOptions.length - 1}
+							value={Math.max(0, ctxOptions.indexOf(nCtx))}
+							oninput={(e) => set('nCtx', ctxOptions[Number(e.currentTarget.value)])}
+						/>
+					</label>
+					<label class:ghost={player.ghostControl === 'batch'}>
+						Sequences: <strong>{batch}</strong>
+						<input
+							type="range"
+							min="1"
+							max="64"
+							value={batch}
+							oninput={(e) => set('batch', Number(e.currentTarget.value))}
+						/>
+					</label>
+					<div
+						class="seg"
+						role="group"
+						aria-label="Cache precision"
+						class:ghost={player.ghostControl === 'cacheType'}
+					>
+						{#each ['f16', 'q8_0', 'q4_0'] as t (t)}<button
+								type="button"
+								aria-pressed={cacheType === t}
+								onclick={() => set('cacheType', t)}
+							>
+								{t.toUpperCase()}
+							</button>{/each}
+					</div>
 				</div>
-			</div>
+			{/if}
 			<p class="fine">
 				<Provenance
 					kind="computed"
 					compact
 					method="Formula with Qwen3-1.7B's config. Q8_0/Q4_0 add one 16-bit scale per 32 values."
 				/>
-				Check against measurement:
-				{#each measuredKv.slice(-3) as q (q.n_ctx)}<span class="chk">
-						{fmtTokens(q.n_ctx)} → measured {fmtBytes(q.kv_bytes)}, formula {fmtBytes(
+				Check:
+				{#each measuredKv.slice(-2) as q (q.n_ctx)}
+					<span class="chk">
+						{fmtTokens(q.n_ctx)} tokens → measured {fmtBytes(q.kv_bytes)}, formula {fmtBytes(
 							arch ? kvBytes(arch, Math.ceil((q.n_ctx + decTokens) / 256) * 256) : 0
 						)}
-					</span>{/each}
+					</span>
+				{/each}
 				<Provenance
 					kind="measured"
 					compact
@@ -460,22 +483,27 @@
 					runs={CTX.runs}
 				/>
 			</p>
-			<div class="refs">
-				{#each REFERENCE_MODELS as r (r.name)}
-					<div class="ref">
-						<span>{r.name}</span><strong>{fmtBytes(kvBytes(r.arch, nCtx, batch, cacheType))}</strong>
-					</div>
-				{/each}
-				<p class="fine">
-					<Provenance
-						kind="computed"
-						compact
-						method="Same formula with each model's published config ({REFERENCE_MODELS.map(
-							(r) => r.source
-						).join('; ')})."
-					/>
-				</p>
+		</div>
+	{:else if view === 'refs'}
+		<div class="pane" in:fade data-anchor="refs">
+			<div class="cap">
+				<span>
+					Same formula, bigger models · {fmtTokens(nCtx)} tokens × {batch} sequence{batch > 1 ? 's' : ''}
+				</span>
+				<Provenance
+					kind="computed"
+					method="KV formula with each model's published config ({REFERENCE_MODELS.map((r) => r.source).join(
+						'; '
+					)})."
+				/>
 			</div>
+			{#each [{ name: 'Qwen3-1.7B (ours)', bytes: arch ? kvBytes(arch, nCtx, batch, cacheType) : 0 }, ...REFERENCE_MODELS.map( (r) => ({ name: r.name, bytes: kvBytes(r.arch, nCtx, batch, cacheType) }) )] as r, i (r.name)}
+				<div class="mr ref" style="--d:{i * 180}ms">
+					<span>{r.name}</span>
+					<span class="bar"><span style="width:{(r.bytes / refMax) * 100}%"></span></span>
+					<span class="mono">{fmtBytes(r.bytes)}</span>
+				</div>
+			{/each}
 		</div>
 	{:else if view === 'tradeoff'}
 		<div class="pane" in:fade>
@@ -496,11 +524,6 @@
 					ariaLabel="Latency versus memory with and without KV cache"
 				/>
 			</ChartFrame>
-			<p class="fine">
-				<Rich
-					text="On the CPU, peak memory is the whole process (weights included), so the cache's own share looks small next to it; the cache-size bars in the previous step isolate it."
-				/>
-			</p>
 		</div>
 	{/if}
 </div>
@@ -508,12 +531,8 @@
 <style>
 	.pane {
 		display: grid;
-		gap: 0.9rem;
+		gap: 1rem;
 		min-width: 0;
-	}
-	.two {
-		grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-		gap: 1.25rem;
 	}
 	.cap {
 		display: flex;
@@ -521,181 +540,31 @@
 		gap: 0.5rem;
 		align-items: center;
 		justify-content: space-between;
-		font-size: var(--fs-sm);
-		margin: 0 0 0.4rem;
-	}
-	.map circle {
-		fill: var(--c-blue);
-	}
-	.map text {
-		font-size: 11px;
-		fill: var(--text-muted);
+		font-size: var(--fs-md);
+		font-weight: 600;
 	}
 	.fine {
 		margin: 0;
-		font-size: var(--fs-xs);
+		font-size: var(--fs-sm);
 		color: var(--text-faint);
 	}
 	.mono {
 		font-family: var(--font-mono);
 	}
-	.stack {
-		display: grid;
-		gap: 3px;
-		max-width: 520px;
+	.ghost {
+		box-shadow: 0 0 0 3px var(--glow);
+		border-radius: var(--radius-sm);
 	}
-	.layer {
-		height: 7px;
-		border-radius: 3px;
-		background: var(--surface-3);
-		animation: grow 400ms var(--ease) both;
-		animation-delay: calc(var(--i) * 25ms);
+	.map circle {
+		fill: var(--c-blue);
 	}
-	.layer.zoom {
-		height: auto;
-		display: grid;
-		grid-template-columns: auto 1fr 1fr;
-		gap: 0.5rem;
-		align-items: stretch;
-		padding: 0.5rem;
-		border: 1.5px solid var(--c-blue);
-		background: var(--surface);
-		margin: 0.3rem 0;
+	.map text {
+		font-size: 15px;
+		fill: var(--text);
 	}
-	.lname {
-		align-self: center;
-		font-size: var(--fs-xs);
-		font-weight: 650;
-		color: var(--text-muted);
-	}
-	.block {
-		display: grid;
-		padding: 0.5rem 0.6rem;
-		border-radius: 6px;
-		font-weight: 600;
-		font-size: var(--fs-sm);
-	}
-	.block small {
-		font-weight: 400;
-		color: var(--text-muted);
-	}
-	.block.att {
-		background: color-mix(in srgb, var(--c-blue) 14%, var(--surface));
-	}
-	.block.ffn {
-		background: var(--surface-2);
-	}
-	.shapes {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.6rem;
-	}
-	.mats {
-		display: grid;
-		gap: 4px;
-	}
-	.mat {
-		display: inline-flex;
-		gap: 0.5rem;
-		align-items: baseline;
-		padding: 0.3rem 0.6rem;
-		border: 1px solid var(--border-strong);
-		border-radius: 6px;
-		background: var(--surface-2);
-	}
-	.mat.q {
-		border-left: 4px solid var(--query);
-	}
-	.mat.k {
-		border-left: 4px solid var(--key);
-	}
-	.mat.v {
-		border-left: 4px solid var(--value);
-	}
-	.nm {
-		font-weight: 650;
-		font-family: var(--font-mono);
-	}
-	.dim {
-		font-size: var(--fs-xs);
-		color: var(--text-muted);
-	}
-	.op {
-		font-size: 1.3rem;
-		color: var(--text-faint);
-	}
-	.three {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-		gap: 0.75rem;
-	}
-	.tag {
-		padding: 0 0.4rem;
-		border-radius: 4px;
-		font-weight: 650;
-		color: var(--bg);
-	}
-	.tag.q {
-		background: var(--query);
-	}
-	.tag.k {
-		background: var(--key);
-	}
-	.tag.v {
-		background: var(--value);
-	}
-	.att-rows {
-		display: grid;
-		gap: 2px;
-		max-width: 680px;
-	}
-	.ah,
-	.ar {
-		display: grid;
-		grid-template-columns: 8rem 1fr 1.4fr;
-		gap: 0.6rem;
-		align-items: center;
-	}
-	.ah {
-		font-size: var(--fs-xs);
-		color: var(--text-faint);
-	}
-	.ar {
-		animation: rise 400ms var(--ease) both;
+	.map g {
+		animation: rise 450ms var(--ease) both;
 		animation-delay: var(--d);
-	}
-	.tk {
-		font-size: var(--fs-xs);
-		white-space: pre;
-		text-align: right;
-	}
-	.sb,
-	.wb {
-		position: relative;
-		height: 12px;
-		border-radius: 3px;
-		background: var(--surface-2);
-	}
-	.sb span,
-	.wb span {
-		display: block;
-		height: 100%;
-		border-radius: 3px;
-	}
-	.sb span {
-		background: var(--c-gray);
-	}
-	.wb span {
-		background: var(--c-blue);
-	}
-	.wb em {
-		position: absolute;
-		right: 4px;
-		top: -2px;
-		font-size: 10px;
-		font-style: normal;
-		color: var(--text-muted);
 	}
 	.gen-head {
 		display: flex;
@@ -705,21 +574,21 @@
 		align-items: center;
 	}
 	.mode-tag {
-		padding: 0.2rem 0.6rem;
+		padding: 0.3rem 0.8rem;
 		border-radius: 999px;
 		background: color-mix(in srgb, var(--c-vermillion) 16%, var(--surface));
-		font-size: var(--fs-sm);
+		font-size: var(--fs-md);
 		font-weight: 600;
 	}
 	.mode-tag.cache {
 		background: color-mix(in srgb, var(--c-blue) 16%, var(--surface));
 	}
 	.counter {
-		font-size: var(--fs-sm);
+		font-size: var(--fs-md);
 	}
 	.counter strong {
 		font-variant-numeric: tabular-nums;
-		font-size: var(--fs-lg);
+		font-size: 1.6rem;
 	}
 	.counter .bad {
 		color: var(--c-vermillion);
@@ -729,24 +598,38 @@
 	}
 	.kvt {
 		display: grid;
-		gap: 3px;
-		max-width: 560px;
+		gap: 4px;
+		max-width: 720px;
+		width: 100%;
+		margin: 0 auto;
 	}
+	.kvh,
 	.kvr {
 		display: grid;
-		grid-template-columns: 7rem 1fr 1fr 6rem;
-		gap: 0.5rem;
+		grid-template-columns: 9rem 1fr 1fr 7rem;
+		gap: 0.6rem;
 		align-items: center;
-		height: 20px;
+	}
+	.kvh {
+		font-size: var(--fs-sm);
+		color: var(--text-faint);
+		font-weight: 600;
+	}
+	.kvr {
+		height: 26px;
+	}
+	.tk {
+		font-size: var(--fs-sm);
+		white-space: pre;
+		text-align: right;
 	}
 	.vec {
-		height: 14px;
-		border-radius: 3px;
+		height: 18px;
+		border-radius: 4px;
 		background: var(--surface-3);
 		transition: background-color 200ms var(--ease);
 	}
-	.kvr.cached .vec.k,
-	.kvr.cached .vec.v {
+	.kvr.cached .vec {
 		background: color-mix(in srgb, var(--c-blue) 40%, var(--surface-2));
 	}
 	.kvr.new .vec {
@@ -765,100 +648,56 @@
 		border: 1px dashed var(--border);
 	}
 	.st {
-		font-size: var(--fs-xs);
-		color: var(--text-muted);
-	}
-	.memrows {
-		display: grid;
-		gap: 0.35rem;
 		font-size: var(--fs-sm);
+		color: var(--text-muted);
 	}
 	.mr {
 		display: grid;
-		grid-template-columns: 9rem 1fr 6rem;
-		gap: 0.5rem;
+		grid-template-columns: 11rem 1fr 7rem;
+		gap: 0.8rem;
 		align-items: center;
+		font-size: var(--fs-md);
 	}
 	.mr .bar {
-		height: 12px;
-		border-radius: 3px;
+		height: 22px;
+		border-radius: 5px;
+		background: var(--surface-2);
+	}
+	.mr .bar span {
+		display: block;
+		height: 100%;
+		border-radius: 5px;
 		background: repeating-linear-gradient(
 			135deg,
-			var(--c-orange) 0 5px,
-			color-mix(in srgb, var(--c-orange) 45%, var(--surface)) 5px 9px
+			var(--c-orange) 0 6px,
+			color-mix(in srgb, var(--c-orange) 45%, var(--surface)) 6px 11px
 		);
+		animation: growx 700ms var(--ease) both;
+		transform-origin: left;
 	}
-	.formula {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.35rem;
-	}
-	.formula .term {
-		display: grid;
-		justify-items: center;
-		padding: 0.35rem 0.6rem;
-		border-radius: 8px;
-		background: var(--surface-2);
+	.mr.ref {
 		animation: rise 450ms var(--ease) both;
-	}
-	.formula .term b {
-		font-size: var(--fs-lg);
-		font-variant-numeric: tabular-nums;
-	}
-	.formula .term small {
-		font-size: 0.7rem;
-		color: var(--text-muted);
-	}
-	.formula .term.hl {
-		background: color-mix(in srgb, var(--c-blue) 14%, var(--surface));
-	}
-	.formula .term.res {
-		background: var(--c-orange);
-		color: var(--bg);
-	}
-	.formula .term.res small {
-		color: inherit;
-		opacity: 0.85;
-	}
-	.x {
-		color: var(--text-faint);
+		animation-delay: var(--d);
 	}
 	.sliders {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1rem;
+		gap: 1.2rem;
 		align-items: end;
 	}
 	.sliders label {
 		display: grid;
-		gap: 0.2rem;
-		font-size: var(--fs-sm);
-		min-width: 180px;
-	}
-	.ghost {
-		box-shadow: 0 0 0 3px var(--glow);
-		border-radius: var(--radius-sm);
+		gap: 0.25rem;
+		font-size: var(--fs-md);
+		min-width: 200px;
 	}
 	.chk {
 		margin: 0 0.4rem;
 	}
-	.refs {
-		display: grid;
-		gap: 0.3rem;
-		max-width: 420px;
-	}
-	.ref {
-		display: flex;
-		justify-content: space-between;
-		padding: 0.3rem 0.5rem;
-		border-bottom: 1px solid var(--border);
-		font-size: var(--fs-sm);
-	}
 	@keyframes rise {
 		from {
 			opacity: 0;
-			transform: translateY(6px);
+			transform: translateY(8px);
 		}
 	}
 	@keyframes grow {
@@ -867,13 +706,18 @@
 			opacity: 0;
 		}
 	}
-	@media (max-width: 760px) {
-		.two {
-			grid-template-columns: 1fr;
+	@keyframes growx {
+		from {
+			transform: scaleX(0);
 		}
-		.ah,
-		.ar {
-			grid-template-columns: 5.5rem 1fr 1.2fr;
+	}
+	@media (max-width: 700px) {
+		.kvh,
+		.kvr {
+			grid-template-columns: 6rem 1fr 1fr 5rem;
+		}
+		.mr {
+			grid-template-columns: 7rem 1fr 5rem;
 		}
 	}
 </style>

@@ -42,12 +42,24 @@
 
 <style>
 	.rail {
-		position: sticky;
-		top: calc(var(--topbar-h) + var(--safe-top));
-		align-self: start;
-		height: calc(100dvh - var(--topbar-h) - var(--safe-top) - var(--playerbar-h) - var(--safe-bottom));
+		position: fixed;
+		z-index: 50;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: min(340px, 88vw);
 		overflow-y: auto;
-		padding: 1rem 0.5rem 1rem var(--gutter);
+		padding: calc(var(--safe-top) + 1rem) 0.75rem calc(1rem + var(--safe-bottom));
+		border-right: 1px solid var(--border);
+		background: var(--bg);
+		box-shadow: var(--shadow);
+		transform: translateX(-105%);
+		transition: transform var(--dur) var(--ease);
+		visibility: hidden;
+	}
+	.rail.open {
+		transform: none;
+		visibility: visible;
 	}
 	ol {
 		margin: 0;
@@ -58,12 +70,12 @@
 	}
 	a {
 		display: flex;
-		gap: 0.6rem;
-		padding: 0.45rem 0.55rem;
+		gap: 0.7rem;
+		padding: 0.6rem 0.7rem;
 		border-radius: var(--radius-sm);
 		color: var(--text-muted);
 		text-decoration: none;
-		font-size: var(--fs-sm);
+		font-size: var(--fs-md);
 		line-height: 1.35;
 	}
 	a:hover {
@@ -78,20 +90,20 @@
 	}
 	.num {
 		flex: none;
-		width: 1.6rem;
+		width: 1.8rem;
 		color: var(--text-faint);
 		font-variant-numeric: tabular-nums;
 		font-family: var(--font-mono);
-		font-size: var(--fs-xs);
+		font-size: var(--fs-sm);
 		padding-top: 0.15rem;
 	}
 	.t {
 		display: grid;
-		gap: 0.2rem;
+		gap: 0.25rem;
 		flex: 1;
 	}
 	.sq a {
-		margin-left: 1.1rem;
+		margin-left: 1.2rem;
 		border-left: 2px dashed var(--border-strong);
 		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 	}
@@ -101,7 +113,7 @@
 		border-top: 1px solid var(--border);
 	}
 	.tag {
-		font-size: 0.68rem;
+		font-size: 0.7rem;
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--text-faint);
@@ -121,36 +133,10 @@
 		transition: width var(--dur) var(--ease);
 	}
 	.scrim {
-		display: none;
-	}
-	@media (max-width: 1023px) {
-		.rail {
-			position: fixed;
-			z-index: 50;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			top: auto;
-			height: auto;
-			max-height: 75dvh;
-			padding: 1rem var(--gutter) calc(1rem + var(--safe-bottom));
-			border-top: 1px solid var(--border);
-			border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-			background: var(--bg);
-			box-shadow: var(--shadow);
-			transform: translateY(105%);
-			transition: transform var(--dur) var(--ease);
-		}
-		.rail.open {
-			transform: none;
-		}
-		.scrim {
-			display: block;
-			position: fixed;
-			inset: 0;
-			z-index: 45;
-			border: 0;
-			background: var(--scrim);
-		}
+		position: fixed;
+		inset: 0;
+		z-index: 45;
+		border: 0;
+		background: var(--scrim);
 	}
 </style>

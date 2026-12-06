@@ -91,8 +91,11 @@
 		align-items: center;
 		gap: 0.3rem;
 	}
-	.menu {
-		display: none;
+	.sun,
+	.moon {
+		display: grid;
+		place-items: center;
+		line-height: 0;
 	}
 	.moon {
 		display: none;
@@ -101,19 +104,19 @@
 		display: none;
 	}
 	:global(:root[data-theme='dark']) .moon {
-		display: inline;
+		display: grid;
 	}
 	@media (prefers-color-scheme: dark) {
 		:global(:root:not([data-theme='light'])) .sun {
 			display: none;
 		}
 		:global(:root:not([data-theme='light'])) .moon {
-			display: inline;
+			display: grid;
 		}
 	}
-	@media (max-width: 1023px) {
-		.menu {
-			display: inline-grid;
+	@media (max-width: 420px) {
+		.name {
+			display: none;
 		}
 	}
 	@media (max-width: 560px) {

@@ -44,6 +44,8 @@ export interface Beat {
 	aside?: { id: string; title: string };
 	/** Text alternative for the visual state of this beat. */
 	label?: string;
+	/** Title card shown instead of the scene (start of a section). */
+	card?: { kicker: string; title: string; text: string; recap?: string };
 }
 
 export interface SectionScript {

@@ -3,6 +3,7 @@
   Color is not the only cue: hovering a cell shows its value, and the table view in the parent lists numbers.
 -->
 <script lang="ts">
+	import { robustMax } from './color';
 	interface Props {
 		rows: number[][];
 		labels?: string[];
@@ -29,7 +30,7 @@
 		ariaLabel,
 		labelWidth = 96
 	}: Props = $props();
-	const amax = $derived(absmax ?? Math.max(1e-9, ...rows.flat().map(Math.abs)));
+	const amax = $derived(absmax ?? robustMax(rows));
 	const cols = $derived(rows[0]?.length ?? 0);
 	const n = $derived(visible ?? rows.length);
 	let tip = $state<{ r: number; c: number; v: number } | null>(null);
@@ -91,11 +92,11 @@
 	}
 	svg {
 		display: block;
-		max-width: 760px;
+		max-width: 900px;
 	}
 	text {
 		font-family: var(--font-mono);
-		font-size: 10px;
+		font-size: 12px;
 		fill: var(--text-muted);
 	}
 	.row {

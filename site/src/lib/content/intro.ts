@@ -3,23 +3,21 @@ import type { SectionScript } from '$lib/player/types';
 export const intro: SectionScript = {
 	id: 'intro',
 	title: 'Introduction',
-	params: { view: 'welcome', tokens: 0 },
+	params: { view: 'welcome', annotate: false },
 	beats: [
 		{
 			id: 'welcome',
 			title: 'What happens when an LLM answers?',
 			state: { view: 'welcome' },
-			anim: 0.8,
-			minHold: 2500,
+			anim: 1.0,
 			notes: [
 				{
 					id: 'w1',
-					text: 'This tutorial opens up a small language model and **measures** what it costs to run it: how long you wait, and how much memory it needs.'
+					text: 'This tutorial opens up a small language model and **measures** what it costs to run: how long you wait, and how much memory it needs.'
 				},
 				{
 					id: 'w2',
-					text: 'Every number you will see comes from real experiments on a desktop PC, and is labelled [[measured|Measured]], [[computed|Computed]] or [[inferred|Inferred]].',
-					at: 0.8
+					text: 'Every number comes from real experiments on a desktop PC, and is labelled [[measured|Measured]], [[computed|Computed]] or [[inferred|Inferred]].'
 				}
 			],
 			label: 'Title card: a visual, measured guide to LLM inference.'
@@ -28,12 +26,18 @@ export const intro: SectionScript = {
 			id: 'generate',
 			title: 'One token at a time',
 			state: { view: 'generate' },
-			anim: 3.2,
+			anim: 5.0,
 			notes: [
 				{
 					id: 'g1',
 					anchor: 'stream',
-					text: 'A language model writes text one [[token]] at a time. Each new token is appended and the whole text is fed back in to predict the next one.'
+					text: 'A language model writes text one [[token]] at a time.',
+					at: 0.05
+				},
+				{
+					id: 'g2',
+					anchor: 'stream',
+					text: 'Each new token is appended, and the whole text is fed back in to predict the next one.'
 				}
 			],
 			label: 'Tokens of a sentence appear one after another from a model box.'
@@ -42,18 +46,18 @@ export const intro: SectionScript = {
 			id: 'phases',
 			title: 'Prefill, then decode',
 			state: { view: 'timeline', annotate: false },
-			anim: 2.4,
+			anim: 3.6,
 			notes: [
 				{
 					id: 'p1',
 					anchor: 'prefill',
-					text: '[[prefill|Prefill]]: the whole prompt is processed in one parallel pass. Lots of arithmetic, done once.'
+					text: '[[prefill|Prefill]]: the whole prompt is processed in one parallel pass.',
+					at: 0.1
 				},
 				{
 					id: 'p2',
 					anchor: 'decode',
-					text: '[[decode|Decode]]: then one token per step. Every step re-reads all model weights from memory, so it is limited by memory speed, not arithmetic.',
-					at: 0.7,
+					text: '[[decode|Decode]]: then one token per step. Each step re-reads all the model’s weights from memory.',
 					provenance: 'measured'
 				}
 			],
@@ -63,18 +67,22 @@ export const intro: SectionScript = {
 			id: 'latency',
 			title: 'What “latency” means',
 			state: { view: 'timeline', annotate: true },
-			anim: 1.2,
+			anim: 1.4,
 			notes: [
 				{
 					id: 'l1',
 					anchor: 'ttft',
-					text: '[[ttft|Time to first token]] is how long you stare at an empty screen. [[itl|Inter-token latency]] is how fast the answer then streams in.'
+					text: '[[ttft|Time to first token]]: how long you stare at an empty screen.'
+				},
+				{
+					id: 'l1b',
+					anchor: 'itl',
+					text: '[[itl|Time per token]]: how fast the answer then streams in.'
 				},
 				{
 					id: 'l2',
 					kind: 'key',
-					text: 'Prefill drives the wait for the first token; decode drives the streaming speed. The techniques in this tutorial target one or both.',
-					at: 0.8
+					text: 'Every technique in this tutorial targets one or both of these.'
 				}
 			]
 		},
@@ -82,18 +90,17 @@ export const intro: SectionScript = {
 			id: 'memory',
 			title: 'Where the memory goes',
 			state: { view: 'memory' },
-			anim: 1.4,
+			anim: 1.8,
 			notes: [
 				{
 					id: 'm1',
 					anchor: 'mem-weights',
-					text: 'Most memory holds the **weights**: about 1.7 billion numbers, 2 bytes each at 16-bit precision.'
+					text: 'Most memory holds the **weights**: 1.7 billion numbers, 2 bytes each.'
 				},
 				{
 					id: 'm2',
 					anchor: 'mem-kv',
-					text: 'The [[kv-cache|KV-cache]] grows with every token of context. At 1K tokens it is small, but it scales with context length and with the number of users.',
-					at: 0.7
+					text: 'The [[kv-cache|KV-cache]] grows with every token of context, and with every simultaneous user.'
 				}
 			],
 			label: 'Measured memory breakdown of the main model on the GPU: weights, KV-cache, compute buffers.'
@@ -102,16 +109,15 @@ export const intro: SectionScript = {
 			id: 'map',
 			title: 'Five techniques, one trade-off',
 			state: { view: 'map' },
-			anim: 1.6,
+			anim: 2.0,
 			notes: [
 				{
 					id: 'mp1',
-					text: 'Each technique moves you on the same two axes: **latency** and **memory**. Some win on both, most trade one for the other.'
+					text: 'Each technique moves you on the same two axes: **latency** and **memory**.'
 				},
 				{
 					id: 'mp2',
-					text: 'Charts use line style for provenance: solid = measured, thin = computed, dashed = inferred. Hover a badge for details.',
-					at: 0.7
+					text: 'In charts, solid lines are measured, thin lines computed, dashed lines inferred.'
 				}
 			]
 		},
@@ -119,12 +125,11 @@ export const intro: SectionScript = {
 			id: 'start',
 			title: 'Choose how to watch',
 			state: { view: 'start' },
-			anim: 0.6,
-			minHold: 2000,
+			anim: 0.8,
 			notes: [
 				{
 					id: 's1',
-					text: '**Explore** at your own pace and play with the settings, or sit back in **Cinematic** mode. Both use the same screens; you can switch at any time.'
+					text: '**Explore** at your own pace, or sit back in **Cinematic** mode. You can switch at any time.'
 				}
 			]
 		}

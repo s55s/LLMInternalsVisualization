@@ -311,6 +311,10 @@
 		background: color-mix(in srgb, var(--c-blue) 18%, var(--surface));
 		color: var(--text);
 	}
+	.sq {
+		border-color: color-mix(in srgb, var(--c-blue) 45%, var(--surface));
+		background: color-mix(in srgb, var(--c-blue) 12%, var(--surface));
+	}
 	@media (max-width: 640px) {
 		.playerbar {
 			gap: 0.4rem;

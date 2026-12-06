@@ -75,7 +75,7 @@
 		if (view !== 'gantt' && view !== 'stream') return;
 		void technique;
 		anim.t = view === 'stream' ? 0 : 0;
-		const tw = gsap.to(anim, { t: 1, duration: gdur(4.6), ease: 'none' });
+		const tw = gsap.to(anim, { t: 1, duration: gdur(9), ease: 'none' });
 		return () => tw.kill();
 	});
 	const streamTl = $derived(timelines.find((t) => t.key.technique === 'continuous') ?? timelines[0]);
@@ -131,6 +131,7 @@
 		}))
 	);
 	const runs = BF.runs;
+	const cols = $derived(String(p.cols ?? 'latency'));
 	/** p95 (falls back to the median) of a Stat in seconds, as milliseconds. */
 	function p95ms(st: import('$lib/data/types').Stat): number | null {
 		if (!('m' in st)) return null;
@@ -255,40 +256,50 @@
 					{runs}
 				/>
 			</div>
-			<table class="cmp">
-				<thead>
-					<tr>
-						<th>Technique</th><th>TTFT p95</th><th>End-to-end p95</th><th>Throughput</th><th>
-							Padding waste
-						</th><th>Peak KV reserved</th>
-					</tr>
-				</thead>
-				<tbody>
-					{#each cmpRows as r (r.technique + r.timeout_ms)}
+			{#key cols}
+				<table class="cmp" in:fade>
+					<thead>
 						<tr>
-							<th>
-								<span class="dot" style="background:{TCOLOR[r.technique]}"
-								></span>{r.technique[0].toUpperCase() + r.technique.slice(1)}{r.technique === 'dynamic'
-									? ` (${r.timeout_ms} ms)`
-									: ''}
-							</th>
-							<td>{fmtMs(p95ms(r.ttft_s))}</td>
-							<td>
-								<span class="mini">
-									<span style="width:{((p95ms(r.e2e_s) ?? 0) / 1000 / maxE2e) * 100}%"></span>
-								</span>{fmtMs(p95ms(r.e2e_s))}
-							</td>
-							<td>
-								<span class="mini tp">
-									<span style="width:{((r.throughput_tps ?? 0) / maxTp) * 100}%"></span>
-								</span>{fmtNum(r.throughput_tps, 0)} tok/s
-							</td>
-							<td>{fmtPct(r.waste_fraction)}</td>
-							<td>{fmtBytes((r.kv_peak_reserved_tokens ?? 0) * kvpt)}</td>
+							<th>Technique</th>
+							{#if cols === 'latency'}
+								<th>Wait for first token (p95)</th><th>Whole answer (p95)</th>
+							{:else}
+								<th>Throughput</th><th>Padding waste</th><th>Peak KV memory</th>
+							{/if}
 						</tr>
-					{/each}
-				</tbody>
-			</table>
+					</thead>
+					<tbody>
+						{#each cmpRows as r, i (r.technique + r.timeout_ms)}
+							<tr style="--d:{i * 250}ms">
+								<th>
+									<span class="dot" style="background:{TCOLOR[r.technique]}"
+									></span>{r.technique[0].toUpperCase() + r.technique.slice(1)}{r.technique === 'dynamic'
+										? ` (${r.timeout_ms} ms)`
+										: ''}
+								</th>
+								{#if cols === 'latency'}
+									<td>{fmtMs(p95ms(r.ttft_s))}</td>
+									<td>
+										<span class="mini">
+											<span style="width:{((p95ms(r.e2e_s) ?? 0) / 1000 / maxE2e) * 100}%"></span>
+										</span>
+										{fmtMs(p95ms(r.e2e_s))}
+									</td>
+								{:else}
+									<td>
+										<span class="mini tp">
+											<span style="width:{((r.throughput_tps ?? 0) / maxTp) * 100}%"></span>
+										</span>
+										{fmtNum(r.throughput_tps, 0)} tok/s
+									</td>
+									<td>{fmtPct(r.waste_fraction)}</td>
+									<td>{fmtBytes((r.kv_peak_reserved_tokens ?? 0) * kvpt)}</td>
+								{/if}
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			{/key}
 			<p class="fine">
 				Peak KV memory is computed from the measured peak token count × {fmtBytes(kvpt)} per token (16-bit cache)
 				<Provenance
@@ -421,7 +432,17 @@
 	.cmp {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: var(--fs-sm);
+		font-size: var(--fs-lg);
+	}
+	.cmp tbody tr {
+		animation: rowin 450ms var(--ease) both;
+		animation-delay: var(--d);
+	}
+	@keyframes rowin {
+		from {
+			opacity: 0;
+			transform: translateX(-8px);
+		}
 	}
 	.cmp th,
 	.cmp td {
@@ -447,8 +468,8 @@
 	}
 	.mini {
 		display: inline-block;
-		width: 60px;
-		height: 8px;
+		width: 90px;
+		height: 12px;
 		margin-right: 0.4rem;
 		border-radius: 3px;
 		background: var(--surface-2);

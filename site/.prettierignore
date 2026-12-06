@@ -10,3 +10,5 @@ src/lib/components/Rich.svelte
 src/lib/components/Term.svelte
 src/lib/components/Popover.svelte
 src/lib/components/Provenance.svelte
+test-results/
+playwright-report/

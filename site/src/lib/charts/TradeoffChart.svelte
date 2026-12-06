@@ -44,7 +44,7 @@
 		selected = null,
 		logX = false,
 		logY = false,
-		height = 280,
+		height = 340,
 		anchor,
 		ariaLabel,
 		onSelect
@@ -148,11 +148,11 @@
 	}
 	.label {
 		fill: var(--text-muted);
-		font-size: 12px;
+		font-size: 14px;
 		font-weight: 550;
 	}
 	.better {
-		font-size: 11px;
+		font-size: 13px;
 		fill: var(--text-faint);
 	}
 	.ln {
@@ -180,7 +180,7 @@
 		stroke-width: 2;
 	}
 	.pt text {
-		font-size: 11px;
+		font-size: 13.5px;
 		fill: var(--text-muted);
 	}
 	.pt.sel circle {

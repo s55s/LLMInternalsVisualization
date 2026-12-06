@@ -34,7 +34,7 @@
 		yLog = false,
 		xFormat = (v) => String(v),
 		yFormat = (v) => String(v),
-		height = 260,
+		height = 300,
 		yMin,
 		yMax,
 		xTicks,
@@ -120,10 +120,10 @@
 		);
 	}
 	const markerPath: Record<string, string> = {
-		circle: 'M0,-3.6A3.6,3.6 0 1,1 0,3.6A3.6,3.6 0 1,1 0,-3.6Z',
-		square: 'M-3.2,-3.2H3.2V3.2H-3.2Z',
-		triangle: 'M0,-4L3.8,3H-3.8Z',
-		diamond: 'M0,-4.2L4.2,0L0,4.2L-4.2,0Z'
+		circle: 'M0,-4.6A4.6,4.6 0 1,1 0,4.6A4.6,4.6 0 1,1 0,-4.6Z',
+		square: 'M-4,-4H4V4H-4Z',
+		triangle: 'M0,-5L4.8,3.8H-4.8Z',
+		diamond: 'M0,-5.2L5.2,0L0,5.2L-5.2,0Z'
 	};
 </script>
 
@@ -190,7 +190,7 @@
 	}
 	.label {
 		fill: var(--text-muted);
-		font-size: 12px;
+		font-size: 14px;
 		font-weight: 550;
 	}
 	.hl {
@@ -200,7 +200,7 @@
 	.series .line {
 		fill: none;
 		stroke: var(--c);
-		stroke-width: 2.2;
+		stroke-width: 2.8;
 		stroke-linejoin: round;
 		stroke-linecap: round;
 		stroke-dasharray: 1;
@@ -236,7 +236,7 @@
 		stroke-width: 2;
 	}
 	.fail text {
-		font-size: 10px;
+		font-size: 12px;
 		fill: var(--text-muted);
 	}
 	@keyframes draw {

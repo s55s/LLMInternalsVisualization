@@ -13,10 +13,8 @@ import { byId, nextMain, type SectionMeta } from '$lib/content/sections';
 import { settings } from '$lib/stores/settings.svelte';
 import { gsap } from 'gsap';
 import { isOpen, openWindow, remaining, spaceAction, type SideQuestWindow } from './sidequest';
-import { animSeconds, clampSpeed, glossaryRefs, holdMs } from './timing';
+import { animSeconds, clampSpeed, glossaryRefs, noteSchedule } from './timing';
 import type { Beat, Mode, Note, SectionScript } from './types';
-
-const MAX_VISIBLE_NOTES = 2;
 
 class Player {
 	mode = $state<Mode>('explore');
@@ -25,7 +23,9 @@ class Player {
 	beatIndex = $state(0);
 	/** Scene parameters: section defaults ⊕ beat state ⊕ visitor/ghost changes. */
 	params = $state<Record<string, unknown>>({});
+	/** The note currently shown (one at a time; notes are sub-steps of a beat). */
 	visibleNotes = $state<Note[]>([]);
+	noteIndex = $state(-1);
 	/** Glossary definitions to show as cards (cinematic, first occurrence). */
 	definitionCards = $state<string[]>([]);
 	/** Beat progress 0..1 (for the scrubber). */
@@ -113,18 +113,21 @@ class Player {
 		this.syncUrl();
 
 		const anim = settings.reducedMotion ? 0.15 : animSeconds(beat);
-		const newTerms = this.mode === 'cinematic' ? this.newTermsIn(beat) : [];
-		const hold = holdMs(beat, newTerms.length) / 1000;
+		// Definition cards (cinematic): each newly introduced glossary term is shown with the note that uses it.
+		const defs = (beat.notes ?? []).map((n) => (this.mode === 'cinematic' ? this.newTermsIn(n.text) : []));
+		const { slots, total } = noteSchedule(
+			beat,
+			anim,
+			defs.map((d) => d.length)
+		);
 		const tl = gsap.timeline({
 			paused: true,
 			onUpdate: () => (this.progress = tl.progress()),
 			onComplete: () => this.onBeatComplete()
 		});
-		for (const note of beat.notes ?? []) {
-			tl.call(() => this.showNote(note), [], (note.at ?? 0.35) * anim);
-		}
-		if (newTerms.length) {
-			tl.call(() => (this.definitionCards = newTerms), [], anim * 0.5);
+		this.noteIndex = -1;
+		for (const slot of slots) {
+			tl.call(() => this.showNote(slot.index, defs[slot.index]), [], slot.start / 1000);
 		}
 		if (this.mode === 'cinematic') {
 			for (const step of beat.ghost ?? []) {
@@ -134,7 +137,7 @@ class Player {
 				tl.call(() => this.openSideQuestWindow(beat.junction!.sideQuest), [], 0);
 			}
 		}
-		tl.to({}, { duration: anim + hold });
+		tl.to({}, { duration: total / 1000 });
 		this.tl = tl;
 		if (autoplay || this.mode === 'explore') {
 			this.playing = true;
@@ -142,26 +145,27 @@ class Player {
 		} else {
 			// Paused cinematic: show the end state of the beat statically.
 			tl.progress(1, true).pause();
-			this.visibleNotes = (beat.notes ?? []).slice(-MAX_VISIBLE_NOTES);
+			this.showNote((beat.notes ?? []).length - 1, []);
 		}
 	}
 
-	private newTermsIn(beat: Beat): string[] {
+	private newTermsIn(text: string): string[] {
 		const out: string[] = [];
-		for (const n of beat.notes ?? []) {
-			for (const t of glossaryRefs(n.text)) {
-				if (!this.seenTerms.has(t)) {
-					this.seenTerms.add(t);
-					out.push(t);
-				}
+		for (const t of glossaryRefs(text)) {
+			if (!this.seenTerms.has(t)) {
+				this.seenTerms.add(t);
+				out.push(t);
 			}
 		}
-		return out.slice(0, 2);
+		return out.slice(0, 1);
 	}
 
-	private showNote(note: Note): void {
-		const next = [...this.visibleNotes.filter((n) => n.id !== note.id), note];
-		this.visibleNotes = next.slice(-MAX_VISIBLE_NOTES);
+	/** Show note `i` of the current beat (and its definition cards); -1 clears. */
+	showNote(i: number, defs: string[] = []): void {
+		const note = this.beat?.notes?.[i];
+		this.noteIndex = note ? i : -1;
+		this.visibleNotes = note ? [note] : [];
+		this.definitionCards = defs;
 	}
 
 	private applyGhost(set: Record<string, unknown>, control: string | null): void {
@@ -176,8 +180,8 @@ class Player {
 			this.next(true);
 		} else {
 			this.playing = false;
-			// Keep every note of the beat visible at the end state in Explore mode.
-			this.visibleNotes = (this.beat?.notes ?? []).slice(-MAX_VISIBLE_NOTES);
+			// Explore: the last note stays; earlier ones are one click away (note dots).
+			if (this.noteIndex < 0) this.showNote((this.beat?.notes ?? []).length - 1, []);
 		}
 	}
 

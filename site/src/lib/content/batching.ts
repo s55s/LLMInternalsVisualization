@@ -3,20 +3,37 @@ import type { SectionScript } from '$lib/player/types';
 export const batching: SectionScript = {
 	id: 'batching',
 	title: 'Batching',
-	params: { view: 'why', technique: 'static', load: 2, batch: 8, metric: 'e2e' },
+	params: { view: 'why', technique: 'static', load: 2, batch: 8, metric: 'e2e', cols: 'latency' },
 	beats: [
+		{
+			id: 'start',
+			title: 'Batching',
+			card: {
+				kicker: 'Part 5 of 5',
+				title: 'Batching',
+				text: 'Serving many users at once: how requests are grouped, and what each way costs.',
+				recap:
+					'Speculative decoding: idle compute can check guesses, and buy lower latency with a little memory.'
+			},
+			anim: 1.0,
+			minHold: 4500
+		},
 		{
 			id: 'why',
 			title: 'Why batch at all?',
 			state: { view: 'why' },
-			anim: 1.4,
-			minHold: 4500,
+			anim: 1.6,
 			notes: [
 				{
 					id: 'w1',
 					anchor: 'chart-batch',
-					text: 'Advancing several sequences together reads the weights once for all of them. Total throughput climbs with the [[batch]] size while each sequence slows down only a little, until the hardware saturates.',
+					text: 'A [[batch]] advances several sequences in the same step, reading the weights once for all of them.',
 					provenance: 'measured'
+				},
+				{
+					id: 'w2',
+					anchor: 'chart-batch',
+					text: 'Total throughput climbs with the batch size, while each sequence slows down only a little.'
 				}
 			]
 		},
@@ -24,48 +41,54 @@ export const batching: SectionScript = {
 			id: 'stream',
 			title: 'A stream of requests',
 			state: { view: 'stream' },
-			anim: 1.6,
+			anim: 4.0,
 			notes: [
 				{
 					id: 's1',
 					anchor: 'stream',
-					text: 'Real traffic is a stream: requests arrive at random times with very different prompt and answer lengths. How we group them decides latency, throughput and memory.',
+					text: 'Real traffic is a stream: requests arrive at random times, with very different lengths.',
 					provenance: 'measured'
-				}
+				},
+				{ id: 's2', text: 'How we group them decides waiting time, throughput and memory.' }
 			]
 		},
 		{
 			id: 'static',
 			title: 'Static batching',
 			state: { view: 'gantt', technique: 'static' },
-			anim: 5.0,
-			minHold: 3000,
+			anim: 9.6,
 			notes: [
 				{
 					id: 'st1',
 					anchor: 'gantt',
-					text: '**Static**: wait until a full batch of requests is queued, then run it to completion. Short prompts are [[padding|padded]] to the longest one and every sequence runs as long as the longest answer.',
+					text: '**Static**: wait until the batch is full, then run it to completion.',
+					at: 0.05,
 					provenance: 'measured'
 				},
 				{
 					id: 'st2',
-					at: 0.7,
-					text: 'Hatched = padding: real compute and memory spent on nothing. Early arrivals wait for the batch to fill.'
-				}
+					anchor: 'gantt',
+					text: 'Short requests are [[padding|padded]] to the longest one (hatched): real work spent on nothing.'
+				},
+				{ id: 'st3', text: 'Early arrivals have to wait until the batch fills up.' }
 			]
 		},
 		{
 			id: 'dynamic',
 			title: 'Dynamic batching',
 			state: { view: 'gantt', technique: 'dynamic' },
-			anim: 5.0,
-			minHold: 2500,
+			anim: 9.6,
 			notes: [
 				{
 					id: 'd1',
 					anchor: 'gantt',
-					text: '**Dynamic**: dispatch when the batch is full *or* the oldest request has waited a few milliseconds. Less waiting at low load, but still padded and still run to completion.',
+					text: '**Dynamic**: start when the batch is full *or* the oldest request has waited a few milliseconds.',
+					at: 0.05,
 					provenance: 'measured'
+				},
+				{
+					id: 'd2',
+					text: 'Less waiting, but still padded and still run to completion.'
 				}
 			]
 		},
@@ -73,14 +96,18 @@ export const batching: SectionScript = {
 			id: 'ragged',
 			title: 'Ragged batching',
 			state: { view: 'gantt', technique: 'ragged' },
-			anim: 5.0,
-			minHold: 2500,
+			anim: 9.6,
 			notes: [
 				{
 					id: 'r1',
 					anchor: 'gantt',
-					text: '**[[ragged|Ragged]]** batching drops the padding: sequences of different lengths are packed back to back and each stops at its own length. The waste disappears, but a finished slot still idles until the whole batch is done.',
+					text: '**[[ragged|Ragged]]**: no padding. Sequences of different lengths are packed together, and each stops at its own length.',
+					at: 0.05,
 					provenance: 'measured'
+				},
+				{
+					id: 'r2',
+					text: 'The waste disappears, but a finished slot still sits idle until the whole batch is done.'
 				}
 			]
 		},
@@ -88,39 +115,53 @@ export const batching: SectionScript = {
 			id: 'continuous',
 			title: 'Continuous batching',
 			state: { view: 'gantt', technique: 'continuous' },
-			anim: 5.0,
-			minHold: 3000,
+			anim: 9.6,
 			notes: [
 				{
 					id: 'c1',
 					anchor: 'gantt',
-					text: '**[[continuous-batching|Continuous]]** batching admits new requests at every decode step: a finished slot is refilled immediately. No padding, no idle slots, the shortest waits.',
+					text: '**[[continuous-batching|Continuous]]**: new requests join at every step, so a free slot is refilled immediately.',
+					at: 0.05,
 					provenance: 'measured'
 				},
+				{ id: 'c2', text: 'No padding, no idle slots, the shortest waits.' },
 				{
-					id: 'c2',
-					at: 0.75,
+					id: 'c3',
 					kind: 'key',
 					text: 'This is what modern inference servers do (vLLM, TGI, llama.cpp’s server).'
 				}
 			]
 		},
 		{
-			id: 'compare',
-			title: 'Compare the four',
-			state: { view: 'compare' },
-			anim: 1.2,
-			minHold: 6000,
+			id: 'compare-latency',
+			title: 'Compare: waiting time',
+			state: { view: 'compare', cols: 'latency' },
+			anim: 1.8,
 			controls: ['load', 'batch'],
-			ghost: [
-				{ at: 2.0, set: { load: 0.5 }, control: 'load' },
-				{ at: 4.0, set: { load: 4 }, control: 'load' }
-			],
 			notes: [
 				{
 					id: 'm1',
 					anchor: 'compare',
-					text: 'Measured on the same request trace. Under light load the differences are small; under heavy load continuous batching keeps latency low while the others queue up.',
+					text: 'All four on the same request stream: how long users wait.',
+					provenance: 'measured'
+				},
+				{
+					id: 'm2',
+					text: 'Continuous batching keeps the wait shortest; static batching makes everyone wait for the slowest.'
+				}
+			]
+		},
+		{
+			id: 'compare-cost',
+			title: 'Compare: throughput and memory',
+			state: { view: 'compare', cols: 'cost' },
+			anim: 1.8,
+			controls: ['load', 'batch'],
+			notes: [
+				{
+					id: 'm3',
+					anchor: 'compare',
+					text: 'Padding wastes compute and reserves memory for tokens that carry no information.',
 					provenance: 'measured'
 				}
 			]
@@ -129,17 +170,17 @@ export const batching: SectionScript = {
 			id: 'tradeoff',
 			title: 'Trade-off: batching',
 			state: { view: 'tradeoff' },
-			anim: 1.0,
-			minHold: 4500,
+			anim: 1.2,
 			controls: ['metric'],
 			notes: [
 				{
 					id: 't1',
 					anchor: 'tradeoff',
 					kind: 'key',
-					text: 'Batching mostly buys **throughput**: more users per GPU. Padding wastes memory and compute; ragged and continuous batching keep memory proportional to the real tokens.',
+					text: 'Batching mostly buys **throughput**: more users per GPU.',
 					provenance: 'measured'
-				}
+				},
+				{ id: 't2', text: 'Ragged and continuous batching keep memory proportional to the real tokens.' }
 			]
 		}
 	]

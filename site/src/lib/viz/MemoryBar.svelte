@@ -17,7 +17,7 @@
 		label?: string;
 		height?: number;
 	}
-	let { segments, max, label, height = 34 }: Props = $props();
+	let { segments, max, label, height = 44 }: Props = $props();
 	const total = $derived(segments.reduce((s, x) => s + Math.max(0, x.bytes), 0));
 	const scale = $derived(max ?? total);
 </script>
@@ -105,7 +105,7 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-size: var(--fs-xs);
+		font-size: var(--fs-sm);
 		color: var(--text-muted);
 	}
 	.keys li {

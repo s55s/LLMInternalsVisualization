@@ -53,7 +53,7 @@ describe('section scripts', () => {
 			const noteIds = s.beats.flatMap((b) => (b.notes ?? []).map((n) => n.id));
 			expect(new Set(noteIds).size).toBe(noteIds.length);
 			for (const b of s.beats) {
-				expect((b.notes ?? []).length).toBeLessThanOrEqual(2);
+				expect((b.notes ?? []).length).toBeLessThanOrEqual(3);
 				for (const n of b.notes ?? [])
 					for (const t of glossaryRefs(n.text)) expect(GLOSSARY[t], `unknown term ${t}`).toBeDefined();
 				if (b.junction) expect(SECTIONS.find((x) => x.id === b.junction!.sideQuest)?.sideQuestOf).toBe(s.id);

@@ -4,10 +4,15 @@ import {
 	beatDurationMs,
 	clampSpeed,
 	countWords,
+	DEFINITION_CARD_MS,
 	glossaryRefs,
-	holdMs,
+	LOOK_MS,
+	MIN_NOTE_MS,
 	nextSpeed,
-	SIDE_QUEST_WINDOW_MS
+	noteSchedule,
+	readingMs,
+	SIDE_QUEST_WINDOW_MS,
+	TAIL_MS
 } from '../../src/lib/player/timing';
 import type { Beat } from '../../src/lib/player/types';
 
@@ -25,17 +30,35 @@ describe('timing', () => {
 	it('extracts glossary refs', () => {
 		expect(glossaryRefs('see [[token]] and [[kv-cache|the cache]]')).toEqual(['token', 'kv-cache']);
 	});
-	it('hold is at least the minimum and grows with reading time', () => {
-		expect(holdMs(beat('short'))).toBe(1500);
-		const long = beat(Array(220).fill('word').join(' '));
-		expect(holdMs(long)).toBeCloseTo(60_000);
-		expect(holdMs(beat('short'), 2)).toBe(1500 + 1200);
+	it('a note stays at least the minimum time and longer when it is long', () => {
+		expect(readingMs('short')).toBe(MIN_NOTE_MS);
+		expect(readingMs(Array(150).fill('word').join(' '))).toBeCloseTo(60_000 + LOOK_MS);
+		expect(readingMs('short', 1)).toBe(MIN_NOTE_MS + DEFINITION_CARD_MS);
+	});
+	it('notes of a beat are shown one after another', () => {
+		const b: Beat = {
+			id: 'b',
+			title: 'B',
+			anim: 2,
+			notes: [
+				{ id: 'a', text: 'first', at: 0.5 },
+				{ id: 'b', text: 'second', at: 0 }
+			]
+		};
+		const { slots, total } = noteSchedule(b);
+		expect(slots[0]).toEqual({ index: 0, start: 1000, end: 1000 + MIN_NOTE_MS });
+		expect(slots[1].start).toBe(slots[0].end); // never before the previous note has been read
+		expect(total).toBe(slots[1].end + TAIL_MS);
+	});
+	it('minHold extends a beat without notes', () => {
+		const { total } = noteSchedule({ id: 'b', title: 'B', anim: 1, minHold: 3000 });
+		expect(total).toBe(4000 + TAIL_MS);
 	});
 	it('all parts of a beat scale with speed', () => {
 		const b = beat('short', { anim: 1 });
-		expect(beatDurationMs(b, 1)).toBe(2500);
-		expect(beatDurationMs(b, 2)).toBe(1250);
-		expect(beatDurationMs(b, 0.5)).toBe(5000);
+		const one = beatDurationMs(b, 1);
+		expect(beatDurationMs(b, 2)).toBeCloseTo(one / 2);
+		expect(beatDurationMs(b, 0.5)).toBeCloseTo(one * 2);
 	});
 	it('clamps and snaps custom speeds', () => {
 		expect(clampSpeed(10)).toBe(3);
