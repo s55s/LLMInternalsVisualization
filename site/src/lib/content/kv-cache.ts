@@ -41,7 +41,7 @@ export const kvCache: SectionScript = {
 				{
 					id: 'e1b',
 					anchor: 'emb-matrix',
-					text: 'That row, 2,048 numbers long, is the token’s [[embedding]]. Colours show the real values: blue negative, orange positive.',
+					text: 'That row is the token’s [[embedding]]: 2,048 numbers in Qwen3-1.7B. Colours show the real values: blue negative, orange positive.',
 					provenance: 'measured'
 				}
 			],
@@ -70,7 +70,7 @@ export const kvCache: SectionScript = {
 				{
 					id: 'l1',
 					anchor: 'stack',
-					text: 'The vectors flow through 28 identical **layers**.'
+					text: 'The vectors then flow through a stack of **layers**: 28 in Qwen3-1.7B. Every layer has the same structure, but its own learned weights.'
 				},
 				{
 					id: 'l1b',
@@ -130,7 +130,7 @@ export const kvCache: SectionScript = {
 				{
 					id: 'q5',
 					anchor: 'heads',
-					text: 'Qwen3 has 16 query heads but only 8 key/value heads: pairs of query heads share one ([[gqa|grouped-query attention]]).'
+					text: 'Qwen3-1.7B has 16 query heads but only 8 key/value heads: pairs of query heads share one ([[gqa|grouped-query attention]]).'
 				},
 				{ id: 'q6', text: 'Fewer key/value heads means a smaller cache: half the size here.' }
 			]
