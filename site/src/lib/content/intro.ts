@@ -13,7 +13,7 @@ export const intro: SectionScript = {
 			notes: [
 				{
 					id: 'w1',
-					text: 'This tutorial opens up a small language model, **Qwen3-1.7B**, and **measures** what it costs to run: how long you wait, and how much memory it needs. Where another model is used, the text says so.'
+					text: 'This tutorial opens up a small language model, **Qwen3-1.7B**, and shows what it costs to run, based on real measurements: how long you wait, and how much memory it needs. Where another model is used, the text says so.'
 				},
 				{
 					id: 'w2',
