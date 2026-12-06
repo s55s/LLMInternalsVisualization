@@ -132,6 +132,27 @@ def run(run: Run, cfg: dict[str, Any], backend: str = "cpu") -> None:
 
     presets = {name: tokenize(tok, text) for name, text in cfg["presets"].items()}
 
+    # Attention deep inside a longer text: full attention rows (all earlier keys) for a window of tokens in the
+    # middle, so the site can show that even there a large share still goes to the text's first token.
+    long_cfg = cfg.get("long_text")
+    long_attn = None
+    if long_cfg:
+        ltoks = tokenize(tok, long_cfg["text"])
+        lids = torch.tensor([[t["id"] for t in ltoks]])
+        with torch.no_grad():
+            lout = model(input_ids=lids, output_attentions=True)
+        n = len(ltoks)
+        w1 = min(n, int(long_cfg.get("window_end", n * 2 // 3)))
+        w0 = max(1, w1 - int(long_cfg.get("window", 10)))
+        long_attn = {
+            "text": long_cfg["text"],
+            "tokens": ltoks,
+            "window": [w0, w1],
+            "heads": {
+                str(h): [_r(lout.attentions[L][0, h, i, : i + 1].numpy(), 4) for i in range(w0, w1)] for h in heads
+            },
+        }
+
     run.artifact("internals", {
         "model": mid, "layer": L, "heads": heads, "sentence": sentence, "tokens": tokens,
         "embedding": {"dims": ed, "values": _r(tok_emb[:, :ed]), "norms": _r(np.linalg.norm(tok_emb, axis=1)),
@@ -140,6 +161,7 @@ def run(run: Run, cfg: dict[str, Any], backend: str = "cpu") -> None:
                           "explained_variance": _r(explained)},
         "qkv": qkv, "qkv_dims": qd, "next_tokens": next_tokens, "presets": presets,
         "presets_text": cfg["presets"],
+        "long_attention": long_attn,
     })
     archs = {m: arch_numbers(m) for m in ("qwen3-0.6b", "qwen3-1.7b", "qwen3-4b", "qwen3.5-2b")}
     run.artifact("architectures", archs)

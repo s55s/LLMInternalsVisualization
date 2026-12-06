@@ -600,6 +600,41 @@
               "additionalProperties": {
                 "type": "string"
               }
+            },
+            "long_attention": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "text",
+                "tokens",
+                "window",
+                "heads"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "tokens": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Token"
+                  }
+                },
+                "window": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "heads": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/$defs/Matrix"
+                  }
+                }
+              }
             }
           }
         },

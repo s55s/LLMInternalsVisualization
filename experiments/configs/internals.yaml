@@ -7,6 +7,15 @@ presets:
   hungarian: "Megszentségteleníthetetlenségeskedéseitekért nem kell aggódni."
   emoji: "Inference is fast 🚀 but memory is tight 🧠."
   number: "Pi is approximately 3.14159265358979323846."
+# A longer text for the attention-sink example: rows for a window of tokens in the middle of it.
+long_text:
+  text: >-
+    The Danube is the second-longest river in Europe. It rises in the Black Forest in Germany and
+    flows south-east for about 2,850 kilometres, passing through or touching ten countries before it
+    empties into the Black Sea. Since ancient times it has been an important trade route, and today
+    it connects cities such as Vienna, Budapest and Belgrade with the sea.
+  window: 10
+  window_end: 48
 layer: 14
 heads: [0, 5]
 qkv_dims: 32
