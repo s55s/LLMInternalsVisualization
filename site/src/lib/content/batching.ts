@@ -33,7 +33,7 @@ export const batching: SectionScript = {
 				{
 					id: 'w2',
 					anchor: 'chart-batch',
-					text: 'Total throughput climbs with the batch size, while each sequence slows down only a little.'
+					text: 'Total throughput climbs with the batch size. Each sequence slows down too: only a little for small batches, clearly for large ones.'
 				}
 			]
 		},
@@ -88,7 +88,7 @@ export const batching: SectionScript = {
 				},
 				{
 					id: 'd2',
-					text: 'Less waiting, but still padded and still run to completion.'
+					text: 'Much less waiting when traffic is light. Under heavy load the batches fill anyway, so it behaves like static: still padded, still run to completion.'
 				}
 			]
 		},
@@ -147,7 +147,7 @@ export const batching: SectionScript = {
 				},
 				{
 					id: 'm2',
-					text: 'Continuous batching keeps the wait shortest; static batching makes everyone wait for the slowest.'
+					text: 'Continuous batching keeps the wait shortest. With static and dynamic batching, everyone waits for the slowest request in their batch.'
 				}
 			]
 		},
