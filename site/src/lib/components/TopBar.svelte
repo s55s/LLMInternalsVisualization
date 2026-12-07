@@ -86,6 +86,11 @@
 	.spacer {
 		flex: 1;
 	}
+	/* the two mode buttons always stay side by side (the shared .seg style may wrap); the name wraps instead */
+	.mode {
+		flex: none;
+		flex-wrap: nowrap;
+	}
 	.mode button {
 		display: inline-flex;
 		align-items: center;
