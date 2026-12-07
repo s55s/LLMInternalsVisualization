@@ -29,9 +29,9 @@ export function parseInline(src: string): Inline[] {
 	return out;
 }
 
-/** Plain-text rendering (aria labels, tests). */
+/** Plain-text rendering (aria labels, tests). Bold and italic text may hold other markup, e.g. a term. */
 export function toPlain(src: string): string {
 	return parseInline(src)
-		.map((n) => n.v)
+		.map((n) => (n.t === 'b' || n.t === 'i' ? toPlain(n.v) : n.v))
 		.join('');
 }

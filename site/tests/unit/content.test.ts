@@ -41,6 +41,7 @@ describe('markdown', () => {
 			'math'
 		]);
 		expect(toPlain('[[token|tokens]] are **cut**')).toBe('tokens are cut');
+		expect(toPlain('**[[ragged|Ragged]]**: no padding')).toBe('Ragged: no padding');
 	});
 });
 
@@ -54,8 +55,10 @@ describe('section scripts', () => {
 			expect(new Set(noteIds).size).toBe(noteIds.length);
 			for (const b of s.beats) {
 				expect((b.notes ?? []).length).toBeLessThanOrEqual(3);
-				for (const n of b.notes ?? [])
+				for (const n of b.notes ?? []) {
 					for (const t of glossaryRefs(n.text)) expect(GLOSSARY[t], `unknown term ${t}`).toBeDefined();
+					expect(toPlain(n.text), `markup left in note ${n.id}`).not.toMatch(/\[\[|\]\]|\*\*/);
+				}
 				if (b.junction) expect(SECTIONS.find((x) => x.id === b.junction!.sideQuest)?.sideQuestOf).toBe(s.id);
 			}
 			expect(SECTIONS.find((x) => x.id === s.id)).toBeDefined();
