@@ -410,6 +410,10 @@
 		background: var(--surface-2);
 		overflow: hidden;
 	}
+	/* the track clips its contents, so a highlighted segment draws its outline just inside its edge */
+	.track :global([data-anchor].is-focus) {
+		outline-offset: -3px;
+	}
 	.pre,
 	.dec {
 		position: absolute;

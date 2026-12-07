@@ -36,7 +36,11 @@
 	/** Below this, text in a scaled scene gets too small; the rest scrolls inside the stage. */
 	const MIN_SCALE = 0.7;
 	let fits = $state(false);
-	let room = $state(0);
+	/** Padding of the room (and pulled back with a negative margin): the highlight outline around a note's
+	 *  target reaches 9px outside it, and the room clips at its padding edge. Keep in sync with the CSS. */
+	const ROOM_PAD = 10;
+	let roomBox = $state(0);
+	const room = $derived(Math.max(0, roomBox - 2 * ROOM_PAD));
 	let natural = $state(0);
 	const scale = $derived(
 		fits && !isDocument && room > 0 && natural > room ? Math.max(MIN_SCALE, room / natural) : 1
@@ -83,7 +87,7 @@
 			{#key player.beat.id}<TitleCard {...player.beat.card} />{/key}
 		{:else}
 			<div class="beat-title" aria-hidden="true">{player.beat?.title ?? ''}</div>
-			<div class="room" bind:clientHeight={room}>
+			<div class="room" bind:clientHeight={roomBox}>
 				<!-- the box takes the scaled height, so the unscaled layout box doesn't make the room scroll -->
 				<div
 					class="scene-box"
@@ -169,7 +173,9 @@
 		transform-origin: top center;
 	}
 	.scene-box.scaled {
-		overflow-y: clip;
+		overflow: clip;
+		/* room for the highlight outline (see ROOM_PAD) */
+		overflow-clip-margin: 10px;
 	}
 	@media (max-width: 700px) {
 		.stage {
@@ -207,6 +213,9 @@
 			min-height: 0;
 			/* wide content scrolls sideways; vertically only when even the smallest scale is not enough */
 			overflow: auto;
+			/* room for the highlight outline at the edges, without changing the layout (see ROOM_PAD) */
+			padding: 10px;
+			margin: -10px;
 			/* visuals size themselves against the room (cqh) instead of the window, leaving space for
 			   their controls and captions; whatever is still too tall gets scaled */
 			container-type: size;

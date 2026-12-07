@@ -77,6 +77,10 @@
 		background: var(--surface-2);
 		border: 1px solid var(--border);
 	}
+	/* the bar clips its segments (rounded ends), so a highlighted one draws its outline just inside its edge */
+	.bar .seg:global(.is-focus) {
+		outline-offset: -3px;
+	}
 	.seg {
 		height: 100%;
 		background: var(--c);
