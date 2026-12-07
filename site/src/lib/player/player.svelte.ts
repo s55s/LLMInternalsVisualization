@@ -159,7 +159,8 @@ class Player {
 				tl.call(() => this.openSideQuestWindow(beat.junction!.sideQuest), [], 0);
 			}
 		}
-		tl.to({}, { duration: total / 1000 });
+		// From the beat's start (position 0): appended, it would start after the last note or ghost step.
+		tl.to({}, { duration: total / 1000 }, 0);
 		this.tl = tl;
 		if (autoplay) {
 			this.playing = true;

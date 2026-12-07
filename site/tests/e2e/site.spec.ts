@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { speculative } from '../../src/lib/content/speculative';
+import { noteSchedule } from '../../src/lib/player/timing';
 
 /** The player fills in the section title once the page has hydrated and loaded its script. */
 async function hydrated(page: Page) {
@@ -90,6 +92,23 @@ test('prev/next in Explore mode keep a pause, but move on from a finished beat',
 	await expect(play).toHaveAttribute('aria-label', 'Play');
 	await play.click();
 	await expect(play).toHaveAttribute('aria-label', 'Pause');
+});
+
+test('a beat lasts as long as its note schedule', async ({ page }) => {
+	const beat = speculative.beats.find((b) => b.id === 'first-rejected')!;
+	const expected = noteSchedule(beat).total / 2; // ms of real time at 2×
+	await page.goto('/speculative-decoding/#partial');
+	await hydrated(page);
+	await page.getByRole('button', { name: /^\d/ }).first().click(); // speed menu (e.g. "1×")
+	await page.getByRole('menuitemradio', { name: '2×' }).click();
+	const play = page.locator('.playerbar button.play');
+	await page.getByRole('button', { name: 'Next beat' }).click();
+	const t0 = Date.now();
+	await expect(play).toHaveAttribute('aria-label', 'Pause');
+	await expect(play).toHaveAttribute('aria-label', 'Replay', { timeout: expected + 10_000 });
+	const elapsed = Date.now() - t0;
+	expect(elapsed).toBeGreaterThan(expected - 500);
+	expect(elapsed).toBeLessThan(expected + 1500);
 });
 
 test('a note picked in Explore mode is not overridden by the note schedule', async ({ page }) => {
