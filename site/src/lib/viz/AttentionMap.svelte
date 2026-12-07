@@ -15,15 +15,55 @@
 	let hover = $state<number | null>(null);
 	const n = $derived(tokens.length);
 	const shownRows = $derived(rows ?? n);
-	const labelW = 150;
-	const tipW = 300;
-	const W = $derived(labelW + n * cell + 16 + tipW);
-	const H = $derived(116 + n * cell + 4);
-
 	function show(t: string): string {
 		const s = t.replace(/\n/g, '⏎');
 		return s.startsWith(' ') ? '·' + s.slice(1) : s;
 	}
+
+	/** Smallest label size on screen, in px, and the label size range in figure units. */
+	const MIN_PX = 13;
+	const FS_MIN = 16;
+	const FS_MAX = 28; // rows are `cell` (30) apart, so the labels still fit
+	const SVG_MAX_W = 980; // keep in sync with the CSS below
+	const longest = $derived(Math.max(1, ...tokens.map((t) => show(t).length)));
+	/** Geometry for label size `fs`: label column, column header (labels rotated by 55°) and tooltip. */
+	function geometry(fs: number) {
+		const text = longest * 0.62 * fs; // monospace: about 0.6 em per character
+		const labelW = Math.max(150, Math.ceil(text + 14));
+		const head = Math.max(116, Math.ceil(text * Math.sin((55 * Math.PI) / 180) + fs + 10));
+		const tip = fs / FS_MIN; // the tooltip grows with the labels
+		const W = labelW + n * cell + 16 + 300 * tip;
+		const H = head + n * cell + 4;
+		return { fs, labelW, head, tip, W, H };
+	}
+	// The room the figure gets: its width and the CSS height cap (resolved to px).
+	let boxW = $state(0);
+	let maxH = $state(Infinity);
+	let svgEl = $state<SVGSVGElement>();
+	$effect(() => {
+		const el = svgEl;
+		if (!el) return;
+		const measure = () => {
+			const m = parseFloat(getComputedStyle(el).maxHeight);
+			maxH = Number.isFinite(m) && m > 0 ? m : Infinity;
+		};
+		measure();
+		const ro = new ResizeObserver(measure);
+		ro.observe(el.parentElement ?? el);
+		return () => ro.disconnect();
+	});
+	const g = $derived.by(() => {
+		let geo = geometry(FS_MIN);
+		if (boxW <= 0) return geo;
+		// a few rounds: larger labels make the figure larger, which shrinks it a little more on screen
+		for (let i = 0; i < 4; i++) {
+			const k = Math.min(Math.min(boxW, SVG_MAX_W) / geo.W, maxH / geo.H);
+			const fs = Math.min(FS_MAX, Math.max(FS_MIN, MIN_PX / k));
+			if (Math.abs(fs - geo.fs) < 0.25) break;
+			geo = geometry(fs);
+		}
+		return geo;
+	});
 	// Power scale (display only): attention is very peaked, so small weights would be invisible on a linear scale.
 	const shade = (w: number) => Math.pow(Math.max(0, Math.min(1, w)), 0.4);
 	const top3 = $derived(
@@ -37,15 +77,17 @@
 	);
 </script>
 
-<div class="am" data-anchor={anchor}>
+<div class="am" data-anchor={anchor} bind:clientWidth={boxW}>
 	<svg
-		viewBox="0 0 {W} {H}"
+		bind:this={svgEl}
+		viewBox="0 0 {g.W} {g.H}"
+		style:--label-fs="{g.fs}px"
 		width="100%"
 		role="img"
 		aria-label="Attention weights between {n} tokens; each row shows which earlier tokens a token attends to."
 		onmouseleave={() => (hover = null)}
 	>
-		<g transform="translate({labelW} 112)">
+		<g transform="translate({g.labelW} {g.head - 4})">
 			{#each tokens as t, j (j)}
 				<text
 					class="col"
@@ -63,7 +105,7 @@
 					class:hov={hover === i}
 					onmouseenter={() => i < shownRows && (hover = i)}
 				>
-					<rect class="hit" x={-labelW} y={i * cell} width={labelW + n * cell} height={cell} />
+					<rect class="hit" x={-g.labelW} y={i * cell} width={g.labelW + n * cell} height={cell} />
 					<text class="rl" x="-8" y={i * cell + cell * 0.68} text-anchor="end">{show(tokens[i])}</text>
 					{#each row as w, j (j)}
 						{#if j <= i}
@@ -89,23 +131,22 @@
 				</g>
 			{/each}
 			{#if hover !== null}
-				{@const ty = Math.min(hover * cell - 6, n * cell - 116)}
+				{@const ty = Math.min(hover * cell - 6, n * cell - 116 * g.tip)}
 				<g class="tip" transform="translate({n * cell + 16} {ty})">
 					<line x1="-14" x2="-2" y1={hover * cell - ty + cell / 2} y2={hover * cell - ty + cell / 2} />
-					<rect width={tipW - 8} height="116" rx="8" />
-					<text x="14" y="28" class="th">“{show(tokens[hover])}” looks at:</text>
-					{#each top3 as d, k (d.j)}
-						<text x="14" y={56 + k * 24}>
-							{show(tokens[d.j])}<tspan class="pct" dx="8">{(d.w * 100).toFixed(0)}%</tspan>
-						</text>
-					{/each}
+					<g transform="scale({g.tip})">
+						<rect width="292" height="116" rx="8" />
+						<text x="14" y="28" class="th">“{show(tokens[hover])}” looks at:</text>
+						{#each top3 as d, k (d.j)}
+							<text x="14" y={56 + k * 24}>
+								{show(tokens[d.j])}<tspan class="pct" dx="8">{(d.w * 100).toFixed(0)}%</tspan>
+							</text>
+						{/each}
+					</g>
 				</g>
 			{/if}
 		</g>
 	</svg>
-	<p class="hint">
-		Hover over a row to see which earlier tokens it looks at most. Hatched cells: hidden by the causal mask.
-	</p>
 </div>
 
 <style>
@@ -123,7 +164,7 @@
 	}
 	text {
 		font-family: var(--font-mono);
-		font-size: 16px;
+		font-size: var(--label-fs, 16px);
 		fill: var(--text-muted);
 	}
 	.col.hl {
@@ -173,10 +214,5 @@
 	.tip .pct {
 		fill: var(--text-muted);
 		font-family: var(--font-sans);
-	}
-	.hint {
-		margin: 0;
-		font-size: var(--fs-sm);
-		color: var(--text-faint);
 	}
 </style>

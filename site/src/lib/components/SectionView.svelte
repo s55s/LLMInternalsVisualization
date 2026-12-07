@@ -211,7 +211,7 @@
 			   their controls and captions; whatever is still too tall gets scaled */
 			container-type: size;
 			--viz-max-h: max(220px, calc(100cqh - 6.5rem));
-			--viz-tall-max-h: max(260px, calc(100cqh - 4.5rem));
+			--viz-tall-max-h: max(260px, calc(100cqh - 3.4rem));
 		}
 		.fit .caption-slot {
 			height: var(--caption-h);

@@ -463,6 +463,11 @@
 							Head {h}
 						</button>{/each}
 				</div>
+				<!-- beside the controls rather than under the map, so the map gets the height -->
+				<p class="map-hint">
+					Hover over a row to see which earlier tokens it looks at most. Hatched cells: hidden by the causal
+					mask.
+				</p>
 				<Provenance
 					kind="measured"
 					method="Softmax attention weights of layer {I.layer} for the sample sentence, read out of Qwen3-1.7B (Transformers, FP32, CPU)."
@@ -871,6 +876,13 @@
 	}
 	.slot.full {
 		background: var(--c-blue);
+	}
+	.map-hint {
+		flex: 1 1 16rem;
+		margin: 0;
+		font-size: var(--fs-xs);
+		line-height: 1.35;
+		color: var(--text-faint);
 	}
 	.row-between {
 		display: flex;
