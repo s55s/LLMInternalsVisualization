@@ -69,6 +69,29 @@ test('a finished beat in Explore mode offers a replay', async ({ page }) => {
 	await expect(play).toHaveAttribute('aria-label', 'Pause');
 });
 
+test('prev/next in Explore mode keep a pause, but move on from a finished beat', async ({ page }) => {
+	await page.goto('/quantization/#start');
+	await hydrated(page);
+	const play = page.locator('.playerbar button.play');
+	const count = page.locator('.where .count');
+	// a finished beat is not a pause: Next plays the next beat
+	await expect(play).toHaveAttribute('aria-label', 'Replay', { timeout: 15000 });
+	await page.getByRole('button', { name: 'Next beat' }).click();
+	await expect(count).toHaveText(/^2\//);
+	await expect(play).toHaveAttribute('aria-label', 'Pause');
+	// a pause the visitor chose survives Next and Prev
+	await play.click();
+	await page.getByRole('button', { name: 'Next beat' }).click();
+	await expect(count).toHaveText(/^3\//);
+	await expect(play).toHaveAttribute('aria-label', 'Play');
+	await expect(page.locator('.tick.cur .fill')).toHaveAttribute('style', /width:\s*0%/);
+	await page.getByRole('button', { name: 'Previous beat' }).click();
+	await expect(count).toHaveText(/^2\//);
+	await expect(play).toHaveAttribute('aria-label', 'Play');
+	await play.click();
+	await expect(play).toHaveAttribute('aria-label', 'Pause');
+});
+
 test('a note picked in Explore mode is not overridden by the note schedule', async ({ page }) => {
 	await page.goto('/quantization/#interval');
 	await hydrated(page);

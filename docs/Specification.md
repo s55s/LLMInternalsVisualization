@@ -602,6 +602,7 @@ export const script: SectionScript = {
 
 - The visitor moves freely: next/previous beat, the scrubber, jumping to any section or side-quest from the rail, deep links.
 - A beat's animation plays at the chosen speed and then **stops at the end state**. Notes stay visible until the visitor moves on.
+- Moving to another beat plays it, unless the visitor paused: then the player waits at the start of that beat (with its first note), as in cinematic mode. A beat that has simply finished doesn't count as paused.
 - Interactive controls are live. Changing a configuration re-renders the scene in place (animated transition), and charts update from the bundled data.
 - Side-quests show as a branch card ("Side-quest: Tokenization methods · 3 min") at their junction. The visitor can open or skip it.
 

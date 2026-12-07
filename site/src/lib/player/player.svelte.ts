@@ -78,7 +78,7 @@ class Player {
 		const idx = pending ?? (beatId ? script.beats.findIndex((b) => b.id === beatId) : -1);
 		this.beatIndex = Math.min(script.beats.length - 1, Math.max(0, idx));
 		this.params = { ...script.params };
-		this.enterBeat(this.mode === 'cinematic' && this.playing);
+		this.enterBeat(this.mode === 'explore' || this.playing);
 	}
 
 	unload(script: SectionScript): void {
@@ -102,6 +102,7 @@ class Player {
 		return s;
 	}
 
+	/** Enter the current beat: play it from the start, or wait paused at its start. */
 	private enterBeat(autoplay: boolean): void {
 		const beat = this.beat;
 		if (!beat || !this.script) return;
@@ -142,12 +143,13 @@ class Player {
 		}
 		tl.to({}, { duration: total / 1000 });
 		this.tl = tl;
-		if (autoplay || this.mode === 'explore') {
+		if (autoplay) {
 			this.playing = true;
 			tl.play(0);
 		} else {
-			// Paused cinematic: wait at the start of the beat (the timeline is created paused), with its
-			// first note, so the progress bar matches the screen and Play runs the whole beat.
+			// Paused: wait at the start of the beat (the timeline is created paused), with its first
+			// note, so the progress bar matches the screen and Play runs the whole beat.
+			this.playing = false;
 			this.progress = 0;
 			this.showNote(0, defs[0]);
 		}
@@ -200,8 +202,11 @@ class Player {
 	goto(index: number): void {
 		if (!this.script) return;
 		const i = Math.min(this.script.beats.length - 1, Math.max(0, index));
+		// A pause the visitor chose survives navigation. In Explore, a beat that has simply finished
+		// isn't paused, so moving on plays the next one.
+		const finished = this.mode === 'explore' && (this.tl?.progress() ?? 1) >= 1;
 		this.beatIndex = i;
-		this.enterBeat(this.mode === 'cinematic' && this.playing);
+		this.enterBeat(this.playing || finished);
 	}
 
 	next(auto = false): void {
