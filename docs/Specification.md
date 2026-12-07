@@ -508,10 +508,10 @@ Picks up directly from the tokenized sample sentence.
 
 - **Glossary** (`src/lib/content/glossary.ts`): token, tokenizer, vocabulary, embedding, context window, prefill, decode, TTFT, inter-token latency, throughput, attention, causal mask, query/key/value, head, GQA, KV-cache, quantization, scale, zero-point, block, RTN, calibration, importance matrix, perplexity, KL divergence, draft model, target model, acceptance rate, batch, padding, ragged, continuous batching, memory-bound, compute-bound, Measured/Computed/Inferred.
 - **In-text terms** are marked with a subtle dotted underline. Hover, focus or tap opens a definition popover.
-- **First occurrence in cinematic mode:** a compact definition card appears in the caption area, under the note that introduces the term, and adds to that note's reading time.
+- **First occurrence in cinematic mode:** a compact definition card appears inside the note that introduces the term, below its text, and adds to that note's reading time.
 - **Directed notes (captions):** notes are shown as a caption directly **under** the visualization, in the same reading column.
-  - **Notes are sub-steps.** They appear in sequence, each with its own reading time. Dots above the caption show the sub-steps; in Explore mode they are clickable, and a note picked this way stays until the visitor picks another, presses play or leaves the beat (the beat's note schedule no longer overrides it). A new note enters at the top and pushes the earlier ones down smoothly inside a scroll box that is tall enough for the current note and the whole previous one (plus a short peek when there are more, capped at about half the screen height), so two notes stay readable after a push-down. Earlier notes of the beat are reached by scrolling; the box has no visible scrollbar, a gradient fades whichever edge has more content beyond it, and a small arrow marks that scrolling is possible. A new note scrolls the box back to the top.
-  - The caption is part of the page flow (it never covers the figure). In Cinematic mode the page scrolls just enough to keep a newly arrived note in view.
+  - **Notes are sub-steps.** They appear in sequence, each with its own reading time. Dots above the caption show the sub-steps; in Explore mode they are clickable, and a note picked this way stays until the visitor picks another, presses play or leaves the beat (the beat's note schedule no longer overrides it). A new note enters at the top and pushes the earlier ones down smoothly inside a scroll box that is tall enough for the current note and the whole previous one (plus a short peek when there are more, capped by the caption area), so two notes stay readable after a push-down. Earlier notes of the beat are reached by scrolling; the box has no visible scrollbar, a gradient fades whichever edge has more content beyond it, and a small arrow marks that scrolling is possible. A new note scrolls the box back to the top.
+  - The caption never covers the figure. On desktop it has a fixed-height area below the stage (§8.8); on phones and short windows it is part of the page flow, and in Cinematic mode the page scrolls just enough to keep a newly arrived note in view.
   - When a note appears, its anchored element is emphasized with a crisp outline (no blur), and the rest of the scene dims.
   - Notes are short: one idea each, at most three per beat. A beat with several charts or panels is split into several beats, one primary visual each.
   - Notes can be `info` (default), `key` (a core takeaway, styled more prominently) or `data` (shows the provenance badge).
@@ -523,8 +523,10 @@ Picks up directly from the tokenized sample sentence.
 ### 8.8 Global UI
 
 - **Layout (all sizes): one centered reading column** (about 980 px wide), so the eyes move up and down only.
-  - Top to bottom: the step title, the visualization stage, the caption (current note). The caption sticks above the player bar, so it is always visible.
-  - Large visualizations scale down to the height left above the caption; wide content scrolls inside the stage, never the page.
+  - Top to bottom: the step title, the visualization stage, the caption (current note).
+  - **Desktop windows (wider than 700 px and at least 600 px tall) never scroll the page.** The column fits between the top bar and the player bar. The caption gets a fixed-height area at the bottom (so the stage doesn't move when a note arrives), and the stage takes the rest. Visualizations size themselves against the stage's height; a scene that is still too tall is scaled down as a whole, to at most 70%, and beyond that scrolls inside the stage. Dense views get compact layouts so they stay readable on a window about 950 px tall. Long documents (Methodology) scroll as a page.
+  - Phones and short windows keep the page flow: stage, then caption, with the page scrolling.
+  - Wide content scrolls inside the stage, never the page.
   - The section list is a drawer, opened from the menu button in the top bar.
   - Bottom: the **player bar**, fixed, with safe-area insets. The top bar holds the menu, title, mode switch, theme toggle and settings.
   - Text and visual elements are large: 17 px body text, about 19 px captions, 13–15 px chart text. Touch targets are ≥ 44px.

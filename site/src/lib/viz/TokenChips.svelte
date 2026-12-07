@@ -1,4 +1,7 @@
-<!-- Tokens as rounded chips with IDs underneath; leading spaces shown subtly as “·”. -->
+<!--
+  Tokens as rounded chips with IDs underneath; leading spaces shown subtly as “·”. The compact `inline` size
+  runs the tokens on like text and marks the boundaries with alternating tints (for comparing many rows).
+-->
 <script lang="ts">
 	import { dur } from '$lib/player/motion';
 	import { fly } from 'svelte/transition';
@@ -17,7 +20,7 @@
 		highlight?: number[];
 		anchor?: string;
 		stagger?: number;
-		size?: 'sm' | 'md';
+		size?: 'inline' | 'sm' | 'md';
 		mono?: boolean;
 	}
 	let {
@@ -96,7 +99,25 @@
 		font-size: 0.95rem;
 	}
 	.sm .chip {
-		padding: 0.15rem 0.35rem;
+		padding: 0.1rem 0.35rem;
+	}
+	.sm {
+		gap: 5px;
+	}
+	.inline {
+		gap: 2px 0;
+	}
+	.inline .chip {
+		padding: 0.05rem 0.1rem;
+		border: none;
+		border-radius: 3px;
+		background: color-mix(in srgb, var(--c-blue) 16%, var(--surface));
+	}
+	.inline .chip:nth-child(even) {
+		background: color-mix(in srgb, var(--c-orange) 20%, var(--surface));
+	}
+	.inline .txt {
+		font-size: 0.92rem;
 	}
 	.sp {
 		color: var(--text-faint);

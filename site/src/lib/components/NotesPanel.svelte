@@ -1,7 +1,9 @@
 <!--
   Caption under the stage (§8.7): one note at a time, large and centered in the reading column. Dots show
-  the note sub-steps of the current beat (clickable in Explore mode). Definition cards, the side-quest prompt,
-  the junction card and "resume" appear in the same place, so the eyes never leave the column.
+  the note sub-steps of the current beat (clickable in Explore mode). Definition cards sit inside the note that
+  introduces the term; the side-quest prompt, the junction card and "resume" appear right below, so the eyes
+  never leave the column. In a window-fitted column (SectionView) the notes box gets the caption slot's
+  height minus whatever those extras take.
 -->
 <script lang="ts">
 	import { term } from '$lib/content/glossary';
@@ -32,6 +34,7 @@
 	let gap = $state(0);
 	let atTop = $state(true);
 	let atBottom = $state(true);
+	let extrasH = $state(0);
 	const boxH = $derived.by(() => {
 		if (firstH <= 0) return undefined;
 		if (stack.length < 2 || secondH <= 0) return firstH;
@@ -131,6 +134,7 @@
 			class:fade-top={!atTop}
 			class:fade-bottom={!atBottom}
 			style:height={boxH === undefined ? undefined : `${boxH}px`}
+			style:max-height={extrasH > 0 ? `calc(var(--notes-max, 55vh) - ${extrasH}px - 0.6rem)` : undefined}
 			aria-live="polite"
 			bind:this={scroller}
 			onscroll={updateEdges}
@@ -147,6 +151,18 @@
 				>
 					{#if n.kind === 'key'}<span class="kicker">Key point</span>{/if}
 					<p><Rich text={n.text} /></p>
+					{#if k === 0}
+						{#each player.definitionCards as id (id)}
+							{@const t = term(id)}
+							{#if t}
+								<div class="defcard" in:fly={{ y: 8, duration: 280 }} out:fade={{ duration: 150 }}>
+									<span class="kicker">Definition</span>
+									<strong>{t.term}</strong>
+									<span class="def">{t.def}</span>
+								</div>
+							{/if}
+						{/each}
+					{/if}
 				</div>
 			{/each}
 		</div>
@@ -164,66 +180,57 @@
 		{/if}
 	</div>
 
-	{#each player.definitionCards as id (id)}
-		{@const t = term(id)}
-		{#if t}
-			<div class="defcard" in:fly={{ y: 8, duration: 280 }} out:fade={{ duration: 150 }}>
-				<span class="kicker">Definition</span>
-				<strong>{t.term}</strong>
-				<span class="def">{t.def}</span>
-			</div>
-		{/if}
-	{/each}
-
-	{#if player.windowOpen && player.sideQuestWindow}
-		{@const sq = byId(player.sideQuestWindow.sideQuest)}
-		<button
-			class="sq-prompt"
-			type="button"
-			onclick={() => player.enterSideQuest()}
-			transition:fade={{ duration: 150 }}
-		>
-			<svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
-				<circle cx="18" cy="18" r="15" class="bg" />
-				<circle
-					cx="18"
-					cy="18"
-					r="15"
-					class="fg"
-					style="stroke-dashoffset:{(1 - player.windowRemaining) * 94.25}"
-				/>
-			</svg>
-			<span>
-				<span class="kicker">Side-quest · {sq.minutes} min</span>
-				<strong>{sq.title}</strong>
-				<span class="how">
-					<span class="kb">Press <kbd>Space</kbd> to take it</span><span class="tap">Tap to take it</span>
+	<div class="extras" bind:offsetHeight={extrasH}>
+		{#if player.windowOpen && player.sideQuestWindow}
+			{@const sq = byId(player.sideQuestWindow.sideQuest)}
+			<button
+				class="sq-prompt"
+				type="button"
+				onclick={() => player.enterSideQuest()}
+				transition:fade={{ duration: 150 }}
+			>
+				<svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+					<circle cx="18" cy="18" r="15" class="bg" />
+					<circle
+						cx="18"
+						cy="18"
+						r="15"
+						class="fg"
+						style="stroke-dashoffset:{(1 - player.windowRemaining) * 94.25}"
+					/>
+				</svg>
+				<span>
+					<span class="kicker">Side-quest · {sq.minutes} min</span>
+					<strong>{sq.title}</strong>
+					<span class="how">
+						<span class="kb">Press <kbd>Space</kbd> to take it</span><span class="tap">Tap to take it</span>
+					</span>
 				</span>
-			</span>
-		</button>
-	{/if}
+			</button>
+		{/if}
 
-	{#if junction && player.mode === 'explore'}
-		<div class="junction">
-			<Icon name="branch" />
-			<div>
-				<span class="kicker">Optional side-quest · {junction.minutes} min</span>
-				<strong>{junction.title}</strong>
-				<div class="actions">
-					<button class="btn primary" type="button" onclick={() => player.enterSideQuest(junction.id)}>
-						Take the side-quest
-					</button>
-					<button class="btn" type="button" onclick={() => player.next()}>Skip</button>
+		{#if junction && player.mode === 'explore'}
+			<div class="junction">
+				<Icon name="branch" />
+				<div>
+					<span class="kicker">Optional side-quest · {junction.minutes} min</span>
+					<strong>{junction.title}</strong>
+					<div class="actions">
+						<button class="btn primary" type="button" onclick={() => player.enterSideQuest(junction.id)}>
+							Take the side-quest
+						</button>
+						<button class="btn" type="button" onclick={() => player.next()}>Skip</button>
+					</div>
 				</div>
 			</div>
-		</div>
-	{/if}
+		{/if}
 
-	{#if player.interrupted}
-		<button class="btn primary resume" type="button" onclick={() => player.resumeCinematic()}>
-			<Icon name="play" size={16} /> Resume cinematic
-		</button>
-	{/if}
+		{#if player.interrupted}
+			<button class="btn primary resume" type="button" onclick={() => player.resumeCinematic()}>
+				<Icon name="play" size={16} /> Resume cinematic
+			</button>
+		{/if}
+	</div>
 </section>
 
 <style>
@@ -252,7 +259,7 @@
 		overscroll-behavior: contain;
 		scrollbar-width: none;
 		/* two long notes on a small screen would push the stage away; beyond this, scrolling takes over */
-		max-height: 55vh;
+		max-height: var(--notes-max, 55vh);
 		/* same duration as the push-down (animate:flip), so the box grows with the notes */
 		transition: height 550ms var(--ease);
 		/* gradient fade over whichever edge has more content beyond it */
@@ -375,12 +382,22 @@
 		cursor: default;
 	}
 	.defcard {
-		width: 100%;
-		padding: 0.6rem 1rem;
+		margin-top: 0.6rem;
+		padding: 0.5rem 0.8rem;
 		border: 1px dashed var(--border-strong);
-		border-radius: var(--radius);
+		border-radius: var(--radius-sm);
 		background: var(--surface-2);
-		font-size: 0.88em;
+		font-size: 0.85em;
+		line-height: 1.45;
+	}
+	.extras {
+		display: grid;
+		gap: 0.6rem;
+		justify-items: center;
+		width: 100%;
+	}
+	.extras:empty {
+		display: none;
 	}
 	.defcard strong {
 		margin-right: 0.4rem;

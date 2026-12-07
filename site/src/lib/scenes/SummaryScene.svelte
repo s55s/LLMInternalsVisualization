@@ -285,15 +285,20 @@
 			{/if}
 		</svg>
 	</div>
-	{#if player.mode === 'explore'}<ul class="details">
-			{#each points as p (p.id)}
-				<li>
-					<span class="sw" style="background:{p.color}"></span><strong>{p.label}</strong>: memory {fmtR(
-						p.mem
-					)}, latency {fmtR(p.lat)} <span class="n">({p.note})</span>
-				</li>
-			{/each}
-		</ul>{/if}
+	{#if player.mode === 'explore'}
+		<details class="nums">
+			<summary>Show the numbers</summary>
+			<ul class="details">
+				{#each points as p (p.id)}
+					<li>
+						<span class="sw" style="background:{p.color}"></span><strong>{p.label}</strong>: memory {fmtR(
+							p.mem
+						)}, latency {fmtR(p.lat)} <span class="n">({p.note})</span>
+					</li>
+				{/each}
+			</ul>
+		</details>
+	{/if}
 </div>
 
 <style>
@@ -358,6 +363,15 @@
 	}
 	a {
 		cursor: pointer;
+	}
+	.nums summary {
+		width: fit-content;
+		font-size: var(--fs-sm);
+		color: var(--text-muted);
+		cursor: pointer;
+	}
+	.nums[open] summary {
+		margin-bottom: 0.4rem;
 	}
 	.details {
 		margin: 0;

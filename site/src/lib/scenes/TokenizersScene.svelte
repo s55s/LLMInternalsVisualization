@@ -51,14 +51,14 @@
 						<div class="meta">
 							<strong>{shortName[k]}</strong>
 							<span>{tz.method}</span>
-							<span class="n">
-								{tz.texts[textKey]?.count ?? 0} tokens · vocabulary {fmtNum(tz.vocab_size)}
+							<span>
+								<span class="n">{tz.texts[textKey]?.count ?? 0} tokens</span> · vocab {fmtNum(tz.vocab_size)}
 							</span>
 						</div>
 						{#key textKey}<TokenChips
 								tokens={pieces(k, textKey)}
 								showIds={false}
-								size={focus === 'all' ? 'sm' : 'md'}
+								size={focus === 'all' ? 'inline' : 'md'}
 								stagger={focus === 'all' ? 6 : 40}
 							/>{/key}
 					</div>
@@ -80,22 +80,20 @@
 					method="Token counts from the real tokenizers (no special tokens)."
 				/>
 			</div>
-			{#each texts as t (t)}
-				<div class="grp">
+			<div class="ct" style:--cols={order.length}>
+				<span></span>
+				{#each order as k (k)}<span class="ch">{shortName[k]}</span>{/each}
+				{#each texts as t (t)}
 					<span class="gl">{t}</span>
-					<div class="bars">
-						{#each order as k (k)}
-							{@const c = T.tokenizers[k].texts[t]?.count ?? 0}
-							<div class="bar-row">
-								<span class="bn">{shortName[k]}</span>
-								<span class="bar" style="width:{(c / maxCount) * 100}%" class:bytes={k === 'byt5-bytes'}
-								></span>
-								<span class="bv">{c}</span>
-							</div>
-						{/each}
-					</div>
-				</div>
-			{/each}
+					{#each order as k (k)}
+						{@const c = T.tokenizers[k].texts[t]?.count ?? 0}
+						<span class="cell">
+							<span class="bv">{c}</span>
+							<span class="bar" style="width:{(c / maxCount) * 100}%" class:bytes={k === 'byt5-bytes'}></span>
+						</span>
+					{/each}
+				{/each}
+			</div>
 		</div>
 	{:else}
 		<div class="pane" in:fade>
@@ -147,7 +145,7 @@
 	}
 	.row {
 		display: grid;
-		grid-template-columns: 10rem 1fr;
+		grid-template-columns: 10.5rem 1fr;
 		gap: 0.75rem;
 		padding: 0.55rem 0.6rem;
 		border-radius: var(--radius);
@@ -184,31 +182,30 @@
 		justify-content: space-between;
 		align-items: center;
 	}
-	.grp {
+	/* texts × tokenizers: each cell has the count and a bar on one scale for the whole table */
+	.ct {
 		display: grid;
-		grid-template-columns: 6rem 1fr;
-		gap: 0.6rem;
-		align-items: start;
+		grid-template-columns: 6rem repeat(var(--cols), minmax(0, 1fr));
+		gap: 0.5rem 0.9rem;
+		align-items: end;
+	}
+	.ch {
+		font-size: var(--fs-xs);
+		font-weight: 600;
+		color: var(--text-muted);
 	}
 	.gl {
 		font-size: var(--fs-sm);
 		text-transform: capitalize;
 		color: var(--text-muted);
-		padding-top: 0.1rem;
 	}
-	.bars {
+	.cell {
 		display: grid;
 		gap: 3px;
-	}
-	.bar-row {
-		display: grid;
-		grid-template-columns: 3.2rem 1fr 2.4rem;
-		align-items: center;
-		gap: 0.4rem;
-		font-size: var(--fs-xs);
+		font-size: var(--fs-sm);
 	}
 	.bar {
-		height: 10px;
+		height: 8px;
 		border-radius: 3px;
 		background: var(--c-blue);
 		transition: width 600ms var(--ease);

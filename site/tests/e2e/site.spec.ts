@@ -170,6 +170,24 @@ test('reduced motion still shows every beat', async ({ browser }, info) => {
 	await ctx.close();
 });
 
+test('on a desktop window every beat fits without page scrolling', async ({ page }, info) => {
+	test.skip(info.project.name === 'mobile', 'phones keep the scrolling layout');
+	test.setTimeout(240_000);
+	await page.setViewportSize({ width: 1357, height: 948 });
+	// Methodology is a long document and scrolls on purpose.
+	for (const route of ROUTES.filter((r) => r !== '/methodology/')) {
+		await page.goto(route);
+		await hydrated(page);
+		const count = Number((await page.locator('.where .count').textContent())?.split('/')[1]);
+		for (let i = 1; i <= count; i++) {
+			await page.waitForTimeout(200);
+			const overflow = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+			expect(overflow, `${route} beat ${i}`).toBeLessThanOrEqual(1);
+			if (i < count) await page.getByRole('button', { name: 'Next beat' }).click();
+		}
+	}
+});
+
 test('no horizontal overflow at phone width', async ({ page }, info) => {
 	test.skip(info.project.name !== 'mobile', 'mobile only');
 	for (const route of ROUTES) {

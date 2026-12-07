@@ -6,6 +6,6 @@
 
 <svelte:head><title>About the data · LLM Internals Visualized</title></svelte:head>
 
-<SectionView script={methodology}>
+<SectionView script={methodology} document>
 	{#snippet stage()}<MethodologyScene />{/snippet}
 </SectionView>

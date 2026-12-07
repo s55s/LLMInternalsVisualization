@@ -119,7 +119,7 @@
 		max-width: 980px;
 		min-width: 420px;
 		/* a tall figure: allowed more height than other visuals, text sized to stay readable when scaled */
-		max-height: max(380px, calc(100dvh - 330px));
+		max-height: var(--viz-tall-max-h, max(380px, calc(100dvh - 330px)));
 	}
 	text {
 		font-family: var(--font-mono);

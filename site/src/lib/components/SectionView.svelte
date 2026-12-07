@@ -2,6 +2,11 @@
   One section: the visualization stage with the caption (current note) directly beneath it, in a single
   centered column so the eyes move up and down only. The anchored stage element of the current note is
   emphasized and everything else is dimmed.
+
+  On desktop-sized windows the column fits between the top bar and the player bar, so the page never scrolls:
+  the caption gets a fixed-height slot at the bottom (the stage doesn't jump when a note arrives) and the
+  stage takes the rest. A scene taller than its room is scaled down as a whole, like an image fitted into a
+  box. Small or short windows keep the normal page flow.
 -->
 <script lang="ts">
 	import { page } from '$app/state';
@@ -19,13 +24,31 @@
 		heading?: Snippet;
 		/** Wide content (e.g. a document page) may use more width. */
 		wide?: boolean;
+		/** A long document scrolls with the page instead of fitting the window. */
+		document?: boolean;
 	}
-	let { script, stage, heading, wide = false }: Props = $props();
+	let { script, stage, heading, wide = false, document: isDocument = false }: Props = $props();
 
 	let stageEl = $state<HTMLElement>();
 
+	/** Keep in sync with the `.fit` media query below. */
+	const FIT_QUERY = '(min-width: 701px) and (min-height: 600px)';
+	/** Below this, text in a scaled scene gets too small; the rest scrolls inside the stage. */
+	const MIN_SCALE = 0.7;
+	let fits = $state(false);
+	let room = $state(0);
+	let natural = $state(0);
+	const scale = $derived(
+		fits && !isDocument && room > 0 && natural > room ? Math.max(MIN_SCALE, room / natural) : 1
+	);
+
 	onMount(() => {
 		player.load(script, decodeURIComponent(page.url.hash.slice(1)) || null);
+		const mq = window.matchMedia(FIT_QUERY);
+		fits = mq.matches;
+		const onChange = () => (fits = mq.matches);
+		mq.addEventListener('change', onChange);
+		return () => mq.removeEventListener('change', onChange);
 	});
 	onDestroy(() => player.unload(script));
 
@@ -46,7 +69,7 @@
 	});
 </script>
 
-<div class="column" class:wide>
+<div class="column" class:wide class:fit={!isDocument}>
 	{#if player.section?.sideQuestOf}
 		<button class="back" type="button" onclick={() => player.leaveSideQuest()}>
 			<Icon name="chevronLeft" size={18} />
@@ -60,10 +83,25 @@
 			{#key player.beat.id}<TitleCard {...player.beat.card} />{/key}
 		{:else}
 			<div class="beat-title" aria-hidden="true">{player.beat?.title ?? ''}</div>
-			{@render stage()}
+			<div class="room" bind:clientHeight={room}>
+				<!-- the box takes the scaled height, so the unscaled layout box doesn't make the room scroll -->
+				<div
+					class="scene-box"
+					class:scaled={scale < 1}
+					style:height={scale < 1 ? `${natural * scale}px` : undefined}
+				>
+					<div
+						class="scene"
+						bind:offsetHeight={natural}
+						style:transform={scale < 1 ? `scale(${scale})` : undefined}
+					>
+						{@render stage()}
+					</div>
+				</div>
+			</div>
 		{/if}
 	</div>
-	<NotesPanel />
+	<div class="caption-slot"><NotesPanel /></div>
 </div>
 
 <style>
@@ -127,9 +165,56 @@
 		text-transform: uppercase;
 		color: var(--text-faint);
 	}
+	.scene {
+		transform-origin: top center;
+	}
+	.scene-box.scaled {
+		overflow-y: clip;
+	}
 	@media (max-width: 700px) {
 		.stage {
 			min-height: 0;
+		}
+	}
+	/* Keep in sync with FIT_QUERY. */
+	@media (min-width: 701px) and (min-height: 600px) {
+		.column.fit {
+			--caption-h: clamp(8rem, 28dvh, 16rem);
+			/* the notes box: the caption slot minus the note dots above it */
+			--notes-max: calc(var(--caption-h) - 1.6rem);
+			height: calc(100dvh - var(--topbar-h) - var(--safe-top) - var(--playerbar-h) - var(--safe-bottom));
+			padding-block: 0.75rem;
+			display: flex;
+			flex-direction: column;
+			gap: 0.75rem;
+		}
+		.fit > * {
+			flex: none;
+		}
+		.fit .stage {
+			flex: 1 1 0;
+			min-height: 0;
+			display: flex;
+			flex-direction: column;
+			padding-block: 1rem;
+			overflow: hidden;
+		}
+		.fit .beat-title {
+			flex: none;
+		}
+		.fit .room {
+			flex: 1 1 0;
+			min-height: 0;
+			/* wide content scrolls sideways; vertically only when even the smallest scale is not enough */
+			overflow: auto;
+			/* visuals size themselves against the room (cqh) instead of the window, leaving space for
+			   their controls and captions; whatever is still too tall gets scaled */
+			container-type: size;
+			--viz-max-h: max(220px, calc(100cqh - 6.5rem));
+			--viz-tall-max-h: max(260px, calc(100cqh - 4.5rem));
+		}
+		.fit .caption-slot {
+			height: var(--caption-h);
 		}
 	}
 </style>
