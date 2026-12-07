@@ -175,7 +175,9 @@ button {
 		opacity var(--dur) var(--ease),
 		filter var(--dur) var(--ease);
 }
-.stage.has-focus [data-anchor]:not(.is-focus) {
+/* the focused element stays at full strength, and so does whatever contains it (opacity would carry over
+   to it) or sits inside it */
+.stage.has-focus [data-anchor]:not(.is-focus, .is-focus [data-anchor], :has(.is-focus)) {
 	opacity: var(--dim-opacity);
 }
 .stage [data-anchor].is-focus {
