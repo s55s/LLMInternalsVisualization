@@ -21,7 +21,8 @@ An interactive, animated web tutorial that builds intuition for five core LLM in
 - **Measured, not made up.** The charts use data from repeatable offline experiments with small local models (the Qwen3 family, with Qwen3.5 as a contrast example), run on CPU and GPU with [llama.cpp](https://github.com/ggml-org/llama.cpp) and [Hugging Face Transformers](https://github.com/huggingface/transformers).
 - **Every number shows where it came from.** Each value is labelled *Measured* (observed in an experiment), *Computed* (an exact formula or model config) or *Inferred* (an estimate or extrapolation, for example to larger models).
 - **Two ways to watch.** *Explore* mode lets you move freely and try different configurations. *Cinematic* mode is a hands-free guided tour with adjustable speed; press **Space** during a short window to take an optional side-quest.
-- **Built for everyone.** Light and dark themes with color-blind-safe palettes (checked by an automated test), designed for mobile, and light enough to load fast.
+- **Accessible and light.** Light and dark themes with color-blind-safe palettes (checked by an automated test), and light enough to load fast.
+- **Best on a larger screen.** The site works on phones, but it is designed around a desktop or laptop window; the phone layout still needs some refinement.
 
 ## Quick start
 
