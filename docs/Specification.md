@@ -526,6 +526,7 @@ Picks up directly from the tokenized sample sentence.
   - Top to bottom: the step title, the visualization stage, the caption (current note).
   - **Desktop windows (wider than 700 px and at least 600 px tall) never scroll the page.** The column fits between the top bar and the player bar. The caption gets a fixed-height area at the bottom (so the stage doesn't move when a note arrives), and the stage takes the rest. Visualizations size themselves against the stage's height; a scene that is still too tall is scaled down as a whole, to at most 70%, and beyond that scrolls inside the stage. Dense views get compact layouts so they stay readable on a window about 950 px tall. Long documents (Methodology) scroll as a page.
   - Phones and short windows keep the page flow: stage, then caption, with the page scrolling.
+  - A desktop window shorter than 850 px (where many figures shrink to their 70% minimum) gets a small tip under the top bar suggesting fullscreen or zooming out, with the platform's shortcuts. It floats over the page without changing the layout, and goes away when dismissed, after 20 seconds, or when the window becomes tall enough; after that it stays hidden for the rest of the visit (`sessionStorage`).
   - Wide content scrolls inside the stage, never the page.
   - The section list is a drawer, opened from the menu button in the top bar.
   - Bottom: the **player bar**, fixed, with safe-area insets. The top bar holds the menu, title, mode switch, theme toggle and settings.

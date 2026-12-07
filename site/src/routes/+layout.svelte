@@ -7,6 +7,7 @@
 	import SectionRail from '$lib/components/SectionRail.svelte';
 	import SettingsPanel from '$lib/components/SettingsPanel.svelte';
 	import ShortcutHelp from '$lib/components/ShortcutHelp.svelte';
+	import SizeTip from '$lib/components/SizeTip.svelte';
 	import TopBar from '$lib/components/TopBar.svelte';
 	import { nextMain, prevMain } from '$lib/content/sections';
 	import meta from '$lib/data/meta.json';
@@ -120,6 +121,7 @@
 	}}
 />
 <ShortcutHelp open={helpOpen} onClose={() => (helpOpen = false)} />
+<SizeTip />
 
 <style>
 	.shell {

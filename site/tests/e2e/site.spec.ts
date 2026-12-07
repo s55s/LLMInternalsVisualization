@@ -199,6 +199,30 @@ test('on a desktop window every beat fits without page scrolling', async ({ page
 	}
 });
 
+test('a short desktop window gets a dismissible size tip, once per visit', async ({ page }, info) => {
+	test.skip(info.project.name === 'mobile', 'phones never get the tip');
+	await page.setViewportSize({ width: 1366, height: 768 });
+	await page.goto('/');
+	await hydrated(page);
+	const tip = page.getByRole('status').filter({ hasText: 'larger window' });
+	await expect(tip).toBeVisible();
+	await page.getByRole('button', { name: 'Dismiss' }).click();
+	await expect(tip).toHaveCount(0);
+	await page.reload();
+	await hydrated(page);
+	await page.waitForTimeout(300);
+	await expect(tip).toHaveCount(0);
+});
+
+test('a tall enough desktop window gets no size tip', async ({ page }, info) => {
+	test.skip(info.project.name === 'mobile', 'desktop only');
+	await page.setViewportSize({ width: 1357, height: 948 });
+	await page.goto('/');
+	await hydrated(page);
+	await page.waitForTimeout(300);
+	await expect(page.getByRole('status').filter({ hasText: 'larger window' })).toHaveCount(0);
+});
+
 test('no horizontal overflow at phone width', async ({ page }, info) => {
 	test.skip(info.project.name !== 'mobile', 'mobile only');
 	for (const route of ROUTES) {
