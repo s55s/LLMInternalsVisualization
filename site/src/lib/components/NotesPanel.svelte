@@ -9,9 +9,9 @@
 	import { term } from '$lib/content/glossary';
 	import { byId } from '$lib/content/sections';
 	import { player } from '$lib/player/player.svelte';
-	import { flip } from 'svelte/animate';
+	import { cubicOut } from 'svelte/easing';
 	import { fade, fly } from 'svelte/transition';
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import Icon from './Icon.svelte';
 	import Rich from './Rich.svelte';
 
@@ -28,6 +28,36 @@
 	 * beyond it, and a small arrow marks that scrolling is possible.
 	 */
 	const PEEK = 34;
+
+	/**
+	 * The push-down: like svelte's `flip`, but it only moves the note. `flip` also scales a note whose size
+	 * changed, which stretches the text like a bitmap.
+	 */
+	function slide(
+		_node: Element,
+		{ from, to }: { from: DOMRect; to: DOMRect },
+		{ duration }: { duration: number }
+	) {
+		const dx = from.left - to.left;
+		const dy = from.top - to.top;
+		return {
+			duration,
+			easing: cubicOut,
+			css: (_t: number, u: number) => `transform: translate(${u * dx}px, ${u * dy}px)`
+		};
+	}
+
+	/** Definition cards stay with the note that introduced them, also once it is pushed down. */
+	let defsByNote = $state<Record<string, string[]>>({});
+	$effect(() => {
+		void beat?.id;
+		defsByNote = {};
+	});
+	$effect(() => {
+		const id = notes[player.noteIndex]?.id;
+		const cards = player.definitionCards;
+		if (id && cards.length) untrack(() => (defsByNote = { ...defsByNote, [id]: cards }));
+	});
 	let scroller = $state<HTMLElement>();
 	let firstH = $state(0);
 	let secondH = $state(0);
@@ -144,25 +174,23 @@
 					class="note {n.kind ?? 'info'}"
 					class:prev={k > 0}
 					data-note={n.id}
-					animate:flip={{ duration: 550 }}
+					animate:slide={{ duration: 550 }}
 					in:fly={{ y: -16, duration: 450, delay: 150 }}
 					out:fade={{ duration: 250 }}
 					onoutroend={updateEdges}
 				>
 					{#if n.kind === 'key'}<span class="kicker">Key point</span>{/if}
 					<p><Rich text={n.text} /></p>
-					{#if k === 0}
-						{#each player.definitionCards as id (id)}
-							{@const t = term(id)}
-							{#if t}
-								<div class="defcard" in:fly={{ y: 8, duration: 280 }} out:fade={{ duration: 150 }}>
-									<span class="kicker">Definition</span>
-									<strong>{t.term}</strong>
-									<span class="def">{t.def}</span>
-								</div>
-							{/if}
-						{/each}
-					{/if}
+					{#each defsByNote[n.id] ?? [] as id (id)}
+						{@const t = term(id)}
+						{#if t}
+							<div class="defcard" in:fly={{ y: 8, duration: 280 }}>
+								<span class="kicker">Definition</span>
+								<strong>{t.term}</strong>
+								<span class="def">{t.def}</span>
+							</div>
+						{/if}
+					{/each}
 				</div>
 			{/each}
 		</div>
@@ -260,7 +288,7 @@
 		scrollbar-width: none;
 		/* two long notes on a small screen would push the stage away; beyond this, scrolling takes over */
 		max-height: var(--notes-max, 55vh);
-		/* same duration as the push-down (animate:flip), so the box grows with the notes */
+		/* same duration as the push-down (animate:slide), so the box grows with the notes */
 		transition: height 550ms var(--ease);
 		/* gradient fade over whichever edge has more content beyond it */
 		-webkit-mask-image: linear-gradient(
