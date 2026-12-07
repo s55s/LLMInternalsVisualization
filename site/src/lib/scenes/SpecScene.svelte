@@ -9,12 +9,10 @@
 	import specData from '$lib/data/speculative.json';
 	import { backendsOf } from '$lib/data/select';
 	import type { BatchingFile, SpeculativeFile } from '$lib/data/types';
-	import { gdur, startAnimation } from '$lib/player/motion';
 	import { player } from '$lib/player/player.svelte';
 	import { settings } from '$lib/stores/settings.svelte';
 	import MemoryBar from '$lib/viz/MemoryBar.svelte';
 	import SpecStep from '$lib/viz/SpecStep.svelte';
-	import { gsap } from 'gsap';
 	import { fade } from 'svelte/transition';
 
 	const S = specData as unknown as SpeculativeFile;
@@ -53,18 +51,28 @@
 	const ref = $derived(T?.scenarios[scenario]);
 	const trace = $derived(ref ? T!.traces[ref.trace] : null);
 	const step = $derived(ref && trace ? trace.steps[ref.step] : null);
-	const anim = $state({ phase: 0 });
-	$effect(() => {
-		if (view !== 'trace' || !step) return;
+	/**
+	 * When each step of the trace appears, in seconds into the beat at 1×: the recorded drafts one by one,
+	 * then the target's pass, the ✓/✗ decision and the committed tokens, each with time to look at it.
+	 * The trace beats in speculative.ts time their notes (`at`, `anim`) to these steps.
+	 */
+	const DRAFT_START = 0.8;
+	const DRAFT_GAP = 0.9;
+	const TO_VERIFY = 2;
+	const TO_DECIDE = 3;
+	const TO_COMMIT = 3;
+	const phase = $derived.by(() => {
+		if (view !== 'trace' || !step) return 0;
 		const k = step.n_drafted;
-		anim.phase = 0;
-		const tl = startAnimation(() => {
-			const tl = gsap.timeline();
-			for (let i = 1; i <= k + 3; i++)
-				tl.set(anim, { phase: i }, gdur(i <= k ? 0.7 * i : 0.7 * k + 1.4 * (i - k)));
-			return tl;
-		});
-		return () => tl.kill();
+		if (settings.reducedMotion) return k + 3;
+		const t = player.sceneTime;
+		const n = Math.max(1, step.drafts.length);
+		const verify = DRAFT_START + DRAFT_GAP * (n - 1) + TO_VERIFY;
+		if (t >= verify + TO_DECIDE + TO_COMMIT) return k + 3;
+		if (t >= verify + TO_DECIDE) return k + 2;
+		if (t >= verify) return k + 1;
+		if (t < DRAFT_START) return 0;
+		return Math.min(n, 1 + Math.floor((t - DRAFT_START) / DRAFT_GAP));
 	});
 
 	// ------------------------------------------------------------ drivers
@@ -224,19 +232,22 @@
 						runs={runs.filter((r) => r.part === 'traces')}
 					/>
 				</div>
-				<SpecStep {step} phase={anim.phase} sampling={trace.mode === 'sampling'} />
-				{#if trace.mode === 'sampling'}
+				<SpecStep {step} {phase} sampling={trace.mode === 'sampling'} />
+				{#if trace.mode === 'sampling' && phase >= step.n_drafted + 1}
+					{@const decided = phase >= step.n_drafted + 2}
 					{@const d = step.drafts.find((x) => x.accepted && x.p_target < x.q_draft) ?? step.drafts[0]}
-					<div class="prob">
+					<div class="prob" in:fade>
 						<span>
 							Token <code>{d.token}</code>: accept if r &lt; min(1, p/q) =
 							<strong>{Math.min(1, d.p_target / Math.max(d.q_draft, 1e-9)).toFixed(2)}</strong>
 						</span>
 						<span class="pbar">
 							<span class="pp" style="width:{Math.min(1, d.p_target / Math.max(d.q_draft, 1e-9)) * 100}%"
-							></span>{#if d.r != null}<span class="rr" style="left:{d.r * 100}%"></span>{/if}
+							></span>{#if decided && d.r != null}<span class="rr" style="left:{d.r * 100}%"></span>{/if}
 						</span>
-						<span class="fine">r = {d.r?.toFixed(2)} → {d.accepted ? 'accepted' : 'rejected'}</span>
+						<span class="fine" class:hide={!decided}>
+							r = {d.r?.toFixed(2)} → {d.accepted ? 'accepted' : 'rejected'}
+						</span>
 					</div>
 				{/if}
 			{:else}
@@ -545,6 +556,9 @@
 	}
 	.ctrl button {
 		text-transform: capitalize;
+	}
+	.hide {
+		visibility: hidden;
 	}
 	.ghost {
 		box-shadow: 0 0 0 3px var(--glow);

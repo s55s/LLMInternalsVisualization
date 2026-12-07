@@ -1,7 +1,7 @@
 <!--
   One recorded speculative-decoding step (§8.4 beat 3): draft tokens appear one by one, the target verifies all
   of them in a single pass, accepted tokens are kept, and a correction or bonus token is appended.
-  `phase`: 0 context · 1..k drafting · k+1 verify · k+2 decide · k+3 commit.
+  `phase`: 0 context · 1..k drafting · k+1 verify · k+2 decide (✓/✗) · k+3 commit (result line, tokens added).
 -->
 <script lang="ts">
 	import type { TraceStep } from '$lib/data/types';
@@ -75,7 +75,7 @@
 		</div>
 	</div>
 
-	{#if decided}
+	{#if committed}
 		<div class="result" class:bad={step.n_accepted === 0}>
 			<strong>{step.n_accepted} of {k} accepted</strong>
 			→ {step.new_token.kind === 'bonus'

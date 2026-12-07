@@ -472,6 +472,7 @@ Picks up directly from the tokenized sample sentence.
 1. **The opportunity:** a measured fact from §5.9's step-cost surface. Processing several tokens in one forward pass costs about the same as one during decode, so the GPU has spare compute.
 2. **The idea:** a small **draft** model (0.6B) guesses k tokens quickly, and the big **target** model checks all k in **one** pass.
 3. **Step-by-step** using recorded traces (Measured). Each step is a beat sequence: draft proposes token by token (fast, small) → target verifies in parallel (one wide pass) → compare position by position → accept the matching prefix → the target supplies the correction token (or a bonus token if all were accepted).
+   - Each step gets its own moment: the drafts appear about a second apart, then the target's pass, the ✓/✗ decision and the committed tokens (with the result line) follow 2–3 seconds apart. The steps run on the beat's clock, so they stop when playback pauses, and each note appears with the step it describes. A note picked from the dots shows at least the steps that note describes.
 4. **Outcome scenarios** (a selector in Explore mode; all four play in sequence in cinematic):
    - (a) all accepted plus a bonus token;
    - (b) partial acceptance;

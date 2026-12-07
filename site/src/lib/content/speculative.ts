@@ -66,7 +66,10 @@ export const speculative: SectionScript = {
 			id: 'all-accepted',
 			title: 'Scenario: every guess accepted',
 			state: { view: 'trace', scenario: 'all_accepted', mode: 'greedy' },
-			anim: 7.4,
+			// Note times follow the trace steps in SpecScene: drafts 0.9 s apart from 0.8 s, the target's pass
+			// 2 s after the last recorded draft, the decision 3 s later and the committed tokens 3 s after that.
+			// Here: verify 5.5 s, decide 8.5 s, commit 11.5 s.
+			anim: 12.5,
 			notes: [
 				{
 					id: 'a1',
@@ -78,11 +81,12 @@ export const speculative: SectionScript = {
 					id: 'a2',
 					anchor: 'verify',
 					text: 'The target checks all positions at once, and agrees with every guess.',
-					at: 0.45,
+					at: 0.44,
 					provenance: 'measured'
 				},
 				{
 					id: 'a3',
+					at: 0.92,
 					text: 'All guesses are kept, plus one **bonus** token from the target itself: several tokens for the price of one step.'
 				}
 			]
@@ -91,17 +95,19 @@ export const speculative: SectionScript = {
 			id: 'partial',
 			title: 'Scenario: partial acceptance',
 			state: { view: 'trace', scenario: 'partial' },
-			anim: 7.4,
+			// verify 3.7 s, decide 6.7 s, commit 9.7 s (see the first scenario)
+			anim: 10.5,
 			notes: [
 				{
 					id: 'p1',
 					anchor: 'verify',
 					text: 'Guesses are checked from left to right.',
-					at: 0.45,
+					at: 0.36,
 					provenance: 'measured'
 				},
 				{
 					id: 'p2',
+					at: 0.64,
 					text: 'At the first disagreement, the remaining guesses are thrown away and the target’s own token is used instead.'
 				},
 				{
@@ -115,17 +121,19 @@ export const speculative: SectionScript = {
 			id: 'first-rejected',
 			title: 'Scenario: the first guess is wrong',
 			state: { view: 'trace', scenario: 'first_rejected' },
-			anim: 7.4,
+			// verify 2.8 s, decide 5.8 s, commit 8.8 s (see the first scenario)
+			anim: 9.5,
 			notes: [
 				{
 					id: 'f1',
 					anchor: 'verify',
 					text: 'Worst case: the very first guess is wrong.',
-					at: 0.45,
+					at: 0.3,
 					provenance: 'measured'
 				},
 				{
 					id: 'f2',
+					at: 0.93,
 					text: 'The drafting was wasted, but the target pass still produces one correct token. Nothing is lost except time.'
 				}
 			]
@@ -134,13 +142,14 @@ export const speculative: SectionScript = {
 			id: 'sampling',
 			title: 'Scenario: random sampling',
 			state: { view: 'trace', scenario: 'probabilistic_accept', mode: 'sampling' },
-			anim: 7.4,
+			// verify 3.7 s, decide 6.7 s, commit 9.7 s (see the first scenario)
+			anim: 10.5,
 			notes: [
 				{
 					id: 's1',
 					anchor: 'verify',
 					text: 'When the output is sampled randomly, a guess is accepted with probability $\\min(1, p/q)$.',
-					at: 0.45,
+					at: 0.36,
 					provenance: 'measured'
 				},
 				{

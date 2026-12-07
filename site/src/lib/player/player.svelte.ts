@@ -30,6 +30,8 @@ class Player {
 	definitionCards = $state<string[]>([]);
 	/** Beat progress 0..1 (for the scrubber). */
 	progress = $state(0);
+	/** Seconds into the current beat, at 1× (the beat's own clock: it stops when playback pauses). */
+	time = $state(0);
 	/** Control currently being demonstrated by a ghost interaction. */
 	ghostControl = $state<string | null>(null);
 	/** Cinematic playback paused because the visitor touched a control. */
@@ -46,7 +48,9 @@ class Player {
 	private windowTimer: ReturnType<typeof setInterval> | null = null;
 	private hiddenPaused = false;
 	/** The visitor picked a note via the dots: the beat's note schedule no longer overrides it. */
-	private notePicked = false;
+	private notePicked = $state(false);
+	/** When each note of the current beat appears, in seconds at 1×. */
+	private noteStarts: number[] = [];
 
 	get beat(): Beat | null {
 		return this.script?.beats[this.beatIndex] ?? null;
@@ -54,6 +58,15 @@ class Player {
 
 	get section(): SectionMeta | null {
 		return this.script ? byId(this.script.id) : null;
+	}
+
+	/**
+	 * The beat's clock for scenes that pace their steps on it, so they follow pause, replay and the
+	 * notes. A note the visitor picked counts as reached: the scene shows at least what that note describes.
+	 */
+	get sceneTime(): number {
+		const picked = this.notePicked && this.noteIndex >= 0 ? (this.noteStarts[this.noteIndex] ?? 0) : 0;
+		return Math.max(this.time, picked);
 	}
 
 	get beatCount(): number {
@@ -125,11 +138,16 @@ class Player {
 		);
 		const tl = gsap.timeline({
 			paused: true,
-			onUpdate: () => (this.progress = tl.progress()),
+			onUpdate: () => {
+				this.progress = tl.progress();
+				this.time = tl.time();
+			},
 			onComplete: () => this.onBeatComplete()
 		});
 		this.noteIndex = -1;
 		this.notePicked = false;
+		this.time = 0;
+		this.noteStarts = slots.map((s) => s.start / 1000);
 		for (const slot of slots) {
 			tl.call(() => !this.notePicked && this.showNote(slot.index, defs[slot.index]), [], slot.start / 1000);
 		}
