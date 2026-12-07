@@ -1,5 +1,7 @@
 <!--
   Accessible popover: opens on hover, focus or tap; closes on Escape, blur or outside click.
+  Hover means a real mouse and focus means keyboard focus: a tap would otherwise open the panel through its
+  emulated hover and its focus, and then close it again with its click, so it took two taps.
   The panel is moved to <body> while open and positioned with fixed coordinates, so no ancestor can clip or
   offset it (scroll boxes, the notes' gradient mask, transforms during animations).
 -->
@@ -78,9 +80,9 @@
 	aria-label={label}
 	aria-expanded={open}
 	aria-controls={id}
-	onmouseenter={show}
-	onmouseleave={hideSoon}
-	onfocus={show}
+	onpointerenter={(e) => e.pointerType === 'mouse' && show()}
+	onpointerleave={(e) => e.pointerType === 'mouse' && hideSoon()}
+	onfocus={() => btn?.matches(':focus-visible') && show()}
 	onblur={hideSoon}
 	onclick={(e) => {
 		e.stopPropagation();

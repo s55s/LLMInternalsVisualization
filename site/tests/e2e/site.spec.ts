@@ -137,6 +137,17 @@ test('cinematic mode offers the side-quest and Space enters it', async ({ page }
 	await expect(page).toHaveURL(/\/context-length\/(#.*)?$/);
 });
 
+test('a definition opens with one tap on a phone', async ({ page }, info) => {
+	test.skip(info.project.name !== 'mobile', 'touch only');
+	await page.goto('/#latency');
+	await hydrated(page);
+	const term = page.locator('.caption .pop-trigger').first();
+	await term.tap();
+	await expect(page.locator('.pop-panel')).toBeVisible();
+	await term.tap();
+	await expect(page.locator('.pop-panel')).toHaveCount(0);
+});
+
 test('theme toggle switches between light and dark', async ({ page }) => {
 	await page.goto('/');
 	await hydrated(page);
