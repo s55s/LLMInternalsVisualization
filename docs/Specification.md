@@ -613,7 +613,7 @@ Cinematic mode uses the **same interface and scenes** as Explore mode, with thes
 - **Speed options:** `0.5×`, `0.75×`, `1×` (default), `1.25×`, `1.5×`, `2×`, plus **Custom** (a slider from 0.25× to 3×, step 0.05, with a numeric field). Changing speed applies immediately, through GSAP `timeScale` and rescaled holds.
 - **Ghost interactions:** wherever Explore mode offers controls, cinematic mode shows a scripted demo. A pointer-like highlight moves a slider or selector through 2–3 meaningful settings, so the visitor sees the effect of each configuration without having to act.
 - **Visitor input:**
-  - Pressing play/pause, prev/next or the scrubber keeps cinematic mode and pauses or seeks.
+  - Pressing play/pause, prev/next or the scrubber keeps cinematic mode and pauses or seeks. Moving to another beat while paused waits at the start of that beat (with its first note), so play runs the whole beat.
   - Touching an interactive control **pauses** playback and shows a "Resume cinematic" button; resuming restores the scripted state of the current beat.
   - A hidden tab (`visibilitychange`) auto-pauses.
 - **Target length:** about 18–20 minutes for the main path at 1× (75 beats), and 1–2 minutes for each side-quest. Slower presets (0.75×, 0.5×) and custom speeds are available.

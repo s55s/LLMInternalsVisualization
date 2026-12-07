@@ -81,6 +81,24 @@ test('a note picked in Explore mode is not overridden by the note schedule', asy
 	await expect(page.locator('.caption .note').first()).toContainText('255 steps');
 });
 
+test('next beat while cinematic is paused waits at the start of that beat', async ({ page }, info) => {
+	test.skip(info.project.name === 'mobile', 'the mode switch is tested on desktop');
+	await page.goto('/kv-cache/#embedding-map');
+	await hydrated(page);
+	await page.getByRole('button', { name: /Cinematic/ }).click();
+	const play = page.locator('.playerbar button.play');
+	await page.waitForTimeout(1500);
+	await play.click(); // pause mid-beat
+	await page.getByRole('button', { name: 'Next beat' }).click();
+	await expect(page.locator('.where .count')).toHaveText(/^4\//);
+	await expect(play).toHaveAttribute('aria-label', 'Play');
+	await expect(page.locator('.tick.cur .fill')).toHaveAttribute('style', /width:\s*0%/);
+	await expect(page.locator('.caption .note').first()).toContainText('stack of layers');
+	await play.click(); // plays this beat instead of skipping it
+	await expect(play).toHaveAttribute('aria-label', 'Pause');
+	await expect(page.locator('.where .count')).toHaveText(/^4\//);
+});
+
 test('cinematic mode offers the side-quest and Space enters it', async ({ page }, info) => {
 	test.skip(info.project.name === 'mobile', 'keyboard flow is tested on desktop');
 	await page.goto('/context-length/#why-subwords');

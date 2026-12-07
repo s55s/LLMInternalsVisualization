@@ -146,9 +146,10 @@ class Player {
 			this.playing = true;
 			tl.play(0);
 		} else {
-			// Paused cinematic: show the end state of the beat statically.
-			tl.progress(1, true).pause();
-			this.showNote((beat.notes ?? []).length - 1, []);
+			// Paused cinematic: wait at the start of the beat (the timeline is created paused), with its
+			// first note, so the progress bar matches the screen and Play runs the whole beat.
+			this.progress = 0;
+			this.showNote(0, defs[0]);
 		}
 	}
 
