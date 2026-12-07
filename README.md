@@ -67,6 +67,20 @@ uv run llmvis-exp export                # write the site's data files
 - **Done:** experiment harness (all experiments, tested), data export, the full site (all sections and side-quests, Explore and Cinematic modes, themes, accessibility), tests, and CI and GitHub Pages workflows (not yet run on GitHub).
 - **Data:** the committed numbers come from the full measurement run on the reference machine (Ryzen 5 9600X, RX 9070 XT), on both CPU and GPU (Vulkan). The earlier smoke-run results stay in `experiments/results/`; the export always prefers full runs.
 
+## Experiences
+
+I used Claude Code with Opus 5.5 on the High setting for the task, giving it the [`Specification Prompt.md`](docs/Specification%20Prompt.md) file as the initial material to work by. The file contains a semi-detailed specification of what I deemed the most important aspects of the end result, based on what I initially envisioned.
+
+Claude set up both the site and the experiments needed for backing its content, with exporting features. Given the nature of the task, it took a few hours to run the experiments on my PC, but there were no issues.
+
+Two aspects of building the site Claude struggled with were layout and timing. Many of the layout issues encountered were not obvious at first, like overflows that only caused scrollbars to pop up in some cases. (Note: The very first issue regarding layouts was a misplaced icon in the Light/Dark theme switcher, which — in my experience — is a kind of mistake that these models run into quite often for some reason, even when everything else is placed and *seemingly* working properly.)
+
+Whilst there weren't any serious cases of it, proper handling of element sizes could also be considered another weak point of the model: Dense, overly small elements; barely relevant size alterations, all of which could be corrected via prompting, but separate screen sizes needed separate prompts, as the model couldn't just fix the problems in a general, all-encompassing manner.
+
+Many times, fixes also brought new problems with them. In my experience on different projects, this is not a generally present phenomenon, and my guess is that a wrong initial step in how an agent designs a component or an architectural element in the software can be the reason. Better specification and more careful supervision could mitigate the risk of this kind of "breakdown".
+
+One thing for which prompting seemed inadequate was fixing timing issues, which mostly affect the Cinematic mode. Matching the pacing to the density of information on screen (both text and visuals) seemed to pose a serious problem for the model. Adjustments with prompts yielded mediocre results, and manual adjustments to the tutorial's pacing would be needed for a more pleasant experience. (I ran out of time before I could do this.)
+
 ## License
 
 Code: [MIT](LICENSE). Models, datasets and tokenizers keep their own licenses (listed on the site's “About the data” page).
