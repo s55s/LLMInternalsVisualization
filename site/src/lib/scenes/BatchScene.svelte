@@ -8,7 +8,7 @@
 	import { backendLabel, fmtBytes, fmtMs, fmtNum, fmtPct, med } from '$lib/data/helpers';
 	import { backendsOf } from '$lib/data/select';
 	import type { BatchingFile } from '$lib/data/types';
-	import { gdur } from '$lib/player/motion';
+	import { gdur, startAnimation } from '$lib/player/motion';
 	import { player } from '$lib/player/player.svelte';
 	import { settings } from '$lib/stores/settings.svelte';
 	import Gantt from '$lib/viz/Gantt.svelte';
@@ -75,7 +75,7 @@
 		if (view !== 'gantt' && view !== 'stream') return;
 		void technique;
 		anim.t = view === 'stream' ? 0 : 0;
-		const tw = gsap.to(anim, { t: 1, duration: gdur(9), ease: 'none' });
+		const tw = startAnimation(() => gsap.to(anim, { t: 1, duration: gdur(9), ease: 'none' }));
 		return () => tw.kill();
 	});
 	const streamTl = $derived(timelines.find((t) => t.key.technique === 'continuous') ?? timelines[0]);

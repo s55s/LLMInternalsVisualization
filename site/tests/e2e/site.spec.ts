@@ -124,11 +124,26 @@ test('theme toggle switches between light and dark', async ({ page }) => {
 	expect([first, second].sort()).toEqual(['dark', 'light']);
 });
 
-test('reduced motion still shows every beat', async ({ browser }) => {
+test('reduced motion still shows every beat', async ({ browser }, info) => {
+	test.skip(info.project.name === 'mobile', 'the beat walk runs on desktop');
+	test.setTimeout(240_000);
 	const ctx = await browser.newContext({ reducedMotion: 'reduce' });
 	const page = await ctx.newPage();
+	const errors = collectErrors(page);
 	await page.goto('/quantization/#interval');
 	await expect(page.getByRole('img', { name: /snapping/ })).toBeVisible();
+	// Zero-length animations finish synchronously; no scene may end up in an effect loop.
+	for (const route of ROUTES) {
+		await page.goto(route);
+		await hydrated(page);
+		const count = Number((await page.locator('.where .count').textContent())?.split('/')[1]);
+		for (let i = 1; i < count; i++) {
+			await page.waitForTimeout(150);
+			await page.getByRole('button', { name: 'Next beat' }).click();
+		}
+		await page.waitForTimeout(150);
+	}
+	expect(errors).toEqual([]);
 	await ctx.close();
 });
 

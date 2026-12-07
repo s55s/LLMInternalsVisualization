@@ -26,7 +26,7 @@
 	import AttentionMap from '$lib/viz/AttentionMap.svelte';
 	import AttentionWindow from '$lib/viz/AttentionWindow.svelte';
 	import TokenChips from '$lib/viz/TokenChips.svelte';
-	import { gdur } from '$lib/player/motion';
+	import { gdur, startAnimation } from '$lib/player/motion';
 	import { gsap } from 'gsap';
 	import { fade } from 'svelte/transition';
 
@@ -59,17 +59,19 @@
 		if (view !== 'attention') return;
 		const mode = String(p.attnAnim ?? 'reveal');
 		const n = I.tokens.length;
-		const tl = gsap.timeline();
-		if (mode === 'phases') {
-			// prefill: all prompt rows appear together; decode: one new row per step
-			attn.rows = 0;
-			tl.to(attn, { rows: PROMPT_ROWS, duration: gdur(0.35), ease: 'power2.out', snap: { rows: 1 } });
-			for (let r = PROMPT_ROWS + 1; r <= n; r++)
-				tl.to(attn, { rows: r, duration: gdur(0.05) }, `+=${gdur(0.28)}`);
-		} else {
-			attn.rows = 1;
-			tl.to(attn, { rows: n, duration: gdur(2.4), ease: 'none', snap: { rows: 1 } });
-		}
+		attn.rows = mode === 'phases' ? 0 : 1;
+		const tl = startAnimation(() => {
+			const tl = gsap.timeline();
+			if (mode === 'phases') {
+				// prefill: all prompt rows appear together; decode: one new row per step
+				tl.to(attn, { rows: PROMPT_ROWS, duration: gdur(0.35), ease: 'power2.out', snap: { rows: 1 } });
+				for (let r = PROMPT_ROWS + 1; r <= n; r++)
+					tl.to(attn, { rows: r, duration: gdur(0.05) }, `+=${gdur(0.28)}`);
+			} else {
+				tl.to(attn, { rows: n, duration: gdur(2.4), ease: 'none', snap: { rows: 1 } });
+			}
+			return tl;
+		});
 		return () => tl.kill();
 	});
 
@@ -81,12 +83,10 @@
 	$effect(() => {
 		if (view !== 'attention-long' || !LA) return;
 		longClock.rows = 0;
-		const tw = gsap.to(longClock, {
-			rows: longRows.length,
-			duration: gdur(3.5),
-			delay: gdur(0.8),
-			ease: 'none'
-		});
+		const rows = longRows.length;
+		const tw = startAnimation(() =>
+			gsap.to(longClock, { rows, duration: gdur(3.5), delay: gdur(0.8), ease: 'none' })
+		);
 		return () => tw.kill();
 	});
 

@@ -9,7 +9,7 @@
 	import specData from '$lib/data/speculative.json';
 	import { backendsOf } from '$lib/data/select';
 	import type { BatchingFile, SpeculativeFile } from '$lib/data/types';
-	import { gdur } from '$lib/player/motion';
+	import { gdur, startAnimation } from '$lib/player/motion';
 	import { player } from '$lib/player/player.svelte';
 	import { settings } from '$lib/stores/settings.svelte';
 	import MemoryBar from '$lib/viz/MemoryBar.svelte';
@@ -58,9 +58,12 @@
 		if (view !== 'trace' || !step) return;
 		const k = step.n_drafted;
 		anim.phase = 0;
-		const tl = gsap.timeline();
-		for (let i = 1; i <= k + 3; i++)
-			tl.set(anim, { phase: i }, gdur(i <= k ? 0.7 * i : 0.7 * k + 1.4 * (i - k)));
+		const tl = startAnimation(() => {
+			const tl = gsap.timeline();
+			for (let i = 1; i <= k + 3; i++)
+				tl.set(anim, { phase: i }, gdur(i <= k ? 0.7 * i : 0.7 * k + 1.4 * (i - k)));
+			return tl;
+		});
 		return () => tl.kill();
 	});
 

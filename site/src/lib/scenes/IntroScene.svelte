@@ -4,7 +4,7 @@
 	import { backendLabel, fmtBytes, fmtMs } from '$lib/data/helpers';
 	import { backendsOf, timelineAt } from '$lib/data/select';
 	import type { ContextLengthFile, InternalsFile } from '$lib/data/types';
-	import { gdur } from '$lib/player/motion';
+	import { gdur, startAnimation } from '$lib/player/motion';
 	import { player } from '$lib/player/player.svelte';
 	import TokenChips from '$lib/viz/TokenChips.svelte';
 	import MemoryBar from '$lib/viz/MemoryBar.svelte';
@@ -37,14 +37,11 @@
 	$effect(() => {
 		if (view !== 'generate') return;
 		anim.count = 0;
+		const n = tokens.length;
 		// a short wait before the first token (the time to first token), then the answer streams in
-		const tw = gsap.to(anim, {
-			count: tokens.length,
-			delay: gdur(1.4),
-			duration: gdur(4.8),
-			ease: 'none',
-			snap: { count: 1 }
-		});
+		const tw = startAnimation(() =>
+			gsap.to(anim, { count: n, delay: gdur(1.4), duration: gdur(4.8), ease: 'none', snap: { count: 1 } })
+		);
 		return () => tw.kill();
 	});
 
@@ -60,7 +57,7 @@
 	$effect(() => {
 		if (view !== 'timeline') return;
 		anim.play = 0;
-		const tw = gsap.to(anim, { play: 1, duration: gdur(3.4), ease: 'power1.inOut' });
+		const tw = startAnimation(() => gsap.to(anim, { play: 1, duration: gdur(3.4), ease: 'power1.inOut' }));
 		return () => tw.kill();
 	});
 

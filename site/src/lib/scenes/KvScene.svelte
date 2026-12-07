@@ -19,7 +19,7 @@
 	import kvData from '$lib/data/kv_cache.json';
 	import { backendsOf, contextSeries } from '$lib/data/select';
 	import type { ContextLengthFile, InternalsFile, KvCacheFile } from '$lib/data/types';
-	import { gdur } from '$lib/player/motion';
+	import { gdur, startAnimation } from '$lib/player/motion';
 	import { player } from '$lib/player/player.svelte';
 	import AttentionStepper from '$lib/viz/AttentionStepper.svelte';
 	import { showToken } from '$lib/viz/color';
@@ -66,7 +66,9 @@
 			return;
 		}
 		clock.t = 0;
-		const tw = gsap.to(clock, { t: 1, duration: gdur(d), delay: gdur(0.4), ease: 'none' });
+		const tw = startAnimation(() =>
+			gsap.to(clock, { t: 1, duration: gdur(d), delay: gdur(0.4), ease: 'none' })
+		);
 		return () => tw.kill();
 	});
 

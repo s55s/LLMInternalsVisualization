@@ -7,7 +7,7 @@
 	import quantData from '$lib/data/quantization.json';
 	import { backendsOf } from '$lib/data/select';
 	import type { ContextLengthFile, InternalsFile, QuantizationFile } from '$lib/data/types';
-	import { gdur } from '$lib/player/motion';
+	import { gdur, startAnimation } from '$lib/player/motion';
 	import { player } from '$lib/player/player.svelte';
 	import { settings } from '$lib/stores/settings.svelte';
 	import DequantDot from '$lib/viz/DequantDot.svelte';
@@ -49,10 +49,12 @@
 		void blockKey;
 		void scaleMode;
 		anim.t = 0;
-		const tw =
-			view === 'compute'
+		const compute = view === 'compute';
+		const tw = startAnimation(() =>
+			compute
 				? gsap.to(anim, { t: 1, duration: gdur(7), delay: gdur(0.6), ease: 'none' })
-				: gsap.to(anim, { t: 1, duration: gdur(2.2), delay: gdur(0.8), ease: 'power2.inOut' });
+				: gsap.to(anim, { t: 1, duration: gdur(2.2), delay: gdur(0.8), ease: 'power2.inOut' })
+		);
 		return () => tw.kill();
 	});
 	const blk = $derived(IV ? IV.blocks[blockKey] : null);
